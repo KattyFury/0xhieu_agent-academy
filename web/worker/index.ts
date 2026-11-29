@@ -2,8 +2,9 @@
 import { onRequestPost } from "../functions/api/claim";
 import { statusJson } from "./status";
 export { StatusClock } from "./clock";
+export { GasGate } from "./gate";
 
-interface Env { ASSETS: Fetcher; RELAYER_KEY: string; GAS: KVNamespace; TG_BOT_TOKEN?: string; TG_CHAT_ID?: string; CLOCK: DurableObjectNamespace }
+interface Env { ASSETS: Fetcher; RELAYER_KEY: string; GAS: KVNamespace; TG_BOT_TOKEN?: string; TG_CHAT_ID?: string; CLOCK: DurableObjectNamespace; GATE: DurableObjectNamespace }
 
 /** Real pages (the SPA's routes). Keep in sync with pickView in src/App.tsx. Anything else that would serve the HTML shell gets a 404. */
 const VALID_PATH = /^\/(?:(?:courses|library|status|certificate|(?:course|book)\/[12](?:\/(?:\d|1[0-3])(?:\/practice)?)?|certificate\/(?:[12]\/)?0x[0-9a-fA-F]{40})\/?)?$/;

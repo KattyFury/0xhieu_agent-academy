@@ -32,13 +32,13 @@ const useSaveIntro = () => {
   return t("Tap Copy below, paste it to your AI, send. Developer Mode must be on; expired? Turn it on again as in Course 1, page 12.", "Bấm Chép bên dưới, dán cho AI, rồi gửi. Developer Mode phải đang bật; hết hạn thì bật lại như Khóa học 1, trang 12.");
 };
 
-function Page1({ titleRef, ready, setReady }: TitleRef & Pick<Ctx, "ready" | "setReady">) {
+function Page1({ titleRef, ready, setReady, wallet, setWallet }: TitleRef & Pick<Ctx, "ready" | "setReady" | "wallet" | "setWallet">) {
   const t = useT();
   const n = useNames();
   return <>
     <H1 text={n[0]} titleRef={titleRef} />
     <H3 text={t("Before you start", "Trước khi học")} />
-    <PhoneCheck ready={ready} setReady={setReady} />
+    <PhoneCheck ready={ready} setReady={setReady} wallet={wallet} setWallet={setWallet} />
     <H3 text={t("Receive", "Nhận")} />
     <List items={[
       t("You give your wallet address to the sender.", "Bạn đưa địa chỉ ví cho người gửi."),
@@ -312,7 +312,7 @@ export const book2: BookContent = {
   usePageNames: () => useNames(),
   page: (p, which, c) => {
     switch (`${p}${which[0]}`) {
-      case "0l": return <Page1 titleRef={c.titleRef} ready={c.ready} setReady={c.setReady} />;
+      case "0l": return <Page1 titleRef={c.titleRef} ready={c.ready} setReady={c.setReady} wallet={c.wallet} setWallet={c.setWallet} />;
       case "0p": return <Page2 />;
       case "1l": return <Page3 titleRef={c.titleRef} />;
       case "1p": return <Page4 save={c.save} />;

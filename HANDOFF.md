@@ -8,7 +8,7 @@ Agent Academy = a learning platform of short courses about AI agents: read a lit
 ## Live
 - Contract **AgentAcademy `0x66Ae47EAE1aacFd70148808AE63a5B4A5e882753`** (BSC, verified). Owner 0xhieu.ai `0xe0a34AC1da06423e1e67345828bd629dFAbd4Ca2`; only power = `createBook`.
 - Courses (`web/src/books.ts`: URL id → on-chain `chainId`, titles, blurbs): **#1 = bookId 2** (createBook tx `0x771f75e7…6a54`), **#2 = bookId 3** (tx `0x713575ed…3a58`); both 12 chapters, 2026-11-24. All 12 bits (`FULL_MASK` 0xFFF in `chain.ts`) = certificate. bookIds 1, 900, 901 are unused (ids >= 900 = tests).
-- Site https://academy.0xhieu.xyz, Worker `academy-web` (`web/`, React + Vite + viem). Deploy: `cd web && npm run build && npx wrangler deploy` (PC: wrangler is not logged in; load `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` from `~/.claude/secrets.env`; the `CF_API_TOKEN` in `keys.env` was rejected as invalid on 2026-11-26; new files can 404 for ~1 min after deploy). Worker secrets RELAYER_KEY, TG_*; KV `GAS` (free-gas relayer `/api/claim`: 0.00025 BNB once per Agent ID, only if the wallet has no BNB, max 50/day, 5 per IP per day; relayer `0x49CBB7477b163F4613f08995E1dE61a502b2A43c`, top-ups by the owner).
+- Site https://academy.0xhieu.xyz, Worker `academy-web` (`web/`, React + Vite + viem). Deploy: `cd web && npm run build && npx wrangler deploy` (PC: wrangler is not logged in; load `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` from `~/.claude/secrets.env`; the `CF_API_TOKEN` in `keys.env` was rejected as invalid on 2026-11-26; new files can 404 for ~1 min after deploy). Worker secrets RELAYER_KEY, TG_*; KV `GAS` (free-gas relayer `/api/claim`, rules changed by the owner 2026-11-29: no Agent ID needed; only a wallet with 0 BNB; 0.00025 BNB once per address; 1 per IP per day; max 10/day; counted in Durable Object `GasGate`, `worker/gate.ts`; the gas box is on course 1 page 2, course 2 page 1 and course 1 page 7; relayer `0x49CBB7477b163F4613f08995E1dE61a502b2A43c`, top-ups by the owner).
 - Landing `/` (2026-11-26, owner): headline, one button "Start learning", 4 steps. No course list or certificate section.
 - Routes: `/`, `/courses` (page named "Courses"; old `/library` works), `/course/<1|2>/<pair 0-5>[/practice]` (higher numbers clamp to 5; old `/book/…` links still work), `/certificate`, `/certificate/<1|2>/0x…`. Valid-route list in 2 places: `pickView` in `App.tsx` and `VALID_PATH` in `worker/index.ts` (keep in sync).
 - `/status` (not in the navbar) + `/api/status`: totals of different wallets that saved on courses 1-2 (the contract requires an Agent ID; owner wallet included) and a list of those wallets (no Agent ID / .ai name). `worker/status.ts`: a Durable Object alarm (`worker/clock.ts`; the free plan's 5 cron triggers are all used; any `/api/status` request restarts it) every 5 min reads new `ChapterCompleted` logs from publicnode into KV `GAS` key `status`; history before block 135,560,000 is a seed in that file (2026-11-26: 6 wallets). If it falls > 295,000 blocks (~1.4 days) behind it stops with an error: rescan and update the seed + KV.
@@ -22,7 +22,7 @@ Agent Academy = a learning platform of short courses about AI agents: read a lit
 - Owner: only the Agent ID step needs our own pictures; other phone steps link Binance's official guide. Path into the wallet: menu buttons → Khác (More) → Agentic Wallet.
 - Nothing is captured after face verification (claim confirm / done screens): don't invent them.
 - Save points keep the Copy button once a wallet is saved, show which wallet, and offer "Change wallet".
-- Open question (owner): move free gas to the claim step? Today `/api/claim` requires an Agent ID (main anti-abuse rule). Not changed.
+- Free gas moved to the claim step (see Live). Limits tested locally with parallel requests; a real send under the new rules has not been seen yet (watch the Telegram message).
 - Still unverified: Binance AI Pro with the save prompt (`baw` commands); page 4 phone sign-in has no real screenshots.
 - QA: headless Chrome over CDP works for tall phone pages; the Chrome extension times out on them.
 
@@ -47,7 +47,7 @@ Agent Academy = a learning platform of short courses about AI agents: read a lit
 ## Hackathon (deadline 2026-12-09 08:00 UTC)
 - Need >= 30 real Agent ID addresses calling the contract. Red lines: no Binance/BNB in project/domain, no web login/QR, prompts always wait for "confirm", Agent ID never used to look up others. No fake interactions.
 - Only calls after 2026-11-18 08:00 UTC count. No pre-registration; one project per team; one prize per project.
-- Submission form: project name, website, contract address, how Agent ID is used (contract reverts `NoAgentId` without one), reward wallet. Also state: owner's only power = `createBook`; free gas = 0.00025 BNB once per Agent ID, only to wallets with no BNB (daily/IP caps above).
+- Submission form: project name, website, contract address, how Agent ID is used (contract reverts `NoAgentId` without one), reward wallet. Also state: owner's only power = `createBook`; free gas = 0.00025 BNB once per address, only to wallets with 0 BNB, no Agent ID needed (so learners can claim one), 1 per IP per day, 10 per day.
 - Open: owner power is in README only, not on the site.
 
 ## Certificate page fix (2026-11-28, deployed, Worker version 03d731b6)

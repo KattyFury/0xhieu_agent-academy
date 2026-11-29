@@ -97,7 +97,7 @@ export function SaveHelp() {
   return <Help items={[
     [t("The AI says Developer Mode is off or expired (351802)", "AI báo Developer Mode đang tắt hoặc hết hạn (351802)"), t("Binance App → More → Agentic Wallet → settings icon at the top right → turn on Developer Mode. Then send the command again.", "App Binance → Khác → Agentic Wallet → biểu tượng cài đặt góc trên bên phải → bật Developer Mode. Rồi gửi lại câu lệnh.")],
     [t("The AI says “execution reverted”", "AI báo “execution reverted”"), t("Usually these pages are already saved, or the wallet has no Agent ID. Reload this page: if it says “Already saved”, you're done.", "Thường là các trang này đã lưu rồi, hoặc ví chưa có Agent ID. Tải lại trang này: thấy “Đã lưu rồi” là xong.")],
-    [t("The AI says there isn't enough BNB for gas", "AI báo không đủ BNB để trả gas"), t("Course 1, page 7: enter your wallet to get free gas (once per Agent ID). Or add a little BNB on BNB Smart Chain.", "Khóa học 1, trang 7: nhập ví để nhận gas miễn phí (một lần cho mỗi Agent ID). Hoặc nạp một ít BNB trên mạng BNB Smart Chain.")],
+    [t("The AI says there isn't enough BNB for gas", "AI báo không đủ BNB để trả gas"), t("Course 1, page 7: enter your wallet to get free gas (only for a wallet with 0 BNB, once). Or add a little BNB on BNB Smart Chain.", "Khóa học 1, trang 7: nhập ví để nhận gas miễn phí (chỉ ví đang có 0 BNB, một lần). Hoặc nạp một ít BNB trên mạng BNB Smart Chain.")],
     [t("The AI says PENDING_CONFIRMATION", "AI báo PENDING_CONFIRMATION"), t("Open the Binance App and approve the transaction there. Then ask your AI again.", "Mở app Binance và duyệt giao dịch ở đó. Rồi hỏi lại AI.")],
     [t("The AI says it was blocked as high risk (351803)", "AI báo bị chặn vì rủi ro cao (351803)"), t("Stop. Don't confirm and don't look for a way around it.", "Dừng lại. Đừng xác nhận và đừng tìm cách khác để làm.")],
     [t("I closed the page and missed my certificate", "Lỡ đóng trang, chưa thấy chứng chỉ"), t("Tap Certificate at the top of the site and paste your wallet address.", "Bấm Chứng chỉ ở thanh trên cùng của trang và dán địa chỉ ví.")],
@@ -170,7 +170,7 @@ export function Page1({ titleRef }: TitleRef) {
 }
 
 /** The phone check (course 1 page 2, top of course 2 page 1). Screenshots: the owner's new account, 2026-11-29, app in Vietnamese. Nothing was captured after face verification: don't invent those screens. */
-export function PhoneCheck({ ready, setReady }: Pick<Ctx, "ready" | "setReady">) {
+export function PhoneCheck({ ready, setReady, wallet, setWallet }: Pick<Ctx, "ready" | "setReady" | "wallet" | "setWallet">) {
   const t = useT();
   const [how, setHow] = useState(false);
   const confirm = () => { setHow(false); window.scrollTo(0, 0); setReady(); };
@@ -208,7 +208,13 @@ export function PhoneCheck({ ready, setReady }: Pick<Ctx, "ready" | "setReady">)
       </Steps>
       {part(t("C. Add gas and get your ID", "C. Nạp gas và nhận ID"))}
       <Steps start={6}>
-        {shot(7, t("Tap Add BNB", "Bấm Nạp BNB"), t("Your Agent ID will be tied to this wallet address. You need at least 0.0001 BNB on BNB Chain for the network fee. Tap **“Nạp BNB”** (Add BNB).", "Agent ID sẽ gắn với địa chỉ ví này. Cần ít nhất 0,0001 BNB trên BNB Chain để trả phí mạng. Bấm **Nạp BNB**."))}
+        <Step on="phone" real title={t("Get gas, then tap Add BNB", "Lấy gas, rồi bấm Nạp BNB")} art={<Shot name="p2-7" alt={t("Screen with your wallet address and the Add BNB button", "Màn hình có địa chỉ ví và nút Nạp BNB")} />}>
+          <p className="t-content"><Rich text={t("Your Agent ID will be tied to the wallet address on this screen. You need at least 0.0001 BNB on BNB Chain for the network fee.", "Agent ID sẽ gắn với địa chỉ ví trên màn này. Cần ít nhất 0,0001 BNB trên BNB Chain để trả phí mạng.")} /></p>
+          <GasBox wallet={wallet} setWallet={setWallet}>
+            <p className="t-content"><Rich text={t("**No BNB? We send you some, free.** Tap the copy icon next to the address, paste it here, tap Get free gas. When it arrives, go back to the app and carry on. Once per wallet, only for a wallet with 0 BNB, 1 per network per day, limited each day.", "**Chưa có BNB? Bọn mình tặng.** Bấm biểu tượng chép cạnh địa chỉ, dán vào đây, bấm Nhận gas. Tiền về thì quay lại app làm tiếp. Mỗi ví một lần, chỉ ví đang có 0 BNB, mỗi mạng 1 lượt một ngày, số lượt mỗi ngày có hạn.")} /></p>
+          </GasBox>
+          <p className="t-content"><Rich text={t("Have your own BNB instead? Tap **“Nạp BNB”** (Add BNB).", "Muốn tự nạp thì bấm **Nạp BNB**.")} /></p>
+        </Step>
         {shot(8, t("Choose how to add it", "Chọn cách nạp"), t("Pick one: **move it from your Binance Wallet** (first box, no address to copy), **receive it to the address** (second), or **buy by card** (third).", "Chọn một: **Chuyển từ các ví khác** (từ Ví Binance của bạn, không cần chép địa chỉ), **Nhận token qua địa chỉ**, hoặc **Thanh toán bằng thẻ**."))}
         {shot(9, t("Verify your face if asked", "Xác minh khuôn mặt nếu app hỏi"), t("Tap **“Xác minh qua Nhận dạng khuôn mặt”** (Verify with face recognition) and follow it. Then follow the screens until you see your .ai name.", "Bấm **Xác minh qua Nhận dạng khuôn mặt** rồi làm theo. Sau đó làm tiếp theo màn hình đến khi thấy tên .ai của bạn."))}
       </Steps>
@@ -219,11 +225,11 @@ export function PhoneCheck({ ready, setReady }: Pick<Ctx, "ready" | "setReady">)
   </>;
 }
 
-export function Page2({ ready, setReady }: Pick<Ctx, "ready" | "setReady">) {
+export function Page2({ ready, setReady, wallet, setWallet }: Pick<Ctx, "ready" | "setReady" | "wallet" | "setWallet">) {
   const t = useT();
   return <>
     <H2 text={t("Get your wallet and Agent ID (on your phone)", "Tạo ví và nhận Agent ID (trên điện thoại)")} />
-    <PhoneCheck ready={ready} setReady={setReady} />
+    <PhoneCheck ready={ready} setReady={setReady} wallet={wallet} setWallet={setWallet} />
   </>;
 }
 
@@ -387,14 +393,15 @@ export function WalletInput({ value, onChange, onEnter, err }: { value: string; 
   </>;
 }
 
-export function Page7({ wallet, setWallet, titleRef }: { wallet: Address | null; setWallet: (a: Address | null) => void } & TitleRef) {
+/** The free-gas box: course 1 page 2 (before claiming the Agent ID) and page 7. Saves the address as the learner's wallet. */
+function GasBox({ wallet, setWallet, children }: { wallet: Address | null; setWallet: (a: Address | null) => void; children: ReactNode }) {
   const t = useT();
   const [v, setV] = useState(wallet ?? "");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const [res, setRes] = useState<{ status: string; txHash?: string; amount?: string; balance?: string } | null>(null);
   const bad = t("That doesn't look like a wallet address (0x + 40 characters).", "Đây không giống địa chỉ ví (0x + 40 ký tự).");
-  // One button: save the wallet, then the server sends a little gas only if the wallet has none (Agent ID wallets, once each).
+  // One button: save the wallet, then the server sends a little gas only if the wallet has 0 BNB (rules in functions/api/claim.ts).
   const submit = async () => {
     const a = v.trim();
     if (!isAddr(a)) return setErr(bad);
@@ -409,15 +416,28 @@ export function Page7({ wallet, setWallet, titleRef }: { wallet: Address | null;
   // Temporary status words (owner approves).
   const msg: Record<string, ReactNode> = {
     sent: <>{t("Wallet saved. Sent you ", "Đã lưu ví và gửi bạn ")}<strong>{res?.amount} BNB</strong>{t(" for gas. ", " làm gas. ")}{res?.txHash && <a className="link" href={`${BSCSCAN}/tx/${res.txHash}`} target="_blank" rel="noreferrer">{t("View", "Xem")}</a>}</>,
-    enough: <>{t("Wallet saved. It already has ", "Đã lưu ví. Ví đã có ")}<strong>{res?.balance} BNB</strong>{t(" for gas, so no gas is sent.", " làm gas nên không được tặng thêm.")}</>,
+    enough: <>{t("Wallet saved. It already has ", "Đã lưu ví. Ví đã có ")}<strong>{res?.balance} BNB</strong>{t(", so no free gas is sent.", " nên không được tặng thêm gas.")}</>,
     already: t("Wallet saved. This wallet already got its gas.", "Đã lưu ví. Ví này đã nhận gas rồi."),
-    "no-agent-id": t("Wallet saved. This wallet has no Agent ID, so no gas is sent. Check it is your Agentic Wallet address. No Agent ID yet? See page 2.", "Đã lưu ví. Ví này không có Agent ID nên chưa được tặng gas. Kiểm tra xem có đúng địa chỉ Ví Agentic không. Chưa có Agent ID thì xem trang 2."),
     cap: t("Wallet saved. Free gas is out for today.", "Đã lưu ví. Hết gas tặng hôm nay."),
     out: t("Wallet saved. Free gas is out.", "Đã lưu ví. Hết quỹ gas."),
-    limit: t("Wallet saved. Too many requests today.", "Đã lưu ví. Quá nhiều yêu cầu hôm nay."),
+    limit: t("Wallet saved. Your network already got free gas today (1 per day). Try tomorrow, or add BNB yourself.", "Đã lưu ví. Mạng của bạn hôm nay đã nhận gas rồi (1 lượt mỗi ngày). Mai thử lại, hoặc tự nạp BNB."),
     error: t("Wallet saved. Couldn't send gas right now. Try again in a minute.", "Đã lưu ví. Chưa gửi được gas, thử lại sau một phút."),
   };
   const good = res?.status === "sent" || res?.status === "enough" || res?.status === "already";
+  return (
+    <div className="bk-gas">
+      {children}
+      <WalletInput value={v} onChange={(s) => { setV(s); setErr(""); setRes(null); if (isAddr(s.trim())) setWallet(s.trim() as Address); }} onEnter={submit} err={err} />
+      <div className="actions">
+        <button className="btn btn-primary t-button" onClick={submit} disabled={busy}>{busy && <Loader2 size={16} className="animate-spin" />} {t("Get free gas", "Nhận gas")}</button>
+      </div>
+      {res && <p className="t-content" role="status" style={good ? { color: "var(--ds-color-green-text)" } : undefined}>{msg[res.status] ?? msg.error}</p>}
+    </div>
+  );
+}
+
+export function Page7({ wallet, setWallet, titleRef }: { wallet: Address | null; setWallet: (a: Address | null) => void } & TitleRef) {
+  const t = useT();
   return <>
     <H1 text="Gas" titleRef={titleRef} />
     <List items={[
@@ -425,16 +445,11 @@ export function Page7({ wallet, setWallet, titleRef }: { wallet: Address | null;
       t("Gas has 3 levels: low, medium, high.", "Gas có 3 mức: thấp, vừa, cao."),
       t("The real fee is only final when the transaction is done.", "Phí thật chỉ chốt khi giao dịch xong."),
       t("At the end of this course, you record that you finished it on the blockchain to get your certificate. That costs very little gas.", "Cuối khóa học, bạn ghi kết quả học xong lên blockchain để nhận chứng chỉ. Việc này tốn rất ít gas."),
-      t("No BNB for gas yet? Agent Academy gives you 0.00025 BNB (under 0.20 USD), once per Agent ID. Wallets that already have BNB don't get it.", "Chưa có BNB làm gas? Agent Academy tặng bạn 0,00025 BNB (dưới 0,20 USD), một lần cho mỗi Agent ID. Ví đã có BNB thì không được tặng."),
+      t("No BNB for gas yet? Agent Academy gives 0.00025 BNB (under 0.20 USD): once per wallet, only to a wallet with 0 BNB, 1 per network per day, limited each day.", "Chưa có BNB làm gas? Agent Academy tặng 0,00025 BNB (dưới 0,20 USD): mỗi ví một lần, chỉ ví đang có 0 BNB, mỗi mạng 1 lượt một ngày, số lượt mỗi ngày có hạn."),
     ]} />
-    <div className="bk-gas">
-      <p className="t-content"><Rich text={t("**Do it now:** paste the 0x address you copied on page 6, then tap Enter wallet.", "**Làm ngay:** dán địa chỉ 0x đã chép ở trang 6 vào ô dưới, rồi bấm Nhập ví.")} /></p>
-      <WalletInput value={v} onChange={(s) => { setV(s); setErr(""); setRes(null); if (isAddr(s.trim())) setWallet(s.trim() as Address); }} onEnter={submit} err={err} />
-      <div className="actions">
-        <button className="btn btn-primary t-button" onClick={submit} disabled={busy}>{busy && <Loader2 size={16} className="animate-spin" />} {t("Enter wallet", "Nhập ví")}</button>
-      </div>
-      {res && <p className="t-content" role="status" style={good ? { color: "var(--ds-color-green-text)" } : undefined}>{msg[res.status] ?? msg.error}</p>}
-    </div>
+    <GasBox wallet={wallet} setWallet={setWallet}>
+      <p className="t-content"><Rich text={t("**Do it now:** paste the 0x address you copied on page 6, then tap Get free gas. Already got gas on page 2? You don't need to do this again, but enter the wallet so the course can save for it.", "**Làm ngay:** dán địa chỉ 0x đã chép ở trang 6 vào ô dưới, rồi bấm Nhận gas. Đã nhận ở trang 2 thì không được nhận lần nữa, nhưng cứ nhập ví để khóa học lưu đúng ví.")} /></p>
+    </GasBox>
   </>;
 }
 
@@ -538,7 +553,7 @@ export const book1: BookContent = {
   page: (p, which, c) => {
     switch (`${p}${which[0]}`) {
       case "0l": return <Page1 titleRef={c.titleRef} />;
-      case "0p": return <Page2 ready={c.ready} setReady={c.setReady} />;
+      case "0p": return <Page2 ready={c.ready} setReady={c.setReady} wallet={c.wallet} setWallet={c.setWallet} />;
       case "1l": return <Page3 picked={c.picked ?? null} setTrack={c.setTrack} titleRef={c.titleRef} />;
       case "1p": return <Page4 track={c.track} />;
       case "2l": return <Page5 titleRef={c.titleRef} />;

@@ -1,25 +1,21 @@
 // POST /api/claim { address } -> the relayer wallet sends free gas straight to `address`.
-// No faucet contract: nothing public for bots to call. Rules: Agent ID holders only, once per
-// wallet, only if the wallet is nearly empty, at most DAILY_CAP sends per UTC day.
+// No faucet contract. Rules (owner 2026-11-29): no Agent ID needed (learners need the gas to claim it), only a wallet with
+// 0 BNB, once per address, 1 per network per day, DAILY_CAP per UTC day. The limits are counted in worker/gate.ts.
 // RELAYER_KEY lives only in a Worker secret (copy in D:\Codes\.secrets\keys.env).
-import { createPublicClient, createWalletClient, fallback, http, isAddress, parseAbi, type Hex } from "viem";
+import { createPublicClient, createWalletClient, fallback, http, isAddress, type Hex } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import { bsc } from "viem/chains";
+import { DAILY_CAP } from "../../worker/gate";
 
-interface Env { RELAYER_KEY: string; GAS: KVNamespace; TG_BOT_TOKEN?: string; TG_CHAT_ID?: string }
+interface Env { RELAYER_KEY: string; GAS: KVNamespace; GATE: DurableObjectNamespace; TG_BOT_TOKEN?: string; TG_CHAT_ID?: string }
 
-const AGENT_ID = "0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F";
 const RPCS = ["https://bsc-dataseed.binance.org", "https://bsc-rpc.publicnode.com"]; // the second answers if the first rate-limits
 const transport = () => fallback(RPCS.map((u) => http(u)));
-const SEND_WEI = 250000000000000n; // 0.00025 BNB, enough for every lesson
-const ENOUGH_WEI = 200000000000000n; // wallets with 0.0002 BNB or more don't need it
-const DAILY_CAP = 50;
-const IP_DAILY_CAP = 5; // sends per network address per UTC day: stops one script from draining the relayer
-const nftAbi = parseAbi(["function balanceOf(address) view returns (uint256)"]);
+const SEND_WEI = 250000000000000n; // 0.00025 BNB: claiming the Agent ID (at least 0.0001) plus every lesson save
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
-const fmt = (wei: bigint) => (Number(wei) / 1e18).toFixed(4);
+const fmt = (wei: bigint) => (Number(wei) / 1e18).toFixed(6).replace(/0+$/, "").replace(/\.$/, "");
 const short = (a: string) => `${a.slice(0, 6)}…${a.slice(-4)}`;
 
 async function telegram(env: Env, text: string) {
@@ -34,26 +30,13 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
   let address = "";
   try { address = String(((await request.json()) as { address?: string }).address ?? "").trim(); } catch { /* fallthrough */ }
   if (!isAddress(address)) return json({ status: "invalid", error: "That doesn't look like a wallet address." }, 400);
-  if (!env.RELAYER_KEY || !env.GAS) return json({ status: "error", error: "Free gas isn't set up yet." }, 503);
+  if (!env.RELAYER_KEY || !env.GAS || !env.GATE) return json({ status: "error", error: "Free gas isn't set up yet." }, 503);
   const key = `sent:${address.toLowerCase()}`;
+  if (await env.GAS.get(key)) return json({ status: "already" }); // includes every send made before the gate existed
 
   const pub = createPublicClient({ chain: bsc, transport: transport() });
-  const [ids, balance] = await Promise.all([
-    pub.readContract({ address: AGENT_ID, abi: nftAbi, functionName: "balanceOf", args: [address] }),
-    pub.getBalance({ address }),
-  ]);
-  if (ids === 0n) return json({ status: "no-agent-id", error: "This wallet has no Agent ID yet. Get one in the Binance app first." }, 400);
-  if (await env.GAS.get(key)) return json({ status: "already" });
-  if (balance >= ENOUGH_WEI) return json({ status: "enough", balance: fmt(balance) });
-
-  const utcDay = new Date().toISOString().slice(0, 10);
-  const day = `day:${utcDay}`;
-  const today = Number((await env.GAS.get(day)) ?? "0");
-  if (today >= DAILY_CAP) return json({ status: "cap" });
-  const ip = request.headers.get("cf-connecting-ip");
-  const ipKey = ip ? `ip:${utcDay}:${ip}` : "";
-  const ipToday = ipKey ? Number((await env.GAS.get(ipKey)) ?? "0") : 0;
-  if (ipToday >= IP_DAILY_CAP) return json({ status: "limit" });
+  const balance = await pub.getBalance({ address });
+  if (balance > 0n) return json({ status: "enough", balance: fmt(balance) });
 
   const account = privateKeyToAccount(env.RELAYER_KEY as Hex);
   const relayer = await pub.getBalance({ address: account.address });
@@ -62,19 +45,26 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
     return json({ status: "out" });
   }
 
-  // Mark first, so a double click can't send twice.
+  const utcDay = new Date().toISOString().slice(0, 10);
+  const ip = request.headers.get("cf-connecting-ip") ?? "unknown";
+  const gate = async (op: "reserve" | "release") => {
+    const res = await env.GATE.get(env.GATE.idFromName("gas")).fetch("https://gate/", { method: "POST", body: JSON.stringify({ op, day: utcDay, ip, address }) });
+    return (await res.json()) as { result: "ok" | "already" | "cap" | "limit"; today: number };
+  };
+  // Reserve before sending, so parallel requests can't pass the limits together.
+  const slot = await gate("reserve");
+  if (slot.result !== "ok") return json({ status: slot.result });
   await env.GAS.put(key, "pending");
-  await env.GAS.put(day, String(today + 1), { expirationTtl: 3 * 86400 });
-  if (ipKey) await env.GAS.put(ipKey, String(ipToday + 1), { expirationTtl: 3 * 86400 });
   try {
     const wallet = createWalletClient({ account, chain: bsc, transport: transport() });
     const txHash = await wallet.sendTransaction({ to: address, value: SEND_WEI });
     await env.GAS.put(key, txHash);
     const left = relayer - SEND_WEI;
-    await telegram(env, `sent ${fmt(SEND_WEI)} BNB gas to ${short(address)} (${today + 1}/${DAILY_CAP} today). Relayer left ${fmt(left)} BNB (~${String(left / SEND_WEI)} sends). https://bscscan.com/tx/${txHash}`);
+    await telegram(env, `sent ${fmt(SEND_WEI)} BNB gas to ${short(address)} (${slot.today}/${DAILY_CAP} today). Relayer left ${fmt(left)} BNB (~${String(left / SEND_WEI)} sends). https://bscscan.com/tx/${txHash}`);
     return json({ status: "sent", txHash, amount: fmt(SEND_WEI) });
   } catch {
     await env.GAS.delete(key);
+    await gate("release");
     return json({ status: "error", error: "Couldn't send right now. Try again in a minute." }, 502);
   }
 };

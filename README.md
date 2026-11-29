@@ -29,9 +29,8 @@ The website never sends transactions and never connects to a wallet. It builds t
 
 To record chapters, a learner's Agentic Wallet needs a little BNB for gas. The site offers a one-time top-up of **0.00025 BNB (about $0.15)** per wallet through `POST /api/claim` (`web/functions/api/claim.ts`):
 
-- Only Agent ID holders: the server checks `balanceOf(address) > 0` on the Agent ID contract before sending.
-- Once per address (stored in Cloudflare KV), and only if the wallet holds less than 0.0002 BNB.
-- At most 50 top-ups per UTC day.
+- No Agent ID needed (learners need this gas to claim one). Only a wallet with 0 BNB, once per address, 1 per network (IP) per day, 10 per day in total.
+- Limits are counted in a Durable Object (`web/worker/gate.ts`), one request at a time.
 - Sent from a dedicated relayer wallet `0x49CBB7477b163F4613f08995E1dE61a502b2A43c` that only holds the BNB for this; its key is a Worker secret, never in this repo.
 
 ## Develop

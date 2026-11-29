@@ -11,6 +11,15 @@ class_name = "StatusClock"
 tag = "v1"
 new_sqlite_classes = ["StatusClock"]
 
+# Free-gas limits, counted one request at a time.
+[[durable_objects.bindings]]
+name = "GATE"
+class_name = "GasGate"
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["GasGate"]
+
 [assets]
 directory = "./dist"
 binding = "ASSETS"
