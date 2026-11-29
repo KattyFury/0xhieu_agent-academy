@@ -2,7 +2,7 @@
 // Desktop (≥1024): contents list on the left, the page beside it. Phone: the page + a bottom bar with Contents.
 // Save points come from the book (book 1: page 12; book 2: pages 4, 8, 12). When the chain shows all 12 pages after the last save, the certificate popup opens.
 // Next / Space / → next; Shift+Space / ← back.
-// QA: every state has a URL, e.g. /course/1/5/practice?qa=copied (qa: nowallet|copied|timeout|confirmed|unpublished|error|own|pro|cert).
+// QA: every state has a URL, e.g. /course/1/5/practice?qa=copied (qa: notready|nowallet|copied|timeout|confirmed|unpublished|error|own|pro|cert).
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import type { Address } from "viem";
 import { ArrowLeft, ArrowRight, Award, Check, List, Loader2, Lock, X } from "lucide-react";
@@ -21,6 +21,7 @@ const PAGES = 2 * SPREADS;
 const WATCH_MS = 5 * 60 * 1000;
 const POLL_MS = 5000;
 const TRACK_KEY = "academy.track";
+const READY_KEY = "academy.ready"; // learner confirmed: wallet + Agent ID (shared by all courses)
 const qa = () => new URLSearchParams(location.search).get("qa") ?? "";
 
 type Rec = { phase: "idle" } | { phase: "copied"; since: number } | { phase: "timeout" };
@@ -47,7 +48,7 @@ export default function Reader({ bookId, day, side, wallet: realWallet, setWalle
   const q = qa();
   const { lang } = useLang();
   const t = useT();
-  const demo = q && !["nowallet", "unpublished", "error", "own", "pro"].includes(q);
+  const demo = q && !["notready", "nowallet", "unpublished", "error", "own", "pro"].includes(q);
   const wallet = q === "nowallet" ? null : realWallet ?? (demo || q === "own" || q === "pro" ? ("0x0000000000000000000000000000000000000001" as Address) : null);
   const chain = useChain(realWallet, book.chainId);
   const published = q === "unpublished" ? false : q ? true : chain.published;
@@ -84,10 +85,22 @@ export default function Reader({ bookId, day, side, wallet: realWallet, setWalle
   useEffect(() => { if (done && rec.phase === "copied" && !q) { setRec({ phase: "idle" }); openCert(); } }, [done, rec.phase, q, openCert]);
   useEffect(() => { if (q === "cert") openCert(); }, [q, openCert]);
 
+  // Phone check: pages after `gate` stay locked until the learner confirms, or their saved wallet holds an Agent ID.
+  const [readyState, setReadyState] = useState(() => localStorage.getItem(READY_KEY) === "1");
+  const setReady = () => { localStorage.setItem(READY_KEY, "1"); setReadyState(true); };
+  const ready = q ? q !== "notready" : readyState || agentOk === true;
+  const checking = !q && !!realWallet && agentOk === null; // don't bounce a returning learner while the chain answers
+  const open = ready || checking ? PAGES : content.gate;
+  const pageNo = 2 * target + (side === "practice" ? 2 : 1);
+  useEffect(() => {
+    const g = content.gate - 1;
+    if (pageNo > open) go(`/course/${book.id}/${Math.floor(g / 2)}${g % 2 ? "/practice" : ""}${location.search}`, true);
+  }, [pageNo, open, book.id, content.gate]);
   const nav = useCallback((p: number, s: "learn" | "practice" = "learn") => {
     const pp = Math.max(0, Math.min(LAST, p));
+    if (2 * pp + (s === "practice" ? 2 : 1) > open) return;
     go(`/course/${book.id}/${pp}${s === "practice" ? "/practice" : ""}`);
-  }, [book.id]);
+  }, [book.id, open]);
   // Page by page: 1, 2, 3 …
   const stepPage = (delta: 1 | -1) => {
     if (delta === 1) return side === "learn" ? nav(target, "practice") : target < LAST && nav(target + 1);
@@ -108,7 +121,6 @@ export default function Reader({ bookId, day, side, wallet: realWallet, setWalle
   const touch = useRef<{ x: number; y: number } | null>(null);
   const tocRef = useRef<HTMLDialogElement>(null);
   const names = content.usePageNames(track);
-  const pageNo = 2 * target + (side === "practice" ? 2 : 1);
   useEffect(() => { document.title = `${names[pageNo - 1]} · Agent Academy`; }, [pageNo, names]);
 
   // A save point: the address box first if no wallet yet, then the command (copy adds the technical block). Only the last save is watched.
@@ -120,13 +132,16 @@ export default function Reader({ bookId, day, side, wallet: realWallet, setWalle
   const save = (i: number, sentence: string): ReactNode => {
     const mask = content.saves[i], last = i === content.saves.length - 1;
     const already = !q && (chain.mask & mask) === mask;
-    if (wallet && already) return <><div className="bk-code"><pre className="t-data">{sentence}</pre></div>{!last && <p className="bk-status bk-recorded t-content" role="status"><Check size={16} aria-hidden /> {t("Already saved. Go on to the next page.", "Đã lưu rồi. Sang trang tiếp theo.")}</p>}</>;
-    if (wallet && agentOk === false) return <><div className="bk-code"><pre className="t-data">{sentence}</pre></div>
-      <p className="bk-status t-content sw-warn" role="alert"><Lock size={16} aria-hidden /> {t("This wallet has no Agent ID yet, so it can't save. Claim your Agent ID (app → Wallet → Agent ID banner), then come back.", "Ví này chưa có Agent ID nên chưa lưu được. Nhận Agent ID (app → Ví → banner Agent ID) rồi quay lại.")}</p></>;
+    // The Copy button stays whenever there is a wallet; the state is a line under it.
+    const note: ReactNode = !wallet ? null
+      : already ? (last ? null : <p className="bk-status bk-recorded t-content" role="status"><Check size={16} aria-hidden /> {t("Already saved. Go on to the next page.", "Đã lưu rồi. Sang trang tiếp theo.")}</p>)
+      : agentOk === false ? <p className="bk-status t-content sw-warn" role="alert"><Lock size={16} aria-hidden /> {t("This wallet has no Agent ID yet, so it can't save. Claim your Agent ID (steps in Course 1, page 2), then come back.", "Ví này chưa có Agent ID nên chưa lưu được. Nhận Agent ID (cách làm ở Khóa học 1, trang 2) rồi quay lại.")}</p>
+      : published === false ? <p className="bk-status t-content"><Lock size={16} aria-hidden /> {t("Opens soon.", "Sắp mở.")}</p>
+      : null;
     return <>{walletBox}{!wallet || published === false
-      ? <><div className="bk-code"><pre className="t-data">{sentence}</pre></div>{wallet && <p className="bk-status t-content"><Lock size={16} aria-hidden /> {t("Opens soon.", "Sắp mở.")}</p>}</>
+      ? <div className="bk-code"><pre className="t-data">{sentence}</pre></div>
       : <Code text={sentence} copy={savePrompt(sentence, { wallet, academy: ACADEMY, bookId: book.chainId, mask, calldata: completeCalldata(book.chainId, mask) }, lang)}
-          onCopied={last ? () => setRec({ phase: "copied", since: Date.now() }) : undefined} />}</>;
+          onCopied={last ? () => setRec({ phase: "copied", since: Date.now() }) : undefined} />}{note}</>;
   };
   // Temporary status words (owner approves).
   const status: ReactNode = !wallet ? null
@@ -138,7 +153,7 @@ export default function Reader({ bookId, day, side, wallet: realWallet, setWalle
     : null;
 
   const page = (which: "learn" | "practice") => {
-    const c: Ctx = { track, setTrack, wallet, setWallet, save, status };
+    const c: Ctx = { track, setTrack, wallet, setWallet, save, status, ready, setReady };
     const no = 2 * target + (which === "learn" ? 1 : 2);
     return (
       <article className={`mz-col mz-${which}`} aria-label={t(`Page ${no}`, `Trang ${no}`)}>
@@ -152,8 +167,8 @@ export default function Reader({ bookId, day, side, wallet: realWallet, setWalle
     <ol className="mz-toc-list">
       {names.map((n, i) => {
         const sp = Math.floor(i / 2), on = i === pageNo - 1;
-        return <li key={i}><button className={`mz-toc-row ${on ? "on" : ""}`} aria-current={on ? "page" : undefined}
-          onClick={() => { onPick?.(); nav(sp, i % 2 ? "practice" : "learn"); }}><span>{two(i + 1)}</span>{n}</button></li>;
+        return <li key={i}><button className={`mz-toc-row ${on ? "on" : ""}`} aria-current={on ? "page" : undefined} disabled={i >= open}
+          onClick={() => { onPick?.(); nav(sp, i % 2 ? "practice" : "learn"); }}><span>{i >= open ? <Lock size={12} aria-label={t("Locked", "Đang khoá")} /> : two(i + 1)}</span>{n}</button></li>;
       })}
     </ol>
   );
@@ -169,7 +184,7 @@ export default function Reader({ bookId, day, side, wallet: realWallet, setWalle
         <div className="mz-bar">
           <Label>{t("Course", "Khóa học")} {two(book.id)} — {book.title[lang]}</Label>
           <span className="mz-bar-right">
-            <Label>{t(`Page ${pageNo} / ${PAGES}`, `Trang ${pageNo} / ${PAGES}`)}{wide && pageNo < PAGES && <span className="mz-hint">{t(" · Space → next", " · Space → trang sau")}</span>}</Label>
+            <Label>{t(`Page ${pageNo} / ${PAGES}`, `Trang ${pageNo} / ${PAGES}`)}{wide && pageNo < Math.min(PAGES, open) && <span className="mz-hint">{t(" · Space → next", " · Space → trang sau")}</span>}</Label>
             <a className="sw-x" href="/courses" aria-label={t("Close course", "Đóng khóa học")}><X size={16} aria-hidden /></a>
           </span>
         </div>
@@ -183,9 +198,9 @@ export default function Reader({ bookId, day, side, wallet: realWallet, setWalle
           <button className="sw-pg" onClick={() => stepPage(-1)} disabled={pageNo === 1}><ArrowLeft size={16} aria-hidden /> <span>{t("Previous", "Trước")}</span></button>
           {wide
             ? <ol className="mz-dots" aria-label={t(`${PAGES} pages`, `${PAGES} trang`)}>{[...Array(PAGES)].map((_, i) => (
-                <li key={i}><button aria-label={`${t("Page", "Trang")} ${i + 1}`} aria-current={i === pageNo - 1 ? "step" : undefined} className={`mz-dot ${i === pageNo - 1 ? "on" : ""} ${done ? "done" : ""}`} onClick={() => nav(Math.floor(i / 2), i % 2 ? "practice" : "learn")} /></li>))}</ol>
+                <li key={i}><button aria-label={`${t("Page", "Trang")} ${i + 1}`} aria-current={i === pageNo - 1 ? "step" : undefined} disabled={i >= open} className={`mz-dot ${i === pageNo - 1 ? "on" : ""} ${done ? "done" : ""}`} onClick={() => nav(Math.floor(i / 2), i % 2 ? "practice" : "learn")} /></li>))}</ol>
             : <button className="sw-pg" onClick={() => tocRef.current?.showModal()}><List size={16} aria-hidden /> <span>{t("Contents", "Mục lục")}</span></button>}
-          <button className="sw-pg" onClick={() => stepPage(1)} disabled={pageNo === PAGES}><span>{t("Next", "Tiếp")}</span> <ArrowRight size={16} aria-hidden /></button>
+          <button className="sw-pg" onClick={() => stepPage(1)} disabled={pageNo === PAGES || pageNo >= open}><span>{t("Next", "Tiếp")}</span> <ArrowRight size={16} aria-hidden /></button>
         </footer>
       </main>
 

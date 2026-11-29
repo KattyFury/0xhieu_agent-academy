@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { ArrowLeftRight, Bot, Clock, Coins, FileCheck, Landmark, Store, Target, Wallet } from "lucide-react";
 import { useT } from "../i18n";
-import { Ask, H1, H2, List, Ok, P, Rich, SaveHelp, SaveStep, Say, Steps, type BookContent, type Ctx, type TitleRef } from "./Pages";
+import { PhoneCheck, Ask, H1, H2, List, Ok, P, Rich, SaveHelp, SaveStep, Say, Steps, type BookContent, type Ctx, type TitleRef } from "./Pages";
 import { Fig, Flow, Note, Rows } from "./Art";
 
 const H3 = ({ text }: { text: string }) => <h3 className="t-header">{text}</h3>;
@@ -32,11 +32,13 @@ const useSaveIntro = () => {
   return t("Tap Copy below, paste it to your AI, send. Developer Mode must be on; expired? Turn it on again as in Course 1, page 12.", "Bấm Chép bên dưới, dán cho AI, rồi gửi. Developer Mode phải đang bật; hết hạn thì bật lại như Khóa học 1, trang 12.");
 };
 
-function Page1({ titleRef }: TitleRef) {
+function Page1({ titleRef, ready, setReady }: TitleRef & Pick<Ctx, "ready" | "setReady">) {
   const t = useT();
   const n = useNames();
   return <>
     <H1 text={n[0]} titleRef={titleRef} />
+    <H3 text={t("Before you start", "Trước khi học")} />
+    <PhoneCheck ready={ready} setReady={setReady} />
     <H3 text={t("Receive", "Nhận")} />
     <List items={[
       t("You give your wallet address to the sender.", "Bạn đưa địa chỉ ví cho người gửi."),
@@ -305,11 +307,12 @@ function Page12({ save, status }: Pick<Ctx, "save" | "status">) {
 }
 
 export const book2: BookContent = {
+  gate: 1,
   saves: [0x00fn, 0x0ffn, 0xfffn], // pages 4, 8, 12 (the contract keeps bits already saved)
   usePageNames: () => useNames(),
   page: (p, which, c) => {
     switch (`${p}${which[0]}`) {
-      case "0l": return <Page1 titleRef={c.titleRef} />;
+      case "0l": return <Page1 titleRef={c.titleRef} ready={c.ready} setReady={c.setReady} />;
       case "0p": return <Page2 />;
       case "1l": return <Page3 titleRef={c.titleRef} />;
       case "1p": return <Page4 save={c.save} />;

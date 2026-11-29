@@ -128,6 +128,9 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 .mz-toc { position: sticky; top: var(--ds-space-24); border-top: 3px solid #000; padding-top: var(--ds-space-16); }
 .mz-toc-row { display: grid; grid-template-columns: 28px 1fr; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--ds-swiss-hair); padding: var(--ds-space-8) 0; cursor: pointer; font: inherit; color: var(--ds-color-grey); }
 .mz-toc-row:hover { color: #000; }
+.mz-toc-row:disabled, .mz-toc-row:disabled:hover { color: var(--ds-color-grey); cursor: not-allowed; }
+.mz-dot:disabled { cursor: not-allowed; }
+.mz-dot:disabled::before { border-color: var(--ds-swiss-hair); }
 .mz-toc-row.on { color: #000; font-weight: 700; border-left: 4px solid var(--ds-accent); padding-left: var(--ds-space-8); }
 .mz-col { border-top: 3px solid #000; padding-top: var(--ds-space-16); display: flex; flex-direction: column; gap: var(--ds-space-16); min-width: 0; }
 .mz-col .t-page { outline: none; }
@@ -367,3 +370,8 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
   .cert-dialog .bk-field { gap: var(--ds-space-4); }
   .cert-dialog .input, .cert-dialog .sw-btns .btn { height: 40px; }
 }
+
+/* App screenshots */
+.guide-shot { display: block; width: 100%; max-width: 280px; height: auto; border: 1px solid #000; }
+.guide-shot.wide { max-width: 100%; }
+.guide-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ds-space-8); }

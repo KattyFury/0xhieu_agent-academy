@@ -4,7 +4,7 @@ import { ArrowRight, Bot, Check, Lock, Monitor, Pointer, Smartphone, X, type Luc
 import { useT } from "../i18n";
 
 /** A step: where to do it, short title + words/prompt on the left, an example picture on the right (below on phones). */
-export function Step({ on, title, art, children }: { on: "pc" | "phone" | "any" | "ai"; title: string; art?: ReactNode; children?: ReactNode }) {
+export function Step({ on, title, art, real, children }: { on: "pc" | "phone" | "any" | "ai"; title: string; art?: ReactNode; real?: boolean; children?: ReactNode }) {
   const t = useT();
   const where = { pc: [Monitor, t("On your computer", "Trên máy tính")], phone: [Smartphone, t("On your phone", "Trên điện thoại")], any: [Monitor, t("Computer or phone", "Máy tính hoặc điện thoại")], ai: [Bot, t("In the chat with your AI", "Trong khung chat với AI")] } as const;
   const [Icon, label] = where[on];
@@ -15,7 +15,7 @@ export function Step({ on, title, art, children }: { on: "pc" | "phone" | "any" 
           <p className="art-where sw-label"><Icon size={12} aria-hidden /> {label}</p>
           <p className="t-content"><strong>{title}</strong></p>{children}
         </div>
-        {art && <figure className="art"><figcaption className="sw-label">{t("Example picture", "Hình ví dụ")}</figcaption>{art}</figure>}
+        {art && <figure className="art"><figcaption className="sw-label">{real ? t("Screenshot: Binance App", "Ảnh chụp: app Binance") : t("Example picture", "Hình ví dụ")}</figcaption>{art}</figure>}
       </div>
     </li>
   );
@@ -162,3 +162,12 @@ export const Note = () => {
   const t = useT();
   return <p className="art-note sw-label">{t("Pictures are drawings. Your screen may look different.", "Hình chỉ để minh hoạ. Màn hình thật có thể khác.")}</p>;
 };
+
+/** A real Binance App screenshot (owner's, from a new account). Never add one with a login QR (red line). */
+export const Shot = ({ name, alt, wide }: { name: string; alt: string; wide?: boolean }) =>
+  <img className={wide ? "guide-shot wide" : "guide-shot"} src={`/guide/${name}.webp`} alt={alt} loading="lazy" />;
+
+export function GuideLink({ page }: { page: "install" | "ai-pro" }) {
+  const t = useT();
+  return <p className="t-secondary">{t("Pictures for these steps are in Binance's official guide: ", "Xem hình các bước này trong hướng dẫn chính thức của Binance: ")}<a className="sw-link" href={`https://web3.binance.com/en/dev-docs/products/agentic-wallet/${page}`} target="_blank" rel="noreferrer">{page === "install" ? "Install Agentic Wallet" : "Use in Binance AI Pro"}</a></p>;
+}
