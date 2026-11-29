@@ -31,7 +31,7 @@ To record chapters, a learner's Agentic Wallet needs a little BNB for gas. The s
 
 - Only Agent ID holders: the server checks `balanceOf(address) > 0` on the Agent ID contract before sending.
 - Once per address (stored in Cloudflare KV), and only if the wallet holds less than 0.0002 BNB.
-- At most 20 top-ups per UTC day.
+- At most 50 top-ups per UTC day.
 - Sent from a dedicated relayer wallet `0x49CBB7477b163F4613f08995E1dE61a502b2A43c` that only holds the BNB for this; its key is a Worker secret, never in this repo.
 
 ## Develop

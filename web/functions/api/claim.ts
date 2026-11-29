@@ -13,7 +13,7 @@ const RPCS = ["https://bsc-dataseed.binance.org", "https://bsc-rpc.publicnode.co
 const transport = () => fallback(RPCS.map((u) => http(u)));
 const SEND_WEI = 250000000000000n; // 0.00025 BNB, enough for every lesson
 const ENOUGH_WEI = 200000000000000n; // wallets with 0.0002 BNB or more don't need it
-const DAILY_CAP = 20;
+const DAILY_CAP = 50;
 const IP_DAILY_CAP = 5; // sends per network address per UTC day: stops one script from draining the relayer
 const nftAbi = parseAbi(["function balanceOf(address) view returns (uint256)"]);
 
