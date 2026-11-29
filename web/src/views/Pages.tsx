@@ -3,7 +3,7 @@
 // Status words (gas button, save) and the X share text are temporary: the owner approves them (spec §9.5).
 import { useState, type ReactNode, type Ref } from "react";
 import type { Address } from "viem";
-import { Bot, Check, CircleCheck, CircleX, Copy, Eye, Keyboard, Link2, Loader2, ShieldCheck, Smartphone, User, Wallet } from "lucide-react";
+import { Bot, Check, CircleCheck, Copy, Eye, Keyboard, Link2, Loader2, ShieldCheck, Smartphone, User, Wallet } from "lucide-react";
 import { BSCSCAN, isAddr } from "../chain";
 import { useT } from "../i18n";
 import { Btn, Chat, Connected, GuideLink, Shot, Fig, Flow, Help, Meter, Need, Note, Phone, Preview, Rows, Step, Tick, Toggle, Window } from "./Art";
@@ -125,8 +125,8 @@ function usePageNames(track: Track) {
   return [
     t("What is Binance Agentic Wallet?", "Binance Agentic Wallet là gì?"),
     t("Get your wallet and Agent ID (on your phone)", "Tạo ví và nhận Agent ID (trên điện thoại)"),
-    t("Choose your AI", "Chọn AI của bạn"),
-    track === "pro" ? t("Sign in", "Đăng nhập") : t("Install and sign in", "Cài và đăng nhập"),
+    t("Choose how to use your wallet", "Chọn cách để dùng ví của bạn"),
+    t("Connect your AI to the wallet", "Kết nối AI với ví"),
     t("Wallet address and Agent ID", "Địa chỉ ví và Agent ID"),
     t("Check your Agent ID and get your address", "Kiểm tra Agent ID và lấy địa chỉ ví"),
     "Gas",
@@ -228,41 +228,57 @@ export function PhoneCheck({ ready, setReady, wallet, setWallet }: Pick<Ctx, "re
 export function Page2({ ready, setReady, wallet, setWallet }: Pick<Ctx, "ready" | "setReady" | "wallet" | "setWallet">) {
   const t = useT();
   return <>
+    <Stages now={1} />
     <H2 text={t("Get your wallet and Agent ID (on your phone)", "Tạo ví và nhận Agent ID (trên điện thoại)")} />
     <PhoneCheck ready={ready} setReady={setReady} wallet={wallet} setWallet={setWallet} />
   </>;
 }
 
+/** The course's three stages, shown where one ends and the next begins. */
+function Stages({ now }: { now: 1 | 2 | 3 }) {
+  const t = useT();
+  const names = [t("Get a wallet", "Có ví"), t("Connect your AI to it", "Kết nối AI với ví"), t("Use the wallet", "Dùng ví")];
+  return (
+    <ol className="stages" aria-label={t("Course stages", "Các bước của khóa học")}>
+      {names.map((n, i) => <li key={n} className={i + 1 === now ? "on" : ""} aria-current={i + 1 === now ? "step" : undefined}>
+        <span className="sw-label">{i + 1 < now ? <Check size={12} aria-label={t("Done", "Xong")} /> : null} {t("Step", "Bước")} {i + 1}</span><span className="t-secondary">{n}</span></li>)}
+    </ol>
+  );
+}
+
 export function Page3({ picked, setTrack, titleRef }: { picked: Track | null; setTrack: (t: Track) => void } & TitleRef) {
   const t = useT();
-  const card = (k: Track, title: string, tag: string | null, sub: string | null, pros: string[], cons: string[], button: string) => (
+  const labels = [t("What it is", "Là gì"), t("Cost", "Chi phí"), t("Setup", "Cài đặt"), t("Device", "Thiết bị")];
+  const card = (k: Track, title: string, facts: string[], button: string) => (
     <div className={`setup-card pick-card ${picked === k ? "on" : ""}`}>
-      <span className="flex items-center gap-2 t-header">{title}{tag && <span className="chip chip-accent t-label">{tag}</span>}</span>
-      {sub && <span className="t-secondary">{sub}</span>}
-      <ul className="pick-list">
-        {pros.map((s) => <li key={s} className="t-secondary"><CircleCheck size={16} className="pick-pro" aria-label="+" />{s}</li>)}
-        {cons.map((s) => <li key={s} className="t-secondary"><CircleX size={16} className="pick-con" aria-label="−" />{s}</li>)}
-      </ul>
+      <span className="t-header">{title}</span>
+      <dl className="pick-facts">{facts.map((f, i) => <div key={labels[i]}><dt className="sw-label">{labels[i]}</dt><dd className="t-content"><Rich text={f} /></dd></div>)}</dl>
       <button className={`btn t-button ${picked === k ? "btn-primary" : "btn-ghost"}`} aria-pressed={picked === k} onClick={() => setTrack(k)}>
         {picked === k && <Check size={16} aria-hidden />} {button}
       </button>
     </div>
   );
   return <>
-    <H1 text={t("Choose your AI", "Chọn AI của bạn")} titleRef={titleRef} />
-    <P text={t("Binance Agentic Wallet is a new wallet just for the AI. It is separate from the Binance Wallet you may already have (MPC Wallet).", "Binance Agentic Wallet là một ví mới, riêng cho AI. Nó tách biệt với ví Binance Wallet bạn có thể đang dùng (MPC Wallet).")} />
-    <P text={t("Pick one of two paths. The next pages show only the path you pick.", "Chọn một trong hai đường. Bạn chọn đường nào thì các trang sau chỉ hiện đường đó.")} />
-    <P text={t("**New to this?** Never used Claude Code, Codex or Gemini CLI? Pick **Binance AI Pro**: nothing to install.", "**Mới làm quen?** Chưa từng dùng Claude Code, Codex hay Gemini CLI thì chọn **Binance AI Pro**: không cần cài gì.")} />
+    <Stages now={2} />
+    <H1 text={t("Choose how to use your wallet", "Chọn cách để dùng ví của bạn")} titleRef={titleRef} />
+    <P text={t("You have your Agentic Wallet and Agent ID. But the wallet **does nothing by itself**: you need an AI. You tell the AI what to do, and the AI uses the wallet for you.", "Bạn đã có Ví Agentic và Agent ID. Nhưng ví **không tự làm gì**: bạn cần một AI. Bạn ra lệnh cho AI, AI dùng ví làm giúp bạn.")} />
+    <Fig><Flow items={[[User, t("You give an order", "Bạn ra lệnh")], [Bot, t("An AI (choose which one below)", "AI (chọn AI nào ở dưới)")], [Wallet, t("uses your Agentic Wallet (you have it)", "dùng Ví Agentic (bạn đã có)")]]} /></Fig>
+    <P text={t("**There are 2 choices.** The next pages show only the one you pick.", "**Có 2 lựa chọn.** Bạn chọn cái nào thì các trang sau chỉ hiện đường đó.")} />
     <div className="setup-cards">
-      {card("own", t("Your own AI", "AI của bạn"), t("If you code", "Cho người rành máy tính"), "Claude Code, Codex, Gemini CLI…",
-        [t("Use the AI you already know", "Dùng AI bạn đã quen"), t("Can do every step", "Làm được mọi bước")],
-        [t("Needs Node.js 18+ and the skill", "Phải cài Node.js 18+ và skill"), t("Needs a computer", "Cần có máy tính")],
-        t("Choose your own AI", "Chọn AI của bạn"))}
-      {card("pro", "Binance AI Pro", t("Easiest", "Dễ nhất"), t("Chat with AI right in the Binance App or website", "Chat với AI ngay trong app hoặc web Binance"),
-        [t("Ready to use, nothing to install", "Có sẵn, không cần cài"), t("Claim an Agent ID and get 2.5 million free AI tokens (AI usage credits, not crypto). Free tokens are FCFS.", "Nhận Agent ID được tặng 2,5 triệu token AI (lượt dùng AI, không phải tiền crypto). Số token tặng theo FCFS.")],
-        [t("Only 250K AI tokens a week by default, then you pay", "Mặc định chỉ 250K token AI mỗi tuần, hết phải mua"), t("May not be available in your country yet", "Có thể chưa dùng được ở nước bạn")],
-        t("Choose Binance AI Pro", "Chọn Binance AI Pro"))}
+      {card("own", t("An AI you already have", "AI bạn đang có"), [
+        t("Claude Code, Codex, Gemini CLI… on your computer. The normal web chat of ChatGPT or Gemini won't work.", "Claude Code, Codex, Gemini CLI… trên máy tính của bạn. Chat ChatGPT hay Gemini trên web không làm được."),
+        t("**No extra cost** beyond the AI plan you already use.", "**Không tốn thêm** ngoài gói AI bạn đang dùng."),
+        t("You add the wallet skill (needs Node.js 18+).", "Phải cài thêm skill ví (cần Node.js 18+)."),
+        t("A computer.", "Máy tính."),
+      ], t("Use the AI I have", "Dùng AI tôi đang có"))}
+      {card("pro", "Binance AI Pro", [
+        t("An AI from Binance, used in the Binance App or website. May not be available in your country yet.", "AI do Binance cung cấp, dùng trong app hoặc web Binance. Có thể chưa dùng được ở nước bạn."),
+        t("**Uses AI credits** (called tokens, not crypto). You get some free; by default 250K a week. When they run out you buy more. Claiming an Agent ID gives 2.5 million free, first come first served.", "**Tốn credit** (gọi là token AI, không phải tiền crypto). Được tặng một ít, mặc định 250K mỗi tuần; hết thì phải mua thêm. Nhận Agent ID được tặng 2,5 triệu, ai đến trước được trước."),
+        t("Nothing to install.", "Không cần cài."),
+        t("Phone or computer.", "Điện thoại hoặc máy tính."),
+      ], t("Use Binance AI Pro", "Dùng Binance AI Pro"))}
     </div>
+    <P text={t("**Which one?** Already use Claude Code, Codex or Gemini CLI: pick **the AI you have**. Use none of them: pick **Binance AI Pro**.", "**Chọn thế nào?** Đã dùng Claude Code, Codex hoặc Gemini CLI: chọn **AI bạn đang có**. Chưa dùng cái nào: chọn **Binance AI Pro**.")} />
     {picked && <p className="bk-status bk-recorded t-content" role="status"><Check size={16} aria-hidden /> {t("Chosen. Tap Next.", "Đã chọn. Bấm Tiếp.")}</p>}
   </>;
 }
@@ -272,7 +288,9 @@ export function Page4({ track }: { track: Track }) {
   const pr = usePrompts();
   const notYet: [string, string] = [t("The app says signed in, but the AI says not connected", "App báo xong, nhưng AI báo chưa kết nối"), t("Believe the AI. Tell it: “Sign in again”.", "Tin theo AI. Nói với nó: “Đăng nhập lại”.")];
   if (track === "own") return <>
-    <H2 text={t("Install and sign in", "Cài và đăng nhập")} />
+    <Stages now={2} />
+    <H2 text={t("Connect your AI to the wallet", "Kết nối AI với ví")} />
+    <P text={t("Now connect the AI you picked to your wallet.", "Giờ nối AI bạn vừa chọn vào ví.")} />
     <Need items={[
       ["pc", t("A computer", "Một máy tính")],
       ["ai", t("Claude Code, Codex or Gemini CLI, already working on it", "Claude Code, Codex hoặc Gemini CLI đã dùng được trên máy đó")],
@@ -314,7 +332,9 @@ export function Page4({ track }: { track: Track }) {
     <Note />
   </>;
   return <>
-    <H2 text={t("Sign in", "Đăng nhập")} />
+    <Stages now={2} />
+    <H2 text={t("Connect your AI to the wallet", "Kết nối AI với ví")} />
+    <P text={t("Now connect the AI you picked to your wallet.", "Giờ nối AI bạn vừa chọn vào ví.")} />
     <Need items={[
       ["phone", t("A phone with the Binance App, signed in", "Điện thoại có app Binance, đã đăng nhập")],
       ["ai", t("Binance AI Pro (may not be available in your country yet)", "Binance AI Pro (có thể chưa dùng được ở nước bạn)")],
@@ -364,7 +384,9 @@ export function Page6({ track }: { track: Track }) {
   const t = useT();
   const pr = usePrompts();
   return <>
+    <Stages now={3} />
     <H2 text={t("Check your Agent ID and get your address", "Kiểm tra Agent ID và lấy địa chỉ ví")} />
+    <P text={t("Your AI is connected. Now use the wallet: start with two questions.", "AI đã nối với ví. Giờ bắt đầu dùng ví bằng hai câu hỏi đầu tiên.")} />
     <Steps>
       <Ask title={t("Check your Agent ID", "Kiểm tra Agent ID")} q={t("Have I claimed my Agent ID? What is it?", "Tôi đã nhận Agent ID chưa? Tên là gì?")}
         reply={<Rows rows={[[t("Claimed", "Đã nhận"), t("Yes", "Có")], ["Agent ID", "you.ai"]]} />}

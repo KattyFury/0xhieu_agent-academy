@@ -21,6 +21,7 @@ Agent Academy = a learning platform of short courses about AI agents: read a lit
 - Later pages are locked until the learner confirms (`academy.ready`) or the saved wallet holds an Agent ID (`BookContent.gate`). `?qa=notready` shows the locked state.
 - Owner: only the Agent ID step needs our own pictures; other phone steps link Binance's official guide. Path into the wallet: menu buttons → Khác (More) → Agentic Wallet.
 - Nothing is captured after face verification (claim confirm / done screens): don't invent them.
+- Flow (owner 2026-11-29): 3 stages shown by `Stages` on pages 2 (get a wallet), 3-4 (connect your AI) and 6 (use the wallet). Page 3 "Choose how to use your wallet": why an AI is needed + 2 cards (what / cost / setup / device); an AI you already have = no extra cost, Binance AI Pro = uses credits.
 - Save points keep the Copy button once a wallet is saved, show which wallet, and offer "Change wallet".
 - Free gas is on the claim step with two pools (see Live). Limits tested locally with parallel requests; no real send has been seen under these rules yet.
 - Still unverified: Binance AI Pro with the save prompt (`baw` commands); page 4 phone sign-in has no real screenshots.
