@@ -87,7 +87,8 @@ export default function Reader({ bookId, day, side, wallet: realWallet, setWalle
 
   // Phone check: pages after `gate` stay locked until the learner confirms, or their saved wallet holds an Agent ID.
   const [readyState, setReadyState] = useState(() => localStorage.getItem(READY_KEY) === "1");
-  const setReady = () => { localStorage.setItem(READY_KEY, "1"); setReadyState(true); };
+  // Confirming also moves on when the check is a page of its own (course 1, page 2).
+  const setReady = () => { localStorage.setItem(READY_KEY, "1"); setReadyState(true); if (content.gate === 2 && side === "practice" && target === 0) go(`/course/${book.id}/1`); };
   const ready = q ? q !== "notready" : readyState || agentOk === true;
   const checking = !q && !!realWallet && agentOk === null; // don't bounce a returning learner while the chain answers
   const open = ready || checking ? PAGES : content.gate;
@@ -153,7 +154,7 @@ export default function Reader({ bookId, day, side, wallet: realWallet, setWalle
     : null;
 
   const page = (which: "learn" | "practice") => {
-    const c: Ctx = { track, setTrack, wallet, setWallet, save, status, ready, setReady };
+    const c: Ctx = { track, picked: q === "own" || q === "pro" ? q : trackState, setTrack, wallet, setWallet, save, status, ready, setReady };
     const no = 2 * target + (which === "learn" ? 1 : 2);
     return (
       <article className={`mz-col mz-${which}`} aria-label={t(`Page ${no}`, `Trang ${no}`)}>

@@ -12,7 +12,7 @@ export type Track = "own" | "pro";
 
 /** What the reader hands to a book's pages. `save(i, sentence)` = save point i (wallet box if needed + the command; copy adds the technical block). `status` = the last save's status line. */
 export type Ctx = {
-  titleRef?: Ref<HTMLHeadingElement>; track: Track; setTrack: (t: Track) => void;
+  titleRef?: Ref<HTMLHeadingElement>; track: Track; picked?: Track | null; setTrack: (t: Track) => void;
   wallet: Address | null; setWallet: (a: Address | null) => void;
   save: (i: number, sentence: string) => ReactNode; status: ReactNode;
   ready: boolean; setReady: () => void;
@@ -95,7 +95,7 @@ export function SaveStep({ title, intro, me, block }: { title: string; intro: st
 export function SaveHelp() {
   const t = useT();
   return <Help items={[
-    [t("The AI says Developer Mode is off or expired (351802)", "AI báo Developer Mode đang tắt hoặc hết hạn (351802)"), t("Binance App → Agentic Wallet → settings icon at the top right → turn on Developer Mode. Then send the command again.", "App Binance → Agentic Wallet → biểu tượng cài đặt góc trên bên phải → bật Developer Mode. Rồi gửi lại câu lệnh.")],
+    [t("The AI says Developer Mode is off or expired (351802)", "AI báo Developer Mode đang tắt hoặc hết hạn (351802)"), t("Binance App → More → Agentic Wallet → settings icon at the top right → turn on Developer Mode. Then send the command again.", "App Binance → Khác → Agentic Wallet → biểu tượng cài đặt góc trên bên phải → bật Developer Mode. Rồi gửi lại câu lệnh.")],
     [t("The AI says “execution reverted”", "AI báo “execution reverted”"), t("Usually these pages are already saved, or the wallet has no Agent ID. Reload this page: if it says “Already saved”, you're done.", "Thường là các trang này đã lưu rồi, hoặc ví chưa có Agent ID. Tải lại trang này: thấy “Đã lưu rồi” là xong.")],
     [t("The AI says there isn't enough BNB for gas", "AI báo không đủ BNB để trả gas"), t("Course 1, page 7: enter your wallet to get free gas (once per Agent ID). Or add a little BNB on BNB Smart Chain.", "Khóa học 1, trang 7: nhập ví để nhận gas miễn phí (một lần cho mỗi Agent ID). Hoặc nạp một ít BNB trên mạng BNB Smart Chain.")],
     [t("The AI says PENDING_CONFIRMATION", "AI báo PENDING_CONFIRMATION"), t("Open the Binance App and approve the transaction there. Then ask your AI again.", "Mở app Binance và duyệt giao dịch ở đó. Rồi hỏi lại AI.")],
@@ -173,6 +173,7 @@ export function Page1({ titleRef }: TitleRef) {
 export function PhoneCheck({ ready, setReady }: Pick<Ctx, "ready" | "setReady">) {
   const t = useT();
   const [how, setHow] = useState(false);
+  const confirm = () => { setHow(false); window.scrollTo(0, 0); setReady(); };
   // One step = one screenshot. The app in the pictures is in Vietnamese; English text translates each button.
   const shot = (n: number, title: string, text: string) => (
     <Step on="phone" real title={title} art={<Shot name={`p2-${n}`} alt={title} />}><p className="t-content"><Rich text={text} /></p></Step>
@@ -183,7 +184,7 @@ export function PhoneCheck({ ready, setReady }: Pick<Ctx, "ready" | "setReady">)
     {ready
       ? <p className="bk-status bk-recorded t-content" role="status"><Check size={16} aria-hidden /> {t("You have both. Go on.", "Bạn đã có đủ. Học tiếp nhé.")}</p>
       : <div className="bk-record">
-          <button className="btn btn-primary t-button" onClick={setReady}><Check size={16} aria-hidden /> {t("I have both", "Tôi có đủ cả hai")}</button>
+          <button className="btn btn-primary t-button" onClick={confirm}><Check size={16} aria-hidden /> {t("I have both", "Tôi có đủ cả hai")}</button>
           {!how && <button className="btn btn-ghost t-button" onClick={() => setHow(true)}>{t("Not yet, show me how", "Chưa, chỉ tôi cách làm")}</button>}
         </div>}
     {ready && !how && <div><button className="btn btn-ghost t-button" onClick={() => setHow(true)}>{t("Show the steps", "Xem lại các bước")}</button></div>}
@@ -213,7 +214,7 @@ export function PhoneCheck({ ready, setReady }: Pick<Ctx, "ready" | "setReady">)
       </Steps>
       <GuideLink page="ai-pro" />
       <P text={t("**Bonus:** claiming an Agent ID gets you 2.5 million free AI Pro tokens (AI usage credits, not crypto). FCFS, first come first served, and nobody knows when it ends.", "**Quà:** nhận Agent ID được tặng 2,5 triệu token AI Pro (lượt dùng AI, không phải tiền crypto). Số token tặng theo FCFS, ai đến trước được trước, chưa biết khi nào kết thúc.")} />
-      {!ready && <div className="bk-record"><button className="btn btn-primary t-button" onClick={setReady}><Check size={16} aria-hidden /> {t("Done, I have both", "Xong, tôi có đủ cả hai")}</button></div>}
+      {!ready && <div className="bk-record"><button className="btn btn-primary t-button" onClick={confirm}><Check size={16} aria-hidden /> {t("Done, I have both", "Xong, tôi có đủ cả hai")}</button></div>}
     </>}
   </>;
 }
@@ -226,18 +227,18 @@ export function Page2({ ready, setReady }: Pick<Ctx, "ready" | "setReady">) {
   </>;
 }
 
-export function Page3({ track, setTrack, titleRef }: { track: Track; setTrack: (t: Track) => void } & TitleRef) {
+export function Page3({ picked, setTrack, titleRef }: { picked: Track | null; setTrack: (t: Track) => void } & TitleRef) {
   const t = useT();
   const card = (k: Track, title: string, tag: string | null, sub: string | null, pros: string[], cons: string[], button: string) => (
-    <div className={`setup-card pick-card ${track === k ? "on" : ""}`}>
+    <div className={`setup-card pick-card ${picked === k ? "on" : ""}`}>
       <span className="flex items-center gap-2 t-header">{title}{tag && <span className="chip chip-accent t-label">{tag}</span>}</span>
       {sub && <span className="t-secondary">{sub}</span>}
       <ul className="pick-list">
         {pros.map((s) => <li key={s} className="t-secondary"><CircleCheck size={16} className="pick-pro" aria-label="+" />{s}</li>)}
         {cons.map((s) => <li key={s} className="t-secondary"><CircleX size={16} className="pick-con" aria-label="−" />{s}</li>)}
       </ul>
-      <button className={`btn t-button ${track === k ? "btn-primary" : "btn-ghost"}`} aria-pressed={track === k} onClick={() => setTrack(k)}>
-        {track === k && <Check size={16} aria-hidden />} {button}
+      <button className={`btn t-button ${picked === k ? "btn-primary" : "btn-ghost"}`} aria-pressed={picked === k} onClick={() => setTrack(k)}>
+        {picked === k && <Check size={16} aria-hidden />} {button}
       </button>
     </div>
   );
@@ -256,6 +257,7 @@ export function Page3({ track, setTrack, titleRef }: { track: Track; setTrack: (
         [t("Only 250K AI tokens a week by default, then you pay", "Mặc định chỉ 250K token AI mỗi tuần, hết phải mua"), t("May not be available in your country yet", "Có thể chưa dùng được ở nước bạn")],
         t("Choose Binance AI Pro", "Chọn Binance AI Pro"))}
     </div>
+    {picked && <p className="bk-status bk-recorded t-content" role="status"><Check size={16} aria-hidden /> {t("Chosen. Tap Next.", "Đã chọn. Bấm Tiếp.")}</p>}
   </>;
 }
 
@@ -272,7 +274,7 @@ export function Page4({ track }: { track: Track }) {
     ]}>
       <p className="t-content">{t("Don't have these AI tools? The normal ChatGPT or Gemini web chat won't work. Go back to page 3 and pick Binance AI Pro.", "Chưa có mấy AI này? Chat ChatGPT hay Gemini trên web không làm được. Quay lại trang 3, chọn Binance AI Pro.")}</p>
     </Need>
-    <GuideLink page="install" />
+    <GuideLink page="install" pictures />
     <Steps>
       <Step on="pc" title={t("Teach your AI to use the wallet", "Dạy AI cách dùng ví")} art={<Chat me={t("Install the wallet skill for me", "Cài skill ví giúp tôi")}><p className="art-ok t-content"><Check size={16} aria-hidden /> {t("Installed", "Cài xong")}</p></Chat>}>
         <p className="t-content">{t("A “skill” is a guide pack that shows your AI how to use the wallet. Tap Copy, paste into your AI, press Enter.", "“Skill” là gói hướng dẫn để AI biết dùng ví. Bấm Chép, dán vào khung chat của AI, rồi nhấn Enter.")}</p>
@@ -284,14 +286,14 @@ export function Page4({ track }: { track: Track }) {
         <p className="t-content">{t("The AI gives you a link and a 6-character code. Keep the code on screen.", "AI đưa một đường link và mã 6 ký tự. Để mã đó trên màn hình.")}</p>
       </Step>
       <Step on="phone" title={t("Scan the QR code, compare the codes", "Quét mã QR, so hai mã")}>
-        <p className="t-content">{t("On your computer, click the AI's link. A web page opens with a QR code (a square pattern). Scan it with the Binance App on your phone. The code in the app must be exactly the one your AI gave you.", "Trên máy tính, bấm vào link AI đưa. Trang web mở ra có mã QR (ô vuông chấm đen). Dùng app Binance trên điện thoại quét mã đó. Mã trong app phải giống hệt mã AI đưa.")}</p>
+        <p className="t-content">{t("On your computer, click the AI's link. A web page opens with a QR code (a square pattern). On your phone, open the Binance App and tap the scan icon at the top right of the home screen, then point it at the code. The code in the app must be exactly the one your AI gave you.", "Trên máy tính, bấm vào link AI đưa. Trang web mở ra có mã QR (ô vuông chấm đen). Trên điện thoại, mở app Binance, bấm biểu tượng quét (khung vuông) góc trên bên phải trang chủ rồi đưa vào mã. Mã trong app phải giống hệt mã AI đưa.")}</p>
         <p className="art-stop t-content">{t("Didn't ask to sign in, or see an unknown IP warning? Don't confirm.", "Bạn không hề yêu cầu đăng nhập, hoặc thấy cảnh báo IP lạ? Đừng xác nhận.")}</p>
       </Step>
       <Step on="phone" title={t("Tick the Secure Auto Sign box, then Confirm", "Tick ô Secure Auto Sign, rồi Confirm")}>
-        <p className="t-content">{t("The box is under the code. It lets your AI do small tasks by itself, within your limit.", "Ô này nằm dưới mã. Tick vào để AI tự làm việc nhỏ, trong hạn mức của ví.")}</p>
+        <p className="t-content">{t("The box is under the code. It lets your AI do small tasks by itself, within your limit. If your app is not in English, the button names are translated.", "Ô này nằm dưới mã. Tick vào để AI tự làm việc nhỏ, trong hạn mức của ví. App tiếng Việt thì tên nút được dịch ra, nút Confirm là nút xác nhận.")}</p>
       </Step>
       <Step on="phone" title={t("Tick the 3 safety checks", "Tick 3 ô an toàn")}>
-        <p className="t-content">{t("Read them, tick all 3, tap Continue.", "Đọc, tick đủ 3 ô, rồi bấm Continue.")}</p>
+        <p className="t-content">{t("Read them, tick all 3, tap Continue.", "Đọc, tick đủ 3 ô, rồi bấm nút tiếp tục (Continue).")}</p>
       </Step>
       <Step on="pc" title={t("Check that it worked", "Kiểm tra đã được chưa")} art={<Chat me={pr.connected}><Connected /></Chat>}>
         <Code text={pr.connected} />
@@ -311,14 +313,14 @@ export function Page4({ track }: { track: Track }) {
       ["phone", t("A phone with the Binance App, signed in", "Điện thoại có app Binance, đã đăng nhập")],
       ["ai", t("Binance AI Pro (may not be available in your country yet)", "Binance AI Pro (có thể chưa dùng được ở nước bạn)")],
     ]} />
-    <GuideLink page="ai-pro" />
+    <GuideLink page="ai-pro" pictures />
     <Steps>
       <Step on="any" title={t("Open Binance AI", "Mở Binance AI")}>
         <p className="t-content">{t("Open Binance AI in the app, or type ai.binance.com in your browser. Tap Activate.", "Mở Binance AI trong app, hoặc gõ ai.binance.com trên trình duyệt. Bấm Activate.")}</p>
       </Step>
       <Step on="any" title={t("Ask it to sign in", "Bảo AI đăng nhập")}>
         <Code text={pr.login} />
-        <p className="t-content">{t("A sign-in card opens in the chat. Follow it. No wallet yet? Create one now.", "Một thẻ đăng nhập hiện ra ngay trong chat. Làm theo thẻ. Chưa có ví thì tạo luôn.")}</p>
+        <p className="t-content">{t("A sign-in card opens in the chat. Follow it.", "Một thẻ đăng nhập hiện ra ngay trong chat. Làm theo thẻ.")}</p>
       </Step>
       <Step on="any" title={t("Check that it worked", "Kiểm tra đã được chưa")} art={<Chat me={pr.connected}><Connected /></Chat>}>
         <Code text={pr.connected} />
@@ -478,7 +480,7 @@ export function Page10() {
         reply={<><Say text={t("Your daily limits (used today: 0):", "Hạn mức mỗi ngày của bạn (hôm nay đã dùng 0):")} /><Rows rows={[[t("General trading", "Giao dịch chung"), t("50,000 USD", "50.000 USD")], ["DeFi", t("5,000 USD", "5.000 USD")], [t("Prediction (off)", "Dự đoán (đang tắt)"), t("5,000 USD", "5.000 USD")], ["x402", "20 USD"], ["Developer Mode", t("1,000 USD", "1.000 USD")]]} /></>}
         ok={t("Your AI says the general daily trading limit is 50,000 USD, 0 used, 50,000 USD left. Plus the separate limits for DeFi, Prediction, x402 and Developer Mode.", "AI báo hạn mức giao dịch chung mỗi ngày là 50.000 USD, đã dùng 0, còn lại 50.000 USD. Kèm hạn mức riêng của DeFi, Dự đoán, x402 và Developer Mode.")} />
     </Steps>
-    <P text={t("Any type the AI marks “off” can't be used yet. To turn it on or change a limit: Binance App → Agentic Wallet → settings icon at the top right.", "Loại nào AI ghi \"tắt\" thì chưa dùng được. Muốn bật hoặc đổi hạn mức: Binance App → Agentic Wallet → biểu tượng cài đặt góc trên bên phải.")} />
+    <P text={t("Any type the AI marks “off” can't be used yet. To turn it on or change a limit: Binance App → More → Agentic Wallet → settings icon at the top right.", "Loại nào AI ghi \"tắt\" thì chưa dùng được. Muốn bật hoặc đổi hạn mức: Binance App → Khác → Agentic Wallet → biểu tượng cài đặt góc trên bên phải.")} />
     <Note />
   </>;
 }
@@ -511,7 +513,7 @@ export function Page12({ save, status }: Pick<Ctx, "save" | "status">) {
     <h3 className="t-header">{t("Part 1: Turn on Developer Mode", "Phần 1: Bật Developer Mode")}</h3>
     <Steps>
       <Step on="phone" title={t("Turn on Developer Mode", "Bật Developer Mode")} art={<Phone title="Agentic Wallet"><p className="t-content">{t("Settings (top right)", "Cài đặt (góc trên bên phải)")}</p><Toggle text="Developer Mode" /></Phone>}>
-        <p className="t-content">{t("In the app: Agentic Wallet → settings icon at the top right → Developer Mode. It lets the AI sign things like saving your progress, lasts 7 days and has its own limit.", "Trong app: Agentic Wallet → biểu tượng cài đặt góc trên bên phải → Developer Mode. Nó cho AI ký những việc như lưu tiến độ, dùng được 7 ngày và có hạn mức riêng.")}</p>
+        <p className="t-content">{t("In the app: More (in the menu buttons) → Agentic Wallet → settings icon at the top right → Developer Mode. It lets the AI sign things like saving your progress, lasts 7 days and has its own limit.", "Trong app: Khác (ở hàng nút menu) → Agentic Wallet → biểu tượng cài đặt góc trên bên phải → Developer Mode. Nó cho AI ký những việc như lưu tiến độ, dùng được 7 ngày và có hạn mức riêng.")}</p>
       </Step>
       <Ask title={t("Check it's on", "Kiểm tra đã bật")} q={pr.devLimit}
         reply={<Say text={t("Developer Mode is on until Dec 4. Daily limit 1,000 USD, 0 used today. Each successful use extends it.", "Developer Mode đang bật đến 04/12. Hạn mức 1.000 USD mỗi ngày, hôm nay đã dùng 0. Mỗi lần dùng thành công sẽ được gia hạn.")} />}
@@ -537,7 +539,7 @@ export const book1: BookContent = {
     switch (`${p}${which[0]}`) {
       case "0l": return <Page1 titleRef={c.titleRef} />;
       case "0p": return <Page2 ready={c.ready} setReady={c.setReady} />;
-      case "1l": return <Page3 track={c.track} setTrack={c.setTrack} titleRef={c.titleRef} />;
+      case "1l": return <Page3 picked={c.picked ?? null} setTrack={c.setTrack} titleRef={c.titleRef} />;
       case "1p": return <Page4 track={c.track} />;
       case "2l": return <Page5 titleRef={c.titleRef} />;
       case "2p": return <Page6 track={c.track} />;

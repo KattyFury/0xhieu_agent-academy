@@ -265,9 +265,9 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 .art-meter { height: 16px; background: var(--ds-accent); border: 1px solid #000; }
 .art-meter i { display: block; height: 100%; background: #000; }
 .art-rows { display: flex; flex-direction: column; margin: 0; border-top: 1px solid #000; }
-.art-rows > div { display: flex; justify-content: space-between; align-items: baseline; gap: var(--ds-space-12); padding: var(--ds-space-8) 0; border-bottom: 1px solid var(--ds-swiss-hair); }
+.art-rows > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--ds-space-12); padding: var(--ds-space-8) 0; border-bottom: 1px solid var(--ds-swiss-hair); }
 .art-rows dt { color: var(--ds-color-grey); }
-.art-rows dd { margin: 0; text-align: right; display: flex; align-items: center; gap: var(--ds-space-4); overflow-wrap: anywhere; }
+.art-rows dd { flex: 1 0 auto; max-width: 100%; justify-content: flex-end; margin: 0; text-align: right; display: flex; align-items: center; gap: var(--ds-space-4); overflow-wrap: anywhere; }
 .art-good { color: var(--ds-color-green-text); flex: none; }
 @media (max-width: 640px) { .art-step { grid-template-columns: 1fr; gap: var(--ds-space-12); } .art { width: 100%; max-width: 320px; } .art-fig { max-width: none; } .art-flow { flex-direction: column; align-items: stretch; } .art-flow li { flex-direction: column; align-items: stretch; } .art-arrow { align-self: center; transform: rotate(90deg); } }
 
@@ -322,7 +322,6 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
   .bk-steps > li { padding-left: var(--ds-space-48); }
   .setup-cards { grid-template-columns: 1fr; }
   .setup-card + .setup-card { border-left: 0; border-top: 1px solid #000; padding-left: 0; }
-  .sw-pg span { display: none; }
   .cert { grid-template-columns: 1fr; }
   .cert-l, .cert-compact .cert-l { padding: var(--ds-space-24); border-right: 0; }
   .cert-seal { min-height: 140px; border-top: 1px solid #000; }

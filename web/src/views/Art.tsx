@@ -167,7 +167,7 @@ export const Note = () => {
 export const Shot = ({ name, alt, wide }: { name: string; alt: string; wide?: boolean }) =>
   <img className={wide ? "guide-shot wide" : "guide-shot"} src={`/guide/${name}.webp`} alt={alt} loading="lazy" />;
 
-export function GuideLink({ page }: { page: "install" | "ai-pro" }) {
+export function GuideLink({ page, pictures }: { page: "install" | "ai-pro"; pictures?: boolean }) {
   const t = useT();
-  return <p className="t-secondary">{t("Pictures for these steps are in Binance's official guide: ", "Xem hình các bước này trong hướng dẫn chính thức của Binance: ")}<a className="sw-link" href={`https://web3.binance.com/en/dev-docs/products/agentic-wallet/${page}`} target="_blank" rel="noreferrer">{page === "install" ? "Install Agentic Wallet" : "Use in Binance AI Pro"}</a></p>;
+  return <p className="t-secondary">{pictures ? t("Pictures for these steps are in Binance's official guide: ", "Xem hình các bước này trong hướng dẫn chính thức của Binance: ") : t("Official Binance guide: ", "Hướng dẫn chính thức của Binance: ")}<a className="sw-link" href={`https://web3.binance.com/en/dev-docs/products/agentic-wallet/${page}`} target="_blank" rel="noreferrer">{page === "install" ? "Install Agentic Wallet" : "Use in Binance AI Pro"}</a></p>;
 }
