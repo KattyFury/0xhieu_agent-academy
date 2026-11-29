@@ -411,7 +411,7 @@ export function Page7({ wallet, setWallet, titleRef }: { wallet: Address | null;
     sent: <>{t("Wallet saved. Sent you ", "Đã lưu ví và gửi bạn ")}<strong>{res?.amount} BNB</strong>{t(" for gas. ", " làm gas. ")}{res?.txHash && <a className="link" href={`${BSCSCAN}/tx/${res.txHash}`} target="_blank" rel="noreferrer">{t("View", "Xem")}</a>}</>,
     enough: <>{t("Wallet saved. It already has ", "Đã lưu ví. Ví đã có ")}<strong>{res?.balance} BNB</strong>{t(" for gas, so no gas is sent.", " làm gas nên không được tặng thêm.")}</>,
     already: t("Wallet saved. This wallet already got its gas.", "Đã lưu ví. Ví này đã nhận gas rồi."),
-    "no-agent-id": t("Wallet saved. This wallet has no Agent ID yet, so no gas is sent. Claim your Agent ID in the app first.", "Đã lưu ví. Ví này chưa có Agent ID nên chưa được tặng gas. Nhận Agent ID trong app trước."),
+    "no-agent-id": t("Wallet saved. This wallet has no Agent ID, so no gas is sent. Check it is your Agentic Wallet address. No Agent ID yet? See page 2.", "Đã lưu ví. Ví này không có Agent ID nên chưa được tặng gas. Kiểm tra xem có đúng địa chỉ Ví Agentic không. Chưa có Agent ID thì xem trang 2."),
     cap: t("Wallet saved. Free gas is out for today.", "Đã lưu ví. Hết gas tặng hôm nay."),
     out: t("Wallet saved. Free gas is out.", "Đã lưu ví. Hết quỹ gas."),
     limit: t("Wallet saved. Too many requests today.", "Đã lưu ví. Quá nhiều yêu cầu hôm nay."),

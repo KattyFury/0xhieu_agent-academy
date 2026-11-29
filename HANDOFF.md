@@ -1,4 +1,4 @@
-# HANDOFF: Agent Academy (2026-11-28)
+# HANDOFF: Agent Academy (2026-11-29)
 
 Spec: `docs/spec-v1.2.md` (platform; §14 = decisions). Course text: `web/src/views/Pages.tsx` (course 1), `Pages2.tsx` (course 2); reworked for beginners 2026-11-28 (owner asked; owner has not re-read every line). Rules: `CLAUDE.md`. History: `docs/archive/`.
 
@@ -15,6 +15,16 @@ Agent Academy = a learning platform of short courses about AI agents: read a lit
 - `/status` layout: fits one screen; 3 number columns (wallets, certificates per course) + wallet table (yellow check = certificate, links to BscScan); only the table scrolls. ds-check 0 issues.
 - Counter catch-up: publicnode answers 429 to the Worker during backfill, so it advanced about 10k blocks per run (chunks already read are kept). On 2026-11-26 it was ~132k blocks behind and moving; not yet seen caught up.
 - Giveaway list: `cd web && npx tsx scripts/certified-wallets.ts <bookId 2|3>`: wallets from `/api/status`, each checked with `hasCertificate`, owner left out; it stops if the counter is behind. Never trust old `getLogs` from publicnode (returns `[]` with no error).
+
+## Phone check + user walk-throughs (deployed 2026-11-29)
+- Course 1: old pages 1+2 merged; **page 2 = wallet + Agent ID on the phone** (9 real app screenshots `web/public/guide/p2-*.webp` from the owner's new account, app in Vietnamese; address and account number masked). Course 2 page 1 starts with the same check (`PhoneCheck`).
+- Later pages are locked until the learner confirms (`academy.ready`) or the saved wallet holds an Agent ID (`BookContent.gate`). `?qa=notready` shows the locked state.
+- Owner: only the Agent ID step needs our own pictures; other phone steps link Binance's official guide. Path into the wallet: menu buttons → Khác (More) → Agentic Wallet.
+- Nothing is captured after face verification (claim confirm / done screens): don't invent them.
+- Save points keep the Copy button once a wallet is saved, show which wallet, and offer "Change wallet".
+- Open question (owner): move free gas to the claim step? Today `/api/claim` requires an Agent ID (main anti-abuse rule). Not changed.
+- Still unverified: Binance AI Pro with the save prompt (`baw` commands); page 4 phone sign-in has no real screenshots.
+- QA: headless Chrome over CDP works for tall phone pages; the Chrome extension times out on them.
 
 ## Beginner rework (deployed 2026-11-28, Worker version 490842ab)
 - Goal (owner): a non-technical person can finish both courses. Owner rejected wall-of-text pages and the word "Terminal".

@@ -136,10 +136,11 @@ export default function Reader({ bookId, day, side, wallet: realWallet, setWalle
     // The Copy button stays whenever there is a wallet; the state is a line under it.
     const note: ReactNode = !wallet ? null
       : already ? (last ? null : <p className="bk-status bk-recorded t-content" role="status"><Check size={16} aria-hidden /> {t("Already saved. Go on to the next page.", "Đã lưu rồi. Sang trang tiếp theo.")}</p>)
-      : agentOk === false ? <p className="bk-status t-content sw-warn" role="alert"><Lock size={16} aria-hidden /> {t("This wallet has no Agent ID yet, so it can't save. Claim your Agent ID (steps in Course 1, page 2), then come back.", "Ví này chưa có Agent ID nên chưa lưu được. Nhận Agent ID (cách làm ở Khóa học 1, trang 2) rồi quay lại.")}</p>
+      : agentOk === false ? <p className="bk-status t-content sw-warn" role="alert"><Lock size={16} aria-hidden /> {t("This wallet has no Agent ID, so it can't save. Check you pasted your Agentic Wallet address (not your regular Binance Wallet). No Agent ID yet? Do Course 1, page 2, then reload this page.", "Ví này không có Agent ID nên chưa lưu được. Kiểm tra xem bạn có dán đúng địa chỉ Ví Agentic không (không phải Ví Binance thường). Chưa có Agent ID thì làm theo Khóa học 1, trang 2, rồi tải lại trang này.")}</p>
       : published === false ? <p className="bk-status t-content"><Lock size={16} aria-hidden /> {t("Opens soon.", "Sắp mở.")}</p>
       : null;
-    return <>{walletBox}{!wallet || published === false
+    const which: ReactNode = wallet && !already && <p className="t-secondary">{t("Saving for wallet ", "Đang lưu cho ví ")}{wallet.slice(0, 6)}…{wallet.slice(-4)} · <button type="button" className="sw-link" onClick={() => { setWallet(null); setAddr(""); setRec({ phase: "idle" }); }}>{t("Change wallet", "Đổi ví")}</button></p>;
+    return <>{walletBox}{which}{!wallet || published === false
       ? <div className="bk-code"><pre className="t-data">{sentence}</pre></div>
       : <Code text={sentence} copy={savePrompt(sentence, { wallet, academy: ACADEMY, bookId: book.chainId, mask, calldata: completeCalldata(book.chainId, mask) }, lang)}
           onCopied={last ? () => setRec({ phase: "copied", since: Date.now() }) : undefined} />}{note}</>;
@@ -147,7 +148,8 @@ export default function Reader({ bookId, day, side, wallet: realWallet, setWalle
   // Temporary status words (owner approves).
   const status: ReactNode = !wallet ? null
     : done ? <div className="bk-record"><p className="bk-status bk-recorded t-content" role="status"><Check size={16} aria-hidden /> {t("Saved.", "Đã lưu.")}</p>
-        <button className="btn btn-primary t-button" onClick={openCert}><Award size={16} aria-hidden /> {t("Open certificate", "Mở chứng chỉ")}</button></div>
+        <button className="btn btn-primary t-button" onClick={openCert}><Award size={16} aria-hidden /> {t("Open certificate", "Mở chứng chỉ")}</button>
+        {book.id === 1 && <a className="btn btn-dark t-button" href="/course/2/0">{t("Next: Course 2", "Học tiếp Khóa học 2")} <ArrowRight size={16} aria-hidden /></a>}</div>
     : rec.phase === "copied" ? <p className="bk-status t-secondary" role="status"><Loader2 size={14} className="animate-spin" /> {t("Waiting for your save…", "Đang chờ bạn lưu…")}</p>
     : rec.phase === "timeout" ? <div className="bk-record"><p className="bk-status t-secondary" role="status">{t("Not saved yet.", "Chưa thấy lưu.")}</p>
         <button className="btn btn-dark t-button" onClick={() => { setRec({ phase: "copied", since: Date.now() }); loadMask(); }}>{t("Try again", "Thử lại")}</button></div>
