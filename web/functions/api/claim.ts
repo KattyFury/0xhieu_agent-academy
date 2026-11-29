@@ -1,17 +1,22 @@
 // POST /api/claim { address } -> the relayer wallet sends free gas straight to `address`.
-// No faucet contract. Rules (owner 2026-11-29): no Agent ID needed (learners need the gas to claim it), only a wallet with
-// 0 BNB, once per address, 1 per network per day, DAILY_CAP per UTC day. The limits are counted in worker/gate.ts.
-// RELAYER_KEY lives only in a Worker secret (copy in D:\Codes\.secrets\keys.env).
-import { createPublicClient, createWalletClient, fallback, http, isAddress, type Hex } from "viem";
+// No faucet contract. Two pools, each with its own relayer wallet (limits in worker/gate.ts), picked by whether the
+// address holds an Agent ID. "claim" pool (no Agent ID): only a wallet with 0 BNB. "learn" pool (Agent ID holder):
+// only a wallet under 0.0002 BNB. Each address gets at most one send from each pool.
+// RELAYER_KEY (learn) and CLAIM_RELAYER_KEY (claim) live only in Worker secrets (copies in D:\Codes\.secrets\keys.env).
+import { createPublicClient, createWalletClient, fallback, http, isAddress, parseAbi, type Hex } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import { bsc } from "viem/chains";
-import { DAILY_CAP } from "../../worker/gate";
+import { POOLS, type Pool } from "../../worker/gate";
 
-interface Env { RELAYER_KEY: string; GAS: KVNamespace; GATE: DurableObjectNamespace; TG_BOT_TOKEN?: string; TG_CHAT_ID?: string }
+interface Env { RELAYER_KEY: string; CLAIM_RELAYER_KEY: string; GAS: KVNamespace; GATE: DurableObjectNamespace; TG_BOT_TOKEN?: string; TG_CHAT_ID?: string }
 
+const AGENT_ID = "0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F";
+const nftAbi = parseAbi(["function balanceOf(address) view returns (uint256)"]);
 const RPCS = ["https://bsc-dataseed.binance.org", "https://bsc-rpc.publicnode.com"]; // the second answers if the first rate-limits
 const transport = () => fallback(RPCS.map((u) => http(u)));
 const SEND_WEI = 250000000000000n; // 0.00025 BNB: claiming the Agent ID (at least 0.0001) plus every lesson save
+const LOW_WEI = 200000000000000n; // learn pool: wallets with 0.0002 BNB or more don't need it
+const NAME: Record<Pool, string> = { claim: "Agent ID pool", learn: "lesson pool" };
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
@@ -30,25 +35,36 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
   let address = "";
   try { address = String(((await request.json()) as { address?: string }).address ?? "").trim(); } catch { /* fallthrough */ }
   if (!isAddress(address)) return json({ status: "invalid", error: "That doesn't look like a wallet address." }, 400);
-  if (!env.RELAYER_KEY || !env.GAS || !env.GATE) return json({ status: "error", error: "Free gas isn't set up yet." }, 503);
-  const key = `sent:${address.toLowerCase()}`;
-  if (await env.GAS.get(key)) return json({ status: "already" }); // includes every send made before the gate existed
+  if (!env.GAS || !env.GATE) return json({ status: "error", error: "Free gas isn't set up yet." }, 503);
 
   const pub = createPublicClient({ chain: bsc, transport: transport() });
-  const balance = await pub.getBalance({ address });
-  if (balance > 0n) return json({ status: "enough", balance: fmt(balance) });
+  const [ids, balance] = await Promise.all([
+    pub.readContract({ address: AGENT_ID, abi: nftAbi, functionName: "balanceOf", args: [address] }),
+    pub.getBalance({ address }),
+  ]);
+  const pool: Pool = ids === 0n ? "claim" : "learn";
+  const relayerKey = pool === "claim" ? env.CLAIM_RELAYER_KEY : env.RELAYER_KEY;
+  if (!relayerKey) return json({ status: "error", error: "Free gas isn't set up yet." }, 503);
+  // "sent:" = the lesson pool, including every send made before there were two pools.
+  const key = `${pool === "claim" ? "sent-id" : "sent"}:${address.toLowerCase()}`;
+  if (await env.GAS.get(key)) return json({ status: "already" });
+  if (pool === "claim" ? balance > 0n : balance >= LOW_WEI) return json({ status: "enough", balance: fmt(balance) });
 
-  const account = privateKeyToAccount(env.RELAYER_KEY as Hex);
+  const account = privateKeyToAccount(relayerKey as Hex);
   const relayer = await pub.getBalance({ address: account.address });
   if (relayer < SEND_WEI * 2n) {
-    await telegram(env, `relayer is OUT of BNB (${fmt(relayer)} BNB), learners get nothing. Top up ${account.address}`);
+    const warned = `warned:${pool}:${new Date().toISOString().slice(0, 10)}`; // one warning a day, however many people ask
+    if (!(await env.GAS.get(warned))) {
+      await env.GAS.put(warned, "1", { expirationTtl: 3 * 86400 });
+      await telegram(env, `${NAME[pool]} is OUT of BNB (${fmt(relayer)} BNB).${pool === "learn" ? " Learners get nothing, top up" : " It stays off unless you top up"} ${account.address}`);
+    }
     return json({ status: "out" });
   }
 
   const utcDay = new Date().toISOString().slice(0, 10);
   const ip = request.headers.get("cf-connecting-ip") ?? "unknown";
   const gate = async (op: "reserve" | "release") => {
-    const res = await env.GATE.get(env.GATE.idFromName("gas")).fetch("https://gate/", { method: "POST", body: JSON.stringify({ op, day: utcDay, ip, address }) });
+    const res = await env.GATE.get(env.GATE.idFromName("gas")).fetch("https://gate/", { method: "POST", body: JSON.stringify({ op, pool, day: utcDay, ip, address }) });
     return (await res.json()) as { result: "ok" | "already" | "cap" | "limit"; today: number };
   };
   // Reserve before sending, so parallel requests can't pass the limits together.
@@ -60,7 +76,7 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
     const txHash = await wallet.sendTransaction({ to: address, value: SEND_WEI });
     await env.GAS.put(key, txHash);
     const left = relayer - SEND_WEI;
-    await telegram(env, `sent ${fmt(SEND_WEI)} BNB gas to ${short(address)} (${slot.today}/${DAILY_CAP} today). Relayer left ${fmt(left)} BNB (~${String(left / SEND_WEI)} sends). https://bscscan.com/tx/${txHash}`);
+    await telegram(env, `sent ${fmt(SEND_WEI)} BNB gas to ${short(address)} (${NAME[pool]}, ${slot.today}/${POOLS[pool].dailyCap} today). Pool left ${fmt(left)} BNB (~${String(left / SEND_WEI)} sends). https://bscscan.com/tx/${txHash}`);
     return json({ status: "sent", txHash, amount: fmt(SEND_WEI) });
   } catch {
     await env.GAS.delete(key);

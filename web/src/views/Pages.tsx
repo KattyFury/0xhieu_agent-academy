@@ -97,7 +97,7 @@ export function SaveHelp() {
   return <Help items={[
     [t("The AI says Developer Mode is off or expired (351802)", "AI báo Developer Mode đang tắt hoặc hết hạn (351802)"), t("Binance App → More → Agentic Wallet → settings icon at the top right → turn on Developer Mode. Then send the command again.", "App Binance → Khác → Agentic Wallet → biểu tượng cài đặt góc trên bên phải → bật Developer Mode. Rồi gửi lại câu lệnh.")],
     [t("The AI says “execution reverted”", "AI báo “execution reverted”"), t("Usually these pages are already saved, or the wallet has no Agent ID. Reload this page: if it says “Already saved”, you're done.", "Thường là các trang này đã lưu rồi, hoặc ví chưa có Agent ID. Tải lại trang này: thấy “Đã lưu rồi” là xong.")],
-    [t("The AI says there isn't enough BNB for gas", "AI báo không đủ BNB để trả gas"), t("Course 1, page 7: enter your wallet to get free gas (only for a wallet with 0 BNB, once). Or add a little BNB on BNB Smart Chain.", "Khóa học 1, trang 7: nhập ví để nhận gas miễn phí (chỉ ví đang có 0 BNB, một lần). Hoặc nạp một ít BNB trên mạng BNB Smart Chain.")],
+    [t("The AI says there isn't enough BNB for gas", "AI báo không đủ BNB để trả gas"), t("Course 1, page 7: enter your wallet to get free gas (for a wallet under 0.0002 BNB, once). Or add a little BNB on BNB Smart Chain.", "Khóa học 1, trang 7: nhập ví để nhận gas miễn phí (ví còn dưới 0,0002 BNB, một lần). Hoặc nạp một ít BNB trên mạng BNB Smart Chain.")],
     [t("The AI says PENDING_CONFIRMATION", "AI báo PENDING_CONFIRMATION"), t("Open the Binance App and approve the transaction there. Then ask your AI again.", "Mở app Binance và duyệt giao dịch ở đó. Rồi hỏi lại AI.")],
     [t("The AI says it was blocked as high risk (351803)", "AI báo bị chặn vì rủi ro cao (351803)"), t("Stop. Don't confirm and don't look for a way around it.", "Dừng lại. Đừng xác nhận và đừng tìm cách khác để làm.")],
     [t("I closed the page and missed my certificate", "Lỡ đóng trang, chưa thấy chứng chỉ"), t("Tap Certificate at the top of the site and paste your wallet address.", "Bấm Chứng chỉ ở thanh trên cùng của trang và dán địa chỉ ví.")],
@@ -211,7 +211,7 @@ export function PhoneCheck({ ready, setReady, wallet, setWallet }: Pick<Ctx, "re
         <Step on="phone" real title={t("Get gas, then tap Add BNB", "Lấy gas, rồi bấm Nạp BNB")} art={<Shot name="p2-7" alt={t("Screen with your wallet address and the Add BNB button", "Màn hình có địa chỉ ví và nút Nạp BNB")} />}>
           <p className="t-content"><Rich text={t("Your Agent ID will be tied to the wallet address on this screen. You need at least 0.0001 BNB on BNB Chain for the network fee.", "Agent ID sẽ gắn với địa chỉ ví trên màn này. Cần ít nhất 0,0001 BNB trên BNB Chain để trả phí mạng.")} /></p>
           <GasBox wallet={wallet} setWallet={setWallet}>
-            <p className="t-content"><Rich text={t("**No BNB? We send you some, free.** Tap the copy icon next to the address, paste it here, tap Get free gas. When it arrives, go back to the app and carry on. Once per wallet, only for a wallet with 0 BNB, 1 per network per day, limited each day.", "**Chưa có BNB? Bọn mình tặng.** Bấm biểu tượng chép cạnh địa chỉ, dán vào đây, bấm Nhận gas. Tiền về thì quay lại app làm tiếp. Mỗi ví một lần, chỉ ví đang có 0 BNB, mỗi mạng 1 lượt một ngày, số lượt mỗi ngày có hạn.")} /></p>
+            <p className="t-content"><Rich text={t("**No BNB? We send you some, free.** Tap the copy icon next to the address, paste it here, tap Get free gas. When it arrives, go back to the app and carry on. Only for a wallet with 0 BNB, once. The number of sends is limited.", "**Chưa có BNB? Bọn mình tặng.** Bấm biểu tượng chép cạnh địa chỉ, dán vào đây, bấm Nhận gas. Tiền về thì quay lại app làm tiếp. Chỉ ví đang có 0 BNB, một lần. Số lượt có hạn.")} /></p>
           </GasBox>
           <p className="t-content"><Rich text={t("Have your own BNB instead? Tap **“Nạp BNB”** (Add BNB).", "Muốn tự nạp thì bấm **Nạp BNB**.")} /></p>
         </Step>
@@ -401,7 +401,7 @@ function GasBox({ wallet, setWallet, children }: { wallet: Address | null; setWa
   const [err, setErr] = useState("");
   const [res, setRes] = useState<{ status: string; txHash?: string; amount?: string; balance?: string } | null>(null);
   const bad = t("That doesn't look like a wallet address (0x + 40 characters).", "Đây không giống địa chỉ ví (0x + 40 ký tự).");
-  // One button: save the wallet, then the server sends a little gas only if the wallet has 0 BNB (rules in functions/api/claim.ts).
+  // One button: save the wallet, then the server picks the pool and decides (rules in functions/api/claim.ts).
   const submit = async () => {
     const a = v.trim();
     if (!isAddr(a)) return setErr(bad);
@@ -418,9 +418,9 @@ function GasBox({ wallet, setWallet, children }: { wallet: Address | null; setWa
     sent: <>{t("Wallet saved. Sent you ", "Đã lưu ví và gửi bạn ")}<strong>{res?.amount} BNB</strong>{t(" for gas. ", " làm gas. ")}{res?.txHash && <a className="link" href={`${BSCSCAN}/tx/${res.txHash}`} target="_blank" rel="noreferrer">{t("View", "Xem")}</a>}</>,
     enough: <>{t("Wallet saved. It already has ", "Đã lưu ví. Ví đã có ")}<strong>{res?.balance} BNB</strong>{t(", so no free gas is sent.", " nên không được tặng thêm gas.")}</>,
     already: t("Wallet saved. This wallet already got its gas.", "Đã lưu ví. Ví này đã nhận gas rồi."),
-    cap: t("Wallet saved. Free gas is out for today.", "Đã lưu ví. Hết gas tặng hôm nay."),
-    out: t("Wallet saved. Free gas is out.", "Đã lưu ví. Hết quỹ gas."),
-    limit: t("Wallet saved. Your network already got free gas today (1 per day). Try tomorrow, or add BNB yourself.", "Đã lưu ví. Mạng của bạn hôm nay đã nhận gas rồi (1 lượt mỗi ngày). Mai thử lại, hoặc tự nạp BNB."),
+    cap: t("Wallet saved. Free gas is out for today. Try tomorrow, or add BNB yourself.", "Đã lưu ví. Hết gas tặng hôm nay. Mai thử lại, hoặc tự nạp BNB."),
+    out: t("Wallet saved. This free gas fund is empty. Add BNB yourself.", "Đã lưu ví. Quỹ gas tặng này đã hết. Bạn tự nạp BNB nhé."),
+    limit: t("Wallet saved. Your network has used its free gas for today. Try tomorrow, or add BNB yourself.", "Đã lưu ví. Mạng của bạn đã hết lượt nhận gas hôm nay. Mai thử lại, hoặc tự nạp BNB."),
     error: t("Wallet saved. Couldn't send gas right now. Try again in a minute.", "Đã lưu ví. Chưa gửi được gas, thử lại sau một phút."),
   };
   const good = res?.status === "sent" || res?.status === "enough" || res?.status === "already";
@@ -445,7 +445,7 @@ export function Page7({ wallet, setWallet, titleRef }: { wallet: Address | null;
       t("Gas has 3 levels: low, medium, high.", "Gas có 3 mức: thấp, vừa, cao."),
       t("The real fee is only final when the transaction is done.", "Phí thật chỉ chốt khi giao dịch xong."),
       t("At the end of this course, you record that you finished it on the blockchain to get your certificate. That costs very little gas.", "Cuối khóa học, bạn ghi kết quả học xong lên blockchain để nhận chứng chỉ. Việc này tốn rất ít gas."),
-      t("No BNB for gas yet? Agent Academy gives 0.00025 BNB (under 0.20 USD): once per wallet, only to a wallet with 0 BNB, 1 per network per day, limited each day.", "Chưa có BNB làm gas? Agent Academy tặng 0,00025 BNB (dưới 0,20 USD): mỗi ví một lần, chỉ ví đang có 0 BNB, mỗi mạng 1 lượt một ngày, số lượt mỗi ngày có hạn."),
+      t("No BNB for gas yet? Agent Academy gives 0.00025 BNB (under 0.20 USD). No Agent ID yet: only a wallet with 0 BNB. With an Agent ID: a wallet under 0.0002 BNB. Once each, and the number of sends is limited.", "Chưa có BNB làm gas? Agent Academy tặng 0,00025 BNB (dưới 0,20 USD). Chưa có Agent ID: chỉ ví đang có 0 BNB. Đã có Agent ID: ví còn dưới 0,0002 BNB. Mỗi loại một lần, số lượt có hạn."),
     ]} />
     <GasBox wallet={wallet} setWallet={setWallet}>
       <p className="t-content"><Rich text={t("**Do it now:** paste the 0x address you copied on page 6, then tap Get free gas. Already got gas on page 2? You don't need to do this again, but enter the wallet so the course can save for it.", "**Làm ngay:** dán địa chỉ 0x đã chép ở trang 6 vào ô dưới, rồi bấm Nhận gas. Đã nhận ở trang 2 thì không được nhận lần nữa, nhưng cứ nhập ví để khóa học lưu đúng ví.")} /></p>
