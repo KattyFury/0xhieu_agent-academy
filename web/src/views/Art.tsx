@@ -10,12 +10,14 @@ export function Step({ on, title, art, real, children }: { on: "pc" | "phone" | 
   const [Icon, label] = where[on];
   return (
     <li>
-      <div className={art ? "art-step" : "art-step solo"}>
+      <div className={art && real ? "art-step" : "art-step solo"}>
         <div className="art-words">
           <p className="art-where sw-label"><Icon size={12} aria-hidden /> {label}</p>
           <p className="t-content"><strong>{title}</strong></p>{children}
         </div>
-        {art && <figure className="art"><figcaption className="sw-label">{real ? t("Screenshot: Binance App", "Ảnh chụp: app Binance") : t("Example picture", "Hình ví dụ")}</figcaption>{art}</figure>}
+        {art && (real
+          ? <figure className="art"><figcaption className="sw-label">{t("Screenshot: Binance App", "Ảnh chụp: app Binance")}</figcaption>{art}</figure>
+          : <details className="art-fold"><summary className="sw-label">{t("See an example (drawing)", "Xem ví dụ (hình vẽ)")}</summary><figure className="art">{art}</figure></details>)}
       </div>
     </li>
   );

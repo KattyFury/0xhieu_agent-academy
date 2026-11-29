@@ -377,3 +377,8 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 .guide-shot { display: block; width: 100%; max-width: 280px; height: auto; border: 1px solid #000; }
 .guide-shot.wide { max-width: 100%; }
 .guide-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ds-space-8); }
+
+/* Drawn examples are folded: the words and the prompt come first. */
+.art-fold summary { cursor: pointer; color: var(--ds-color-grey); padding: var(--ds-space-4) 0; }
+.art-fold[open] summary { color: #000; margin-bottom: var(--ds-space-8); }
+.art-fold .art figcaption { display: none; }
