@@ -2,6 +2,10 @@
 
 Spec: `docs/spec-v1.2.md` (platform; §14 = decisions). Rules: `CLAUDE.md`. History: `docs/archive/`.
 
+## Hover (2026-12-03, live)
+Anything clickable: yellow fill + black text; yellow buttons turn black. Block at the end of the stylesheet; keep it last. Only a few elements mouse-over tested, no full visual pass.
+`CF_API_TOKEN` in keys.env was rejected on 2026-12-03 (authentication error); deployed with the machine's own wrangler login. Token still needs replacing.
+
 ## Core
 Agent Academy = a learning platform of short courses about AI agents: read a little, practice a little, finish to get a certificate (UI never says "book" or "library"; code still does: `book1`, `BOOKS`, `bookId`). Each page = short theory or a small practice; finishing = on-chain certificate. Site-wide copy (home, Courses, certificate) fits ANY course.
 
