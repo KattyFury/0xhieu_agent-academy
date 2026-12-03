@@ -382,3 +382,10 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 .art-fold summary { cursor: pointer; color: var(--ds-color-grey); padding: var(--ds-space-4) 0; }
 .art-fold[open] summary { color: #000; margin-bottom: var(--ds-space-8); }
 .art-fold .art figcaption { display: none; }
+
+/* ONE HOVER RULE (owner 2026-12-03): accent fill on anything clickable. Nothing moves. Keep last. */
+@media (hover: hover) {
+  body :is(a[href], button:not(:disabled), summary):not([aria-pressed="true"]):not([aria-selected="true"]):not([aria-checked="true"]):not([aria-current]):not(.btn-primary):hover { background: var(--ds-accent) !important; color: #000 !important; }
+  body .btn-primary:not(:disabled):hover { background: #000 !important; color: #fff !important; }
+  body .sw-pg:not(:disabled):hover span { text-decoration: none; }
+}
