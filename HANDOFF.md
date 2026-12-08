@@ -51,5 +51,5 @@ Agent Academy = a learning platform of short courses about AI agents: read a lit
 - Source files use CRLF (scripted edits must handle it).
 - Owner wants screenshots before claiming done; deploy after verified changes without asking.
 - QA: headless Chrome over CDP works for tall phone pages (the Chrome extension times out on them). After copy changes, crawl all pages in EN and VI for wrong-language lines (EN pages may quote Vietnamese button names only in curly quotes).
-- Design: `D:\Codes xhieu\design` (README "Swiss Editorial"); run `node D:/Codes/0xhieu/design/ds-check.mjs <url> --product 0xhieu-xyz` after UI changes (0 issues). Copy `design/web.css` into `web/src/ds/web.css` when the DS changes.
+- Design: `D:\Codes\0xhieu\design` (README "Swiss Editorial"); run `node D:/Codes/0xhieu/design/ds-check.mjs <url> --product 0xhieu-xyz` after UI changes (0 issues). Copy `design/web.css` into `web/src/ds/web.css` when the DS changes.
 - Foundry: `~/bin/forge.exe`; `contracts/lib` not committed (README has the install command). `ETHERSCAN` key in `D:\Codes\.secrets\keys.env` (also `ACADEMY_CLAIM_RELAYER_KEY`; sync it to the other machine).
