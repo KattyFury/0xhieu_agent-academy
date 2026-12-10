@@ -8,6 +8,7 @@ Anything clickable: yellow fill + black text; yellow buttons turn black. Block a
 
 ## Course 3 "Personal finance" (published 2026-12-10, bookId 4, createBook tx `0x0be0636a9fe4a5f34cf1af2cb1a862726b3f9c41987363d59fb12c86c9fb544c`)
 - `/course/3/0` (`?lang=vi`); on Courses, certificates and `/status` (4 columns). No real learner signature seen yet.
+- **Core + original text: `docs/course3-core-vi.md`** (compare against it before changing the course).
 - Text: `views/Pages3.tsx`. The VI is the owner's document (written with ChatGPT, 2026-12-10): **do not reword it or write lesson copy yourself**; send changes through the owner. EN is a translation, VND kept. No MoonSafe branding or link; the document's 10%/year debt threshold and age-based split are left out on purpose.
 - Calculators in lessons 1, 2, 3, 4, 6 (nothing stored). No wallet needed to learn. Passed quizzes are kept in `localStorage` `academy.quiz3`; page 12 shows the sign step only when all 6 passed (`?qa=passed` forces it).
 - BHYT source links on page 7 checked 2026-12-10; recheck when rules change.
