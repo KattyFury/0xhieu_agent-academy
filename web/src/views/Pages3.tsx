@@ -139,7 +139,7 @@ function Learn1({ titleRef }: TitleRef) {
   const n = useNames();
   return <>
     <H1 text={n[0]} titleRef={titleRef} />
-    <P text={t("I was taught personal finance, but I didn't listen to my teacher, so 2025 hit me hard. That is why I want to share it with you, starting from zero.", "Mình từng được học về tài chính cá nhân nhưng không nghe lời thầy nên 2025 thua ác. Bởi vậy mình muốn chia sẻ với anh em, đi từ số 0 luôn.")} />
+    <P text={t("I was taught personal finance, but I didn't listen to my teacher, so 2025 hit me hard. That is why I want to share it with you, to build a foundation.", "Mình từng được học về tài chính cá nhân nhưng không nghe lời thầy nên 2025 thua ác. Bởi vậy mình muốn chia sẻ với anh em, để xây nền tảng.")} />
     <P text={t("There are 6 steps. Investing is step 5, so don't rush there. Today is step 1.", "Có 6 bậc. Đầu tư nằm tận bậc 5 nên đừng vội nha. Hôm nay mình đi bậc 1.")} />
     <Fig><Stairs now={1} /></Fig>
     <H3 text={t("How much did you have left last month?", "Tháng trước bạn dư bao nhiêu?")} />
