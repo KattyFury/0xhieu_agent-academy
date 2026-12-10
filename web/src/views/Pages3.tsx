@@ -126,7 +126,7 @@ function CashFlow() {
         [t("Left over", "Còn lại"), share(Math.max(0, left)), left],
       ]} />
       <p className="t-content" role="status"><strong>{t("Your cash flow:", "Dòng tiền của bạn:")} {left > 0 ? "+" : ""}{fmt(left)}.</strong>{" "}
-        {left > 0 ? t("You have money left. That money is what builds everything in the next lessons.", "Bạn còn dư. Chính phần dư này sẽ xây mọi thứ ở các bài sau.")
+        {left > 0 ? t("Nice, you have money left. Keep it for the next steps.", "Ngon, còn dư nè. Giữ phần này cho mấy bậc sau.")
           : left === 0 ? t("Nothing is left. Look at the wants first: is there one small thing you can cut?", "Không dư đồng nào. Bạn xem lại phần sở thích trước: có khoản nhỏ nào bớt được không?")
           : t("You spend more than you earn. That gap is coming from savings or debt, so closing it is your first job. Start with the wants.", "Bạn đang tiêu nhiều hơn kiếm. Phần thiếu đang lấy từ tiền để dành hoặc đi vay, nên việc đầu tiên là bịt chỗ hụt này. Bắt đầu từ phần sở thích.")}</p>
     </>}
@@ -139,42 +139,40 @@ function Learn1({ titleRef }: TitleRef) {
   const n = useNames();
   return <>
     <H1 text={n[0]} titleRef={titleRef} />
-    <P text={t("This lesson helps you see where your money goes each month. You need that before anything else: you can't save or invest money you don't know you have.", "Bài này giúp bạn nhìn ra mỗi tháng tiền đi đâu. Việc này phải làm trước tiên, vì bạn không thể để dành hay đầu tư số tiền mà bạn không biết mình có.")} />
-    <H3 text={t("The road in this course", "Con đường của khóa học")} />
-    <P text={t("Many people jump straight to **investing**, which means putting money into something hoping it grows. Then one bad day comes, they need cash, and they have to sell at a loss. So we climb step by step, like stairs. Today you are on step 1.", "Nhiều người nhảy thẳng vào **đầu tư**, tức là bỏ tiền vào một thứ với hy vọng nó lớn lên. Rồi gặp chuyện, cần tiền gấp, họ phải bán lỗ. Vì vậy mình đi từng bậc, như leo cầu thang. Hôm nay bạn ở bậc 1.")} />
+    <P text={t("I was taught personal finance, but I didn't listen to my teacher, so 2025 hit me hard. That is why I want to share it with you, starting from zero.", "Mình từng được học về tài chính cá nhân nhưng không nghe lời thầy nên 2025 thua ác. Bởi vậy mình muốn chia sẻ với anh em, đi từ số 0 luôn.")} />
+    <P text={t("There are 6 steps. Investing is step 5, so don't rush there. Today is step 1.", "Có 6 bậc. Đầu tư nằm tận bậc 5 nên đừng vội nha. Hôm nay mình đi bậc 1.")} />
     <Fig><Stairs now={1} /></Fig>
-    <H3 text={t("Cash flow", "Dòng tiền")} />
-    <P text={t("Think of a water tank. A tap pours water in, and holes at the bottom let water out. **Cash flow** is money in minus money out in the same month.", "Bạn hình dung một cái bồn nước. Vòi chảy nước vào, còn mấy lỗ ở đáy cho nước chảy ra. **Dòng tiền** là tiền vào trừ tiền ra trong cùng một tháng.")} />
-    <Fig><Bars of={1000} rows={[
-      [t("Money in (salary, side jobs)", "Tiền vào (lương, việc làm thêm)"), t("$1,000", "10 triệu"), 1000],
-      [t("Money out (everything you pay)", "Tiền ra (mọi khoản bạn trả)"), t("$800", "8 triệu"), 800],
-      [t("Left over", "Còn lại"), t("+$200", "+2 triệu"), 200],
+    <H3 text={t("How much did you have left last month?", "Tháng trước bạn dư bao nhiêu?")} />
+    <P text={t("Can you answer right away? If not, leave coins and stocks alone for now. Take a $1,000 salary:", "Trả lời được liền không? Chưa được thì coin với cổ phiếu cứ để đó đã. Thử với lương 10 triệu nè:")} />
+    <Fig><Bars of={10} rows={[
+      [t("Rent, food, fuel, power", "Nhà, ăn, xăng, điện"), t("$600", "6 triệu"), 6],
+      [t("Coffee, milk tea, online shopping", "Cà phê, trà sữa, Shopee"), t("$300", "3 triệu"), 3],
+      [t("Left over", "Còn dư"), t("$100", "1 triệu"), 1],
     ]} /></Fig>
-    <P text={t("If something is left, the tank slowly fills up. If you are short every month, the tank empties: your savings shrink or your debt grows.", "Còn dư thì bồn đầy dần. Tháng nào cũng thiếu thì bồn cạn dần: tiền để dành ít đi hoặc nợ nhiều lên.")} />
-    <H3 text={t("Three buckets", "Ba cái hũ")} />
-    <P text={t("To see where the water goes, put each cost into a bucket. **Needs** are things you can't live without: rent, food, power, getting to work. **Wants** are nice but optional: coffee out, games, new clothes you could skip. The third bucket is **saving or paying debt**.", "Muốn biết nước chảy đi đâu, bạn bỏ từng khoản chi vào một cái hũ. **Nhu cầu** là thứ không có thì không sống được: tiền nhà, ăn uống, điện nước, đi làm. **Sở thích** là thứ vui nhưng bỏ cũng được: cà phê ngoài tiệm, game, quần áo mới chưa cần. Hũ thứ ba là **để dành hoặc trả nợ**.")} />
-    <P text={t("A common guide is called **50 / 30 / 20**: of every 100 you earn, about 50 go to needs, 30 to wants, and 20 to saving or debt.", "Có một mốc nhiều người dùng, gọi là **50 / 30 / 20**: cứ 100 đồng kiếm được thì khoảng 50 cho nhu cầu, 30 cho sở thích, 20 để dành hoặc trả nợ.")} />
+    <P text={t("Money in minus money out is called your **cash flow**. Here it is +$100. Paying debt, the emergency fund, investing later: all of it comes out of this number.", "Tiền vào trừ tiền ra gọi là **dòng tiền**. Ở đây là +1 triệu. Trả nợ, quỹ dự phòng, đầu tư sau này đều lấy từ con số này ra hết.")} />
+    <H3 text={t("A mark to compare with: 50 / 30 / 20", "Mốc để so: 50 / 30 / 20")} />
+    <P text={t("Out of every 100 you earn:", "Cứ 100 đồng kiếm được thì:")} />
     <Fig><Bars of={100} rows={[
-      [t("Needs", "Nhu cầu"), t("50% · $500 of $1,000", "50% · 5 triệu trên 10 triệu"), 50],
-      [t("Wants", "Sở thích"), t("30% · $300", "30% · 3 triệu"), 30],
-      [t("Saving or debt", "Để dành hoặc trả nợ"), t("20% · $200", "20% · 2 triệu"), 20],
+      [t("Needs (can't skip)", "Nhu cầu (không bỏ được)"), "50", 50],
+      [t("Wants (nice, but can skip)", "Sở thích (vui, bỏ cũng được)"), "30", 30],
+      [t("Saving or paying debt", "Để dành hoặc trả nợ"), "20", 20],
     ]} /></Fig>
-    <P text={t("It is a guide, not a law. If your income is small, needs may take 70 or more. That is normal. Start by saving what you can, even 5, and raise it when you earn more.", "Đây là mốc để so, không phải luật. Thu nhập còn thấp thì nhu cầu có thể chiếm 70 hoặc hơn, chuyện đó bình thường. Bạn cứ để dành được bao nhiêu hay bấy nhiêu, 5 đồng cũng được, rồi tăng dần khi kiếm nhiều hơn.")} />
-    <H3 text={t("Pay yourself first", "Trả cho mình trước")} />
-    <P text={t("Most people spend first and save whatever is left, and often nothing is left. Turn it around: when money arrives, pay the bills you must pay, then **move your savings aside right away**, and only then spend on wants.", "Đa số tiêu trước, còn dư mới để dành, mà thường thì chẳng dư. Bạn làm ngược lại: có lương là đóng các khoản bắt buộc, rồi **cất ngay phần để dành**, xong mới tiêu cho sở thích.")} />
+    <P text={t("This is not a law. With a small salary, needs can easily take 70, and that is normal. Saving 5 still counts, raise it when you earn more.", "Không phải luật đâu. Lương còn thấp thì riêng nhu cầu ăn tới 70 là chuyện thường. Để được 5 đồng cũng tính, kiếm khá hơn thì tăng lên.")} />
+    <H3 text={t("Set it aside first, spend after", "Cất trước, tiêu sau")} />
+    <P text={t("Waiting until the end of the month to save what is left usually means nothing is left. So do it the other way round:", "Đợi cuối tháng dư mới để dành thì thường là chẳng dư. Cho nên làm ngược lại:")} />
     <Fig><div className="art-win art-body"><Rows rows={[
-      [t("1 · Money arrives", "1 · Tiền về"), t("$1,000", "10 triệu")],
-      [t("2 · Bills you must pay", "2 · Khoản bắt buộc"), t("$500", "5 triệu")],
-      [t("3 · Your savings, set aside now", "3 · Cất phần để dành ngay"), t("$200", "2 triệu"), true],
-      [t("4 · Free to enjoy", "4 · Thoải mái tiêu"), t("$300", "3 triệu")],
+      [t("1 · Salary arrives", "1 · Lương về"), t("$1,000", "10 triệu")],
+      [t("2 · Pay what you must", "2 · Đóng khoản bắt buộc"), t("$600", "6 triệu")],
+      [t("3 · Set savings aside now", "3 · Cất phần để dành liền"), t("$100", "1 triệu"), true],
+      [t("4 · The rest is yours", "4 · Còn lại xài thoải mái"), t("$300", "3 triệu")],
     ]} /></div></Fig>
-    <H3 text={t("Income that goes up and down", "Thu nhập lúc nhiều lúc ít")} />
-    <P text={t("If you freelance or sell things, use the average of a few months. For example $800, $1,200 and $1,000 add up to $3,000, so plan with $1,000 a month. Keep the extra from good months for slow ones.", "Bạn làm tự do hay buôn bán thì lấy trung bình vài tháng. Ví dụ ba tháng kiếm 8, 12 và 10 triệu, cộng lại 30 triệu, vậy cứ tính mỗi tháng 10 triệu. Tháng khá thì giữ phần dư cho tháng yếu.")} />
-    <H3 text={t("What to do now", "Việc cần làm")} />
+    <P text={t("This is called **paying yourself first**.", "Cái này gọi là **trả cho mình trước**.")} />
+    <P text={t("Income up and down? Take the average of 3 months. $800, $1,200, $1,000 → plan with $1,000. Keep the extra from good months for slow ones.", "Thu nhập lúc nhiều lúc ít thì lấy trung bình 3 tháng. 8, 12, 10 triệu → cứ tính 10 triệu một tháng. Tháng ngon thì giữ phần dư cho tháng yếu.")} />
+    <H3 text={t("Do this now", "Làm liền nè")} />
     <List items={[
-      t("Open your banking app and your e-wallet, and look at last month.", "Mở app ngân hàng và ví điện tử, xem lại tháng trước."),
-      t("Add up what came in, then needs, wants and debt payments. Don't forget cash.", "Cộng tiền vào, rồi cộng phần nhu cầu, sở thích và trả nợ. Đừng quên tiền mặt."),
-      t("Go to the next page and type your numbers.", "Sang trang sau và điền số của bạn."),
+      t("Open your banking app and e-wallet, look at last month.", "Mở app ngân hàng với ví điện tử, coi lại tháng trước."),
+      t("Add up money in, needs, wants, debt payments. Don't forget cash.", "Cộng tiền vào, nhu cầu, sở thích, trả nợ. Nhớ tính cả tiền mặt."),
+      t("Go to the next page and type the numbers in.", "Sang trang sau điền số vô."),
     ]} />
   </>;
 }
