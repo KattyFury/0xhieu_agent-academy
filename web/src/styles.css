@@ -114,6 +114,9 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
   .st-head { padding: var(--ds-space-16) 0; }
   .st-stats li { padding: var(--ds-space-16) var(--ds-space-8) var(--ds-space-16) 0; }
   .st-stats li + li { padding-left: var(--ds-space-8); }
+  .st-stats { grid-template-columns: repeat(2, 1fr); }
+  .st-stats li:nth-child(odd) { border-left: 0; padding-left: 0; }
+  .st-stats li:nth-child(n+3) { border-top: 1px solid #000; }
   .st-stats p { display: none; }
   .st-full { display: none; }
   .st-short { display: inline; }
