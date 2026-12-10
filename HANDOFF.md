@@ -7,10 +7,11 @@ Anything clickable: yellow fill + black text; yellow buttons turn black. Block a
 `CF_API_TOKEN` in keys.env was rejected on 2026-12-03 (authentication error); deployed with the machine's own wrangler login. Token still needs replacing.
 
 ## Course 3 "Personal finance" (draft, 2026-12-10)
-- Link only: `/course/3/0` (`?lang=vi`). In `DRAFTS` (`books.ts`), so not on Courses, certificates or `/status`. Text + quiz: `views/Pages3.tsx`. Only lesson 1 (pages 1-2) is written; 3-12 say "being written". **Waiting for the owner to review lesson 1.**
-- Owner agreed the plan: 6 lessons = learn + quiz (cash flow, debt, emergency fund, insurance + sinking fund, before investing, financial freedom). Knowledge from MoonSafe `docs/CORE.md` + `src/kb/guide.ts`; insurance and freedom from general knowledge (check facts, no profit promises). VI = VND and Vietnamese insurance, EN = USD.
-- No wallet needed to learn; wrong answer = retry; signing at page 12 needs all quizzes passed + Agent ID (quiz results are not stored yet, so build that with lesson 6). No MoonSafe link.
-- To publish: owner sends `createBook(4, 12)` (ask first), move to `BOOKS`, widen site copy from "courses about AI agents" to short courses in general, add 3 to `/certificate/` routes (`App.tsx`, `worker/index.ts`), and the "Certificate" flows.
+- All 6 lessons live by link only: `/course/3/0` (`?lang=vi`). In `DRAFTS` (`books.ts`), so not on Courses, certificate list or `/status`. **Waiting for the owner to review.**
+- Text: `views/Pages3.tsx`. The VI is the owner's document (written with ChatGPT, 2026-12-10): **do not reword it or write lesson copy yourself**; send changes through the owner. EN is a translation, VND kept. No MoonSafe branding or link; the document's 10%/year debt threshold and age-based split are left out on purpose.
+- Calculators in lessons 1, 2, 3, 4, 6 (nothing stored). No wallet needed to learn. Passed quizzes are kept in `localStorage` `academy.quiz3`; page 12 shows the sign step only when all 6 passed (`?qa=passed` forces it). It says "Opens soon" for a saved wallet until the course exists on chain; a real signature is untested.
+- BHYT source links on page 7 checked 2026-12-10; recheck when rules change.
+- To publish: owner sends `createBook(4, 12)` (ask first), move the entry from `DRAFTS` to `BOOKS`, widen site copy from "courses about AI agents" to short courses in general (and the same line in `CLAUDE.md`).
 
 ## Core
 Agent Academy = a learning platform of short courses about AI agents: read a little, practice a little, finish to get a certificate (UI never says "book" or "library"; code still does: `book1`, `BOOKS`, `bookId`). Each page = short theory or a small practice; finishing = on-chain certificate. Site-wide copy (home, Courses, certificate) fits ANY course.

@@ -11,8 +11,8 @@ export const BOOKS: BookMeta[] = [
 ];
 /** Being written: reachable by URL only (not on Courses, certificates or /status). createBook(4, 12) NOT done yet. */
 const DRAFTS: BookMeta[] = [
-  { id: 3, chainId: 4, number: "#3", title: { en: "Personal finance basics", vi: "Quản lý tài chính cá nhân" },
-    blurb: { en: "Cash flow, debt, emergency fund, insurance and investing, step by step.", vi: "Dòng tiền, nợ, quỹ dự phòng, bảo hiểm và đầu tư, đi từng bước." } },
+  { id: 3, chainId: 4, number: "#3", title: { en: "Personal finance", vi: "Quản lý tài chính cá nhân" },
+    blurb: { en: "A free course for beginners.", vi: "Khóa học miễn phí dành cho người mới bắt đầu." } },
 ];
 export const bookById = (id: number) => [...BOOKS, ...DRAFTS].find((b) => b.id === id) ?? BOOKS[0];
 

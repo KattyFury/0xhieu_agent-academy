@@ -94,7 +94,7 @@ function pickView([page, a, b, c, d]: string[]): "home" | "library" | "book" | "
   }
   if (page === "certificate") {
     if (a === undefined) return "certificate";
-    if (a === "1" || a === "2") return b !== undefined && isAddr(b) && c === undefined ? "certificate" : "404";
+    if (a === "1" || a === "2" || a === "3") return b !== undefined && isAddr(b) && c === undefined ? "certificate" : "404";
     return isAddr(a) && b === undefined ? "certificate" : "404";
   }
   return "404";

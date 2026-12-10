@@ -391,6 +391,15 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 .fin-bar p { margin: 0; color: #000; }
 .fin-bar > div { height: var(--ds-space-12); background: var(--ds-swiss-code); }
 .fin-bar i { display: block; height: 100%; background: #000; }
+.fin-bar.good i { background: var(--ds-color-green-text); }
+.fin-bar.bad i { background: var(--ds-color-red-text); }
+.fin-chain { display: flex; flex-direction: column; gap: var(--ds-space-8); }
+.fin-chain + .fin-chain { margin-top: var(--ds-space-16); }
+.fin-chain p { margin: 0; }
+.fin-chain ol { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-8); }
+.fin-chain li { display: flex; align-items: center; gap: var(--ds-space-8); }
+.fin-chain li span { border: 1px solid #000; padding: var(--ds-space-8) var(--ds-space-12); color: #000; }
+.fin-line { margin: 0; padding: var(--ds-space-8) 0; border-bottom: 1px solid #000; color: #000; }
 .fin-q { display: flex; flex-direction: column; gap: var(--ds-space-8); border-top: 1px solid #000; padding-top: var(--ds-space-16); }
 .fin-opts { display: flex; flex-direction: column; gap: var(--ds-space-8); }
 .fin-opt { display: flex; align-items: center; gap: var(--ds-space-8); width: 100%; min-height: 48px; padding: var(--ds-space-8) var(--ds-space-12); border: 1px solid #000; border-radius: 0; background: #fff; color: #000; font-family: inherit; text-align: left; cursor: pointer; }
