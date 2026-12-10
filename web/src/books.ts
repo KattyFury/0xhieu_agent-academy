@@ -1,20 +1,17 @@
-// Library: every book's id, on-chain id and title. Page text lives in views/Pages.tsx (book 1) and views/Pages2.tsx (book 2).
+// Library: every book's id, on-chain id and title. Page text lives in views/Pages.tsx (book 1), Pages2.tsx (book 2) and Pages3.tsx (book 3).
 
 export type BookMeta = { id: number; chainId: number; number: string; title: { en: string; vi: string }; blurb: { en: string; vi: string } };
 
-/** id = URL id (/book/<id>); chainId = bookId on the AgentAcademy contract (createBook(chainId, 12) done 2026-11-24). blurb = one line on the library card. */
+/** id = URL id (/book/<id>); chainId = bookId on the AgentAcademy contract (createBook(chainId, 12) done 2026-11-24 for 1-2, 2026-12-10 for 3). blurb = one line on the library card. */
 export const BOOKS: BookMeta[] = [
   { id: 1, chainId: 2, number: "#1", title: { en: "Get started with Binance Agentic Wallet", vi: "Bắt đầu với Binance Agentic Wallet" },
     blurb: { en: "A course to learn and practice using Binance Agentic Wallet.", vi: "Khóa học cho bạn tìm hiểu và tập sử dụng Binance Agentic Wallet." } },
   { id: 2, chainId: 3, number: "#2", title: { en: "Explore what Binance Agentic Wallet can do", vi: "Khám phá Binance Agentic Wallet" },
     blurb: { en: "Send, swap, DeFi, limits and a safety check: see what the wallet can do.", vi: "Gửi, đổi token, DeFi, hạn mức và kiểm tra an toàn: xem ví làm được gì." } },
-];
-/** Being written: reachable by URL only (not on Courses, certificates or /status). createBook(4, 12) NOT done yet. */
-const DRAFTS: BookMeta[] = [
   { id: 3, chainId: 4, number: "#3", title: { en: "Personal finance", vi: "Quản lý tài chính cá nhân" },
     blurb: { en: "A free course for beginners.", vi: "Khóa học miễn phí dành cho người mới bắt đầu." } },
 ];
-export const bookById = (id: number) => [...BOOKS, ...DRAFTS].find((b) => b.id === id) ?? BOOKS[0];
+export const bookById = (id: number) => BOOKS.find((b) => b.id === id) ?? BOOKS[0];
 
 /** Every book: 12 pages = 6 spreads; spread p holds pages 2p+1 (learn) and 2p+2 (practice). */
 export const SPREADS = 6;

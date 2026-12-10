@@ -6,15 +6,14 @@ Spec: `docs/spec-v1.2.md` (platform; §14 = decisions). Rules: `CLAUDE.md`. Hist
 Anything clickable: yellow fill + black text; yellow buttons turn black. Block at the end of the stylesheet; keep it last. Only a few elements mouse-over tested, no full visual pass.
 `CF_API_TOKEN` in keys.env was rejected on 2026-12-03 (authentication error); deployed with the machine's own wrangler login. Token still needs replacing.
 
-## Course 3 "Personal finance" (draft, 2026-12-10)
-- All 6 lessons live by link only: `/course/3/0` (`?lang=vi`). In `DRAFTS` (`books.ts`), so not on Courses, certificate list or `/status`. **Waiting for the owner to review.**
+## Course 3 "Personal finance" (published 2026-12-10, bookId 4, createBook tx `0x0be0636a9fe4a5f34cf1af2cb1a862726b3f9c41987363d59fb12c86c9fb544c`)
+- `/course/3/0` (`?lang=vi`); on Courses, certificates and `/status` (4 columns). No real learner signature seen yet.
 - Text: `views/Pages3.tsx`. The VI is the owner's document (written with ChatGPT, 2026-12-10): **do not reword it or write lesson copy yourself**; send changes through the owner. EN is a translation, VND kept. No MoonSafe branding or link; the document's 10%/year debt threshold and age-based split are left out on purpose.
-- Calculators in lessons 1, 2, 3, 4, 6 (nothing stored). No wallet needed to learn. Passed quizzes are kept in `localStorage` `academy.quiz3`; page 12 shows the sign step only when all 6 passed (`?qa=passed` forces it). It says "Opens soon" for a saved wallet until the course exists on chain; a real signature is untested.
+- Calculators in lessons 1, 2, 3, 4, 6 (nothing stored). No wallet needed to learn. Passed quizzes are kept in `localStorage` `academy.quiz3`; page 12 shows the sign step only when all 6 passed (`?qa=passed` forces it).
 - BHYT source links on page 7 checked 2026-12-10; recheck when rules change.
-- To publish: owner sends `createBook(4, 12)` (ask first), move the entry from `DRAFTS` to `BOOKS`, widen site copy from "courses about AI agents" to short courses in general (and the same line in `CLAUDE.md`).
 
 ## Core
-Agent Academy = a learning platform of short courses about AI agents: read a little, practice a little, finish to get a certificate (UI never says "book" or "library"; code still does: `book1`, `BOOKS`, `bookId`). Each page = short theory or a small practice; finishing = on-chain certificate. Site-wide copy (home, Courses, certificate) fits ANY course.
+Agent Academy = a learning platform of short courses: read a little, practice a little, finish to get a certificate (UI never says "book" or "library"; code still does: `book1`, `BOOKS`, `bookId`). Each page = short theory or a small practice; finishing = on-chain certificate. Site-wide copy (home, Courses, certificate) fits ANY course.
 
 ## Live
 - Contract **AgentAcademy `0x66Ae47EAE1aacFd70148808AE63a5B4A5e882753`** (BSC, verified). Owner 0xhieu.ai `0xe0a34AC1da06423e1e67345828bd629dFAbd4Ca2`; only power = `createBook`.

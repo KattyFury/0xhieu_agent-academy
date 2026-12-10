@@ -1,4 +1,4 @@
-// Course #3 "Personal finance": 6 lessons = learn page + quiz page, one save on page 12. Draft (books.ts) until createBook(4, 12).
+// Course #3 "Personal finance": 6 lessons = learn page + quiz page, one save on page 12 (on-chain bookId 4).
 // The Vietnamese text is the owner's approved document (2026-12-10): do not reword it. English is its translation.
 import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { ArrowRight, Check, X } from "lucide-react";
