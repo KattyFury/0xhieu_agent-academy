@@ -6,6 +6,12 @@ Spec: `docs/spec-v1.2.md` (platform; §14 = decisions). Rules: `CLAUDE.md`. Hist
 Anything clickable: yellow fill + black text; yellow buttons turn black. Block at the end of the stylesheet; keep it last. Only a few elements mouse-over tested, no full visual pass.
 `CF_API_TOKEN` in keys.env was rejected on 2026-12-03 (authentication error); deployed with the machine's own wrangler login. Token still needs replacing.
 
+## Course 3 "Personal finance" (draft, 2026-12-10)
+- Link only: `/course/3/0` (`?lang=vi`). In `DRAFTS` (`books.ts`), so not on Courses, certificates or `/status`. Text + quiz: `views/Pages3.tsx`. Only lesson 1 (pages 1-2) is written; 3-12 say "being written". **Waiting for the owner to review lesson 1.**
+- Owner agreed the plan: 6 lessons = learn + quiz (cash flow, debt, emergency fund, insurance + sinking fund, before investing, financial freedom). Knowledge from MoonSafe `docs/CORE.md` + `src/kb/guide.ts`; insurance and freedom from general knowledge (check facts, no profit promises). VI = VND and Vietnamese insurance, EN = USD.
+- No wallet needed to learn; wrong answer = retry; signing at page 12 needs all quizzes passed + Agent ID (quiz results are not stored yet, so build that with lesson 6). No MoonSafe link.
+- To publish: owner sends `createBook(4, 12)` (ask first), move to `BOOKS`, widen site copy from "courses about AI agents" to short courses in general, add 3 to `/certificate/` routes (`App.tsx`, `worker/index.ts`), and the "Certificate" flows.
+
 ## Core
 Agent Academy = a learning platform of short courses about AI agents: read a little, practice a little, finish to get a certificate (UI never says "book" or "library"; code still does: `book1`, `BOOKS`, `bookId`). Each page = short theory or a small practice; finishing = on-chain certificate. Site-wide copy (home, Courses, certificate) fits ANY course.
 

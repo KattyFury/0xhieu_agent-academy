@@ -90,7 +90,7 @@ function pickView([page, a, b, c, d]: string[]): "home" | "library" | "book" | "
   if (page === "courses" || page === "library") return a === undefined ? "library" : "404"; // /library = old link
   if (page === "course" || page === "book") {
     // /course/<1|2>, /course/<id>/<0-13>, /course/<id>/<0-13>/practice (/book/… and 6-13 are old links: the reader clamps them to the last pair)
-    return (a === "1" || a === "2") && (b === undefined || /^(\d|1[0-3])$/.test(b)) && (c === undefined || c === "practice") && d === undefined ? "book" : "404";
+    return (a === "1" || a === "2" || a === "3") && (b === undefined || /^(\d|1[0-3])$/.test(b)) && (c === undefined || c === "practice") && d === undefined ? "book" : "404";
   }
   if (page === "certificate") {
     if (a === undefined) return "certificate";

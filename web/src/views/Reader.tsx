@@ -13,9 +13,10 @@ import { SPREADS, bookById, savePrompt } from "../books";
 import { ACADEMY, BOOK_PAGES, certificate, chapterCount, completeCalldata, hasAgentId, isAddr, progressOf, savedPages } from "../chain";
 import { Code, WalletInput, book1, type Ctx, type Track } from "./Pages";
 import { book2 } from "./Pages2";
+import { book3 } from "./Pages3";
 import { CertPopup } from "./CertPopup";
 
-const CONTENT = { 1: book1, 2: book2 } as const;
+const CONTENT = { 1: book1, 2: book2, 3: book3 } as const;
 const LAST = SPREADS - 1;
 const PAGES = 2 * SPREADS;
 const WATCH_MS = 5 * 60 * 1000;
@@ -44,7 +45,7 @@ function useChain(wallet: Address | null, chainId: number) {
 // ---------- reader ----------
 export default function Reader({ bookId, day, side, wallet: realWallet, setWallet }: { bookId: number; day: number; side: "learn" | "practice"; wallet: Address | null; setWallet: (a: Address | null) => void }) {
   const book = bookById(bookId);
-  const content = CONTENT[book.id as 1 | 2];
+  const content = CONTENT[book.id as 1 | 2 | 3];
   const q = qa();
   const { lang } = useLang();
   const t = useT();

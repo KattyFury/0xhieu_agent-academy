@@ -9,7 +9,12 @@ export const BOOKS: BookMeta[] = [
   { id: 2, chainId: 3, number: "#2", title: { en: "Explore what Binance Agentic Wallet can do", vi: "Khám phá Binance Agentic Wallet" },
     blurb: { en: "Send, swap, DeFi, limits and a safety check: see what the wallet can do.", vi: "Gửi, đổi token, DeFi, hạn mức và kiểm tra an toàn: xem ví làm được gì." } },
 ];
-export const bookById = (id: number) => BOOKS.find((b) => b.id === id) ?? BOOKS[0];
+/** Being written: reachable by URL only (not on Courses, certificates or /status). createBook(4, 12) NOT done yet. */
+const DRAFTS: BookMeta[] = [
+  { id: 3, chainId: 4, number: "#3", title: { en: "Personal finance from zero", vi: "Quản lý tài chính cá nhân" },
+    blurb: { en: "Cash flow, debt, emergency fund, insurance and investing, step by step.", vi: "Dòng tiền, nợ, quỹ dự phòng, bảo hiểm và đầu tư, đi từng bước." } },
+];
+export const bookById = (id: number) => [...BOOKS, ...DRAFTS].find((b) => b.id === id) ?? BOOKS[0];
 
 /** Every book: 12 pages = 6 spreads; spread p holds pages 2p+1 (learn) and 2p+2 (practice). */
 export const SPREADS = 6;
