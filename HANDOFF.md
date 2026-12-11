@@ -5,7 +5,7 @@ Spec: `docs/spec-v1.2.md` (§14 = decisions). Rules: `CLAUDE.md`. History: `docs
 Short courses: read a little, practice a little, finish to get an on-chain certificate. UI says "course" (code says `book`). Site-wide copy fits ANY course.
 
 ## Live
-- https://academy.0xhieu.xyz, Worker `academy-web` (`web/`, React + Vite + viem). Deploy: `cd web && npm run build && npx wrangler deploy` (wrangler's own login; new files can 404 for ~1 min). `CF_API_TOKEN` in keys.env was rejected 2026-12-03: still to replace.
+- https://academy.0xhieu.xyz, Worker `academy-web` (`web/`, React + Vite + viem). Deploy: `cd web && npm run build && npx wrangler deploy` (new files can 404 for ~1 min). PC has no wrangler login: prefix `CLOUDFLARE_API_TOKEN=$CF_API_TOKEN CLOUDFLARE_ACCOUNT_ID=$CF_ACCOUNT_ID` from keys.env (worked 2026-12-11).
 - Contract **AgentAcademy `0x66Ae47EAE1aacFd70148808AE63a5B4A5e882753`** (BSC, verified). Owner 0xhieu.ai `0xe0a34AC1da06423e1e67345828bd629dFAbd4Ca2`; only power = `createBook`. All 12 bits = certificate.
 - Courses (`web/src/books.ts`): #1 = bookId 2, #2 = bookId 3 (wallet courses), **#3 Personal finance = bookId 4** (2026-12-10). Ids 1, 900, 901 unused.
 - 2026-12-10: 52 wallets, 52 certificates course 1, 46 course 2, 0 course 3.
