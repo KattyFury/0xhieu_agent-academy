@@ -81,19 +81,21 @@ function Stairs({ steps }: { steps: string[] }) {
 }
 
 // ---------- calculators (nothing is stored or sent) ----------
-/** Vietnamese money fields are typed in millions (15 = 15 triệu, 0,5 = 500 nghìn); English ones in plain dollars. `plain` = fields that are not money. */
-function Calc({ title, fields, hints, plain = [], result }: { title: string; fields: string[]; hints?: string[]; plain?: number[]; result: (v: number[], filled: boolean[]) => ReactNode }) {
+/** Vietnamese money fields are typed in millions (15 = 15 triệu, 0,5 = 500 nghìn); English ones in plain dollars. `plain` = fields that are not money; `decimal` = of those, the ones that take decimals (a rate). */
+function Calc({ title, fields, hints, plain = [], decimal = [], result }: { title: string; fields: string[]; hints?: string[]; plain?: number[]; decimal?: number[]; result: (v: number[], filled: boolean[]) => ReactNode }) {
   const t = useT();
   const { num } = useMoney();
   const { lang } = useLang();
   const million = (i: number) => lang === "vi" && !plain.includes(i);
   const [v, setV] = useState(() => fields.map(() => ""));
   useEffect(() => setV(fields.map(() => "")), [lang]); // eslint-disable-line react-hooks/exhaustive-deps -- the unit changes with the language
-  const value = (x: string, i: number) => (million(i) ? Math.round(Number(x.replace(",", ".")) * 1e6) : Number(x));
-  /** Digits only; in millions also one decimal mark. */
-  const clean = (x: string, i: number) => (million(i)
-    ? x.replace(/\./g, ",").replace(/[^\d,]/g, "").replace(/^,/, "0,").replace(/(,[^,]*),.*$/, "$1").slice(0, 9)
-    : x.replace(/\D/g, "").slice(0, 12));
+  const typed = (i: number) => million(i) || decimal.includes(i); // shown as typed, one decimal mark
+  const value = (x: string, i: number) => (million(i) ? Math.round(Number(x.replace(",", ".")) * 1e6) : Number(x.replace(",", ".")));
+  const clean = (x: string, i: number) => {
+    if (!typed(i)) return x.replace(/\D/g, "").slice(0, 12);
+    const [whole, ...rest] = x.replace(/[^\d.,]/g, "").split(/[.,]/);
+    return (rest.length ? `${whole || "0"}${lang === "vi" ? "," : "."}${rest.join("")}` : whole).slice(0, 9);
+  };
   return <>
     <h4 className="mg-sub">{title}</h4>
     <div className="fin-form">
@@ -101,7 +103,7 @@ function Calc({ title, fields, hints, plain = [], result }: { title: string; fie
         <label key={l} className="t-content">{l}
           {hints && <span className="t-secondary">{hints[i]}</span>}
           <span className="fin-input">
-            <input className="input t-content" inputMode={million(i) ? "decimal" : "numeric"} placeholder="0" value={million(i) || v[i] === "" ? v[i] : num(Number(v[i]))}
+            <input className="input t-content" inputMode={typed(i) ? "decimal" : "numeric"} placeholder="0" value={typed(i) || v[i] === "" ? v[i] : num(Number(v[i]))}
               onChange={(e) => setV(v.map((x, j) => (j === i ? clean(e.target.value, i) : x)))} />
             {million(i) && <span className="t-secondary">triệu</span>}
           </span>
@@ -145,7 +147,7 @@ function InterestCalc() {
   const t = useT();
   const { cash } = useMoney();
   return (
-    <Calc title={t("What does a loan cost in a year?", "Vay một năm tốn bao nhiêu lãi?")} fields={[t("Amount borrowed", "Số tiền vay"), t("Interest rate (% a year)", "Lãi suất (%/năm)")]} plain={[1]}
+    <Calc title={t("What does a loan cost in a year?", "Vay một năm tốn bao nhiêu lãi?")} fields={[t("Amount borrowed", "Số tiền vay"), t("Interest rate (% a year)", "Lãi suất (%/năm)")]} plain={[1]} decimal={[1]}
       result={([debt, rate]) => debt > 0 && rate > 0 && <>
         <Line label={t("Interest for one year", "Tiền lãi một năm")} value={cash((debt * rate) / 100)} />
         <Line label={t("Total to pay back", "Tổng phải trả")} value={cash(debt * (1 + rate / 100))} />
