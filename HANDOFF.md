@@ -12,7 +12,7 @@ Short courses: read a little, practice a little, finish to get an on-chain certi
 
 ## Course 3 (published 2026-12-10)
 - **Core + original text: `docs/course3-core-vi.md`**; compare against it before changing the course.
-- `views/Pages3.tsx`. The VI is the owner's text (written with ChatGPT): **do not reword it or write lesson copy yourself**. EN = translation, VND kept. No MoonSafe branding; no 10%/year debt threshold, no age-based split.
+- `views/Pages3.tsx`. The VI is the owner's text (written with ChatGPT): **do not reword it or write lesson copy yourself**. EN = translation in USD (1 triệu = $100), VI in VND. No MoonSafe branding; no 10%/year debt threshold, no age-based split.
 - 6 lessons = learn + quiz; calculators in 1, 2, 3, 4, 6. No wallet needed to learn. Passed quizzes in `localStorage` `academy.quiz3`; page 12 shows signing only after all 6 (`?qa=passed`).
 - No real signature on course 3 seen yet. BHYT links on page 7 checked 2026-12-10.
 
