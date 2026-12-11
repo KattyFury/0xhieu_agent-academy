@@ -5,7 +5,7 @@ import { LangSwitch, useT } from "../i18n";
 
 type Tab = "library" | "cert";
 
-/** Swiss header: cat icon + name on the left, text links + EN / VI on the right, one black rule below. Active link = yellow underline bar. */
+/** Swiss header: cat icon + name on the left, text links + EN / VI on the right, one black rule below. Active link = black underline; hover = yellow box. Language = a plain link to the other language. */
 export function Nav({ active, banner }: { active?: Tab; banner?: ReactNode }) {
   const t = useT();
   const tab = (key: Tab, href: string, label: string) =>

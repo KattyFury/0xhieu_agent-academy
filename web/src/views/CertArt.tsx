@@ -46,11 +46,11 @@ export function CertArt({ book, name, wallet, issuedAt, compact = false }: { boo
   );
 }
 
-/** Same poster drawn on a 1200x800 canvas, colors from the DS variables. */
-export function useCertPng() {
+/** Same poster drawn on a 1200x800 canvas, colors from the DS variables. Returns a PNG data URL. */
+export function useCertDraw() {
   const x = useCertText();
   const { lang } = useLang();
-  return (book: BookMeta, name: string, wallet: string, issuedAt: number) => {
+  return (book: BookMeta, name: string, wallet: string, issuedAt: number): string => {
     const css = getComputedStyle(document.documentElement);
     const v = (k: string, d: string) => css.getPropertyValue(k).trim() || d;
     const ink = "#000000", paper = "#FFFFFF", accent = v("--ds-accent", "#F5B301"), grey = v("--ds-color-grey", "#525252");
@@ -96,7 +96,15 @@ export function useCertPng() {
     text(x.proof.toUpperCase(), SPLIT + 24, rowB + 40, 14, 600, grey, 2, R - SPLIT - 48);
     g.font = `400 16px ui-monospace, Menlo, Consolas, monospace`; g.fillStyle = ink;
     g.fillText(wallet.slice(0, 22), SPLIT + 24, rowB + 76); g.fillText(wallet.slice(22), SPLIT + 24, rowB + 100);
-    const fname = "agent-academy-certificate.png", url = c.toDataURL("image/png");
+    return c.toDataURL("image/png");
+  };
+}
+
+/** Save the certificate picture (share sheet on phones). */
+export function useCertPng() {
+  const draw = useCertDraw();
+  return (book: BookMeta, name: string, wallet: string, issuedAt: number) => {
+    const fname = "agent-academy-certificate.png", url = draw(book, name, wallet, issuedAt);
     const download = () => { const a = document.createElement("a"); a.download = fname; a.href = url; a.click(); };
     // Phones: open the share sheet so iOS offers "Save Image" (Photos) instead of a download to Files.
     // Blob built synchronously so share() runs inside the tap gesture (iOS requires it).

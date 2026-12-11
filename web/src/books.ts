@@ -9,7 +9,7 @@ export const BOOKS: BookMeta[] = [
   { id: 2, chainId: 3, number: "#2", title: { en: "Explore what Binance Agentic Wallet can do", vi: "Khám phá Binance Agentic Wallet" },
     blurb: { en: "Send, swap, DeFi, limits and a safety check: see what the wallet can do.", vi: "Gửi, đổi token, DeFi, hạn mức và kiểm tra an toàn: xem ví làm được gì." } },
   { id: 3, chainId: 4, number: "#3", title: { en: "Personal finance", vi: "Quản lý tài chính cá nhân" },
-    blurb: { en: "A free course for beginners.", vi: "Khóa học miễn phí dành cho người mới bắt đầu." } },
+    blurb: { en: "Understand money before you invest.", vi: "Hiểu về tiền trước khi đầu tư." } },
 ];
 export const bookById = (id: number) => BOOKS.find((b) => b.id === id) ?? BOOKS[0];
 

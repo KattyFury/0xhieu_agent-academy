@@ -19,9 +19,8 @@ export const useT = () => { const { lang } = useLang(); return (en: string, vi: 
 export function LangSwitch() {
   const { lang, setLang } = useLang();
   return (
-    <button className="language-switch" type="button" role="switch" aria-checked={lang === "vi"} aria-label="Tiếng Việt"
-      onClick={() => setLang(lang === "en" ? "vi" : "en")}>
-      <span className="language-option--en" aria-hidden>EN</span><span className="language-option--vi" aria-hidden>VI</span>
+    <button className="sw-link" type="button" lang={lang === "en" ? "vi" : "en"} onClick={() => setLang(lang === "en" ? "vi" : "en")}>
+      {lang === "en" ? "Tiếng Việt" : "English"}
     </button>
   );
 }

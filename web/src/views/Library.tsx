@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
-import { ArrowRight, Award, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { Address } from "viem";
 import { BOOKS } from "../books";
 import { useLang, useT } from "../i18n";
 import { Nav, two } from "./Shell";
 
-/** Courses page (Swiss; file name kept): one row per course — big number, title, text, then chips + buttons. A finished book gets a "Certified" chip and a certificate button. */
+/** Courses page (Swiss; file name kept): one row per course: big number, label + title + one line, one button. A finished book says "Certified" in the label. */
 export default function Library({ wallet }: { wallet: Address | null; setWallet: (a: Address | null) => void }) {
   const t = useT();
   const { lang } = useLang();
@@ -26,20 +26,13 @@ export default function Library({ wallet }: { wallet: Address | null; setWallet:
           {BOOKS.map((b, i) => (
             <li key={b.id}>
               <span className="sw-big">{two(i + 1)}</span>
-              <h2 className="sw-lib-title">{b.title[lang]}</h2>
               <div className="sw-lib-text">
+                <span className="sw-label">{t("12 pages", "12 trang")}{certified[b.id] ? ` · ${t("Certified", "Đã có chứng chỉ")}` : ""}</span>
+                <h2 className="sw-lib-title">{b.title[lang]}</h2>
                 <p className="t-content">{b.blurb[lang]}</p>
-                <p className="t-content">{t("Complete the course to get the certificate.", "Hoàn thành khóa học để nhận chứng chỉ.")}</p>
               </div>
-              <div className="sw-lib-meta">
-                <div className="sw-chips">
-                  <span className="sw-chip">{t("12 pages", "12 trang")}</span>
-                  {certified[b.id] && <span className="sw-chip sw-chip-on"><Check size={12} aria-hidden /> {t("Certified", "Đã có chứng chỉ")}</span>}
-                </div>
-                <div className="sw-btns">
-                  <a className="btn btn-dark t-button" href={`/course/${b.id}/0`}>{t("Open the course", "Mở khóa học")} <ArrowRight size={16} aria-hidden /></a>
-                  {certified[b.id] && wallet && <a className="btn btn-primary btn-sq" href={`/certificate/${b.id}/${wallet}`} aria-label={t("Open certificate", "Mở chứng chỉ")} title={t("Open certificate", "Mở chứng chỉ")}><Award size={20} aria-hidden /></a>}
-                </div>
+              <div className="sw-btns">
+                <a className="btn btn-dark t-button" href={`/course/${b.id}/0`}>{t("Open the course", "Mở khóa học")} <ArrowRight size={16} aria-hidden /></a>
               </div>
             </li>
           ))}

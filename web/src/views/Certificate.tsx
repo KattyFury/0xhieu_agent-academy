@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { Address } from "viem";
 import { ArrowRight, Download, ShieldCheck } from "lucide-react";
 import { AddressForm, Nav, two } from "./Shell";
@@ -6,7 +6,7 @@ import { BOOKS, bookById, type BookMeta } from "../books";
 import { ACADEMY, BOOK_PAGES, BSCSCAN, certificate, progressOf, savedPages, short, type Progress } from "../chain";
 import { useLang, useT } from "../i18n";
 import { CopyButton } from "./Pages";
-import { CertArt, useCertPng } from "./CertArt";
+import { CertArt, useCertDraw, useCertPng } from "./CertArt";
 
 function useBook(wallet: Address | null, chainId: number) {
   const [p, setP] = useState<Progress | null>(null);
@@ -20,9 +20,24 @@ function useBook(wallet: Address | null, chainId: number) {
   return { p, c, err };
 }
 
-/** /certificate: one row per book (Swiss). How a book checks progress is that book's own business (book #1: its wallet address). */
+/** /certificate: a picture of each certificate the wallet holds. Unfinished courses show nothing (owner 2026-12-11). */
 export function CertificateList({ wallet, setWallet }: { wallet: Address | null; setWallet: (a: Address | null) => void }) {
   const t = useT();
+  const { lang } = useLang();
+  const draw = useCertDraw();
+  const [got, setGot] = useState<{ book: BookMeta; issuedAt: number }[] | null>(null);
+  const [err, setErr] = useState(false);
+  useEffect(() => {
+    setGot(null); setErr(false);
+    if (!wallet) return;
+    Promise.all(BOOKS.map((b) => certificate(wallet, b.chainId).then((c) => (c.ok ? { book: b, issuedAt: c.issuedAt } : null))))
+      .then((r) => setGot(r.filter((x): x is { book: BookMeta; issuedAt: number } => !!x))).catch(() => setErr(true));
+  }, [wallet]);
+  const pics = useMemo(() => {
+    if (!wallet || !got) return [];
+    const name = (localStorage.getItem("academy.agentid") ?? "").trim() || short(wallet);
+    return got.map((g) => ({ ...g, src: draw(g.book, name, wallet, g.issuedAt) }));
+  }, [got, wallet, lang]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div className="page">
       <Nav active="cert" />
@@ -30,36 +45,17 @@ export function CertificateList({ wallet, setWallet }: { wallet: Address | null;
         <h1 className="sw-title">{t("Certificate", "Chứng chỉ")}</h1>
         {!wallet && <div className="sw-sec"><span className="sw-label">{t("Check your progress", "Xem tiến độ")}</span>
           <div className="sw-stack"><p className="t-content sw-measure">{t("This course is checked with the wallet you studied with.", "Khóa học này kiểm tra bằng ví bạn dùng để học.")}</p><AddressForm wallet={wallet} setWallet={setWallet} /></div></div>}
-        <ul className="sw-lib">{BOOKS.map((b, i) => <CertRow key={b.id} book={b} i={i} wallet={wallet} setWallet={setWallet} />)}</ul>
+        {wallet && <>
+          <div className="cert-who"><p className="t-data" translate="no">{short(wallet)}</p><button className="sw-textlink" onClick={() => setWallet(null)}>{t("Use another wallet", "Dùng ví khác")}</button></div>
+          {err && <p className="t-content sw-grey cert-none" role="status">{t("Can't check right now. Try again in a minute.", "Chưa kiểm tra được. Thử lại sau một phút.")}</p>}
+          {!err && !got && <p className="t-content sw-grey cert-none" role="status">{t("Checking…", "Đang kiểm tra…")}</p>}
+          {got && got.length === 0 && <div className="cert-none"><p className="t-content">{t("No certificate yet. Finish a course to get one.", "Chưa có chứng chỉ. Học xong một khóa để nhận.")}</p>
+            <a className="btn btn-dark t-button" href="/courses">{t("See the courses", "Xem các khóa học")} <ArrowRight size={16} aria-hidden /></a></div>}
+          {pics.length > 0 && <ul className="cert-grid">{pics.map((p) => (
+            <li key={p.book.id}><a href={`/certificate/${p.book.id}/${wallet}`}><img src={p.src} width={1200} height={800} alt={`${t("Certificate", "Chứng chỉ")}: ${p.book.title[lang]}`} /></a></li>))}</ul>}
+        </>}
       </main>
     </div>
-  );
-}
-
-function CertRow({ book, i, wallet, setWallet }: { book: BookMeta; i: number; wallet: Address | null; setWallet: (a: Address | null) => void }) {
-  const t = useT();
-  const { lang } = useLang();
-  const { p, c, err } = useBook(wallet, book.chainId);
-  return (
-    <li>
-      <span className="sw-big">{two(i + 1)}</span>
-      <h2 className="sw-lib-title">{book.title[lang]}</h2>
-      <div className="sw-lib-text">
-        {!wallet ? <p className="t-content sw-grey">{t("12 pages", "12 trang")}</p> : <>
-          <p className="t-data" translate="no">{short(wallet)}</p>
-          {err && <p className="t-content sw-grey">{t("Can't check right now. Try again in a minute.", "Chưa kiểm tra được. Thử lại sau một phút.")}</p>}
-          {!err && !c && <p className="t-content sw-grey">{t("Checking…", "Đang kiểm tra…")}</p>}
-          {c && !c.ok && <p className="t-content">{t(`${p ? savedPages(p.mask) : 0} of ${BOOK_PAGES} pages done.`, `Đã học ${p ? savedPages(p.mask) : 0}/${BOOK_PAGES} trang.`)}</p>}
-        </>}
-      </div>
-      <div className="sw-lib-meta">
-        {c?.ok && <span className="sw-chip sw-chip-on"><ShieldCheck size={12} aria-hidden /> {t("Certificate issued", "Đã cấp chứng chỉ")}</span>}
-        {wallet && <div className="sw-btns">
-          <a className="btn btn-primary t-button" href={`/certificate/${book.id}/${wallet}`}>{t("View certificate", "Xem chứng chỉ")} <ArrowRight size={16} aria-hidden /></a>
-        </div>}
-        {wallet && <button className="sw-textlink" onClick={() => setWallet(null)}>{t("Use another wallet", "Dùng ví khác")}</button>}
-      </div>
-    </li>
   );
 }
 
