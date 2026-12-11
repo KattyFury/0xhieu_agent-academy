@@ -5,7 +5,7 @@ import { LangSwitch, useT } from "../i18n";
 
 type Tab = "library" | "cert";
 
-/** Header (Textbook): icon + name on the left, nav + EN / VI on the right, one thin line below. Active link = mist fill. */
+/** Header (Textbook): icon + name on the left, nav + EN / VI on the right, one thin line below. Active link = bold 600, no fill. */
 export function Nav({ active, banner }: { active?: Tab; banner?: ReactNode }) {
   const t = useT();
   const tab = (key: Tab, href: string, label: string) =>

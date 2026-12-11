@@ -68,7 +68,7 @@ textarea.input { height: auto; padding: var(--ds-space-12) var(--ds-space-16); }
 .sw-logo img { width: 32px; height: 32px; }
 .sw-head-right { display: flex; align-items: center; gap: var(--ds-space-8); }
 .sw-link { color: var(--ds-color-ink); text-decoration: none; padding: var(--ds-space-8) var(--ds-space-12); border-radius: var(--tb-r); background: none; border: 0; cursor: pointer; font-family: inherit; }
-.sw-link.on { background: var(--ds-color-mist); }
+.sw-link.on { background: none; }
 .sw-banner { color: var(--ds-color-red-text); }
 /* EN / VI as text */
 .language-switch { display: inline-flex; align-items: center; gap: 0; background: none; border: 0; padding: var(--ds-space-8) var(--ds-space-12); border-radius: var(--tb-r); cursor: pointer; font-family: inherit; color: var(--ds-color-grey); }
@@ -442,7 +442,7 @@ html[lang="vi"] :is(.ps-title, .cert-big) { font-size: var(--ds-type-poster-numb
 
 /* ONE HOVER RULE (owner 2026-12-03): accent fill + ink text on anything clickable; yellow buttons turn black. Nothing moves. Keep last. */
 @media (hover: hover) {
-  body :is(a[href], button:not(:disabled), summary):not([aria-pressed="true"]):not([aria-selected="true"]):not([aria-checked="true"]):not([aria-current]):not(.btn-primary):not(.sw-chip-on):hover { background: var(--ds-accent) !important; color: #000 !important; }
+  body :is(a[href], button:not(:disabled), summary):not([aria-pressed="true"]):not([aria-selected="true"]):not([aria-checked="true"]):not([aria-current]):not(.btn-primary):not(.sw-chip-on):not(.sw-logo):hover { background: var(--ds-accent) !important; color: #000 !important; }
   body :is(a[href], button:not(:disabled), summary):not([aria-current]):hover * { color: #000; }
   body .btn-primary:not(:disabled):hover { background: #000 !important; color: #fff !important; }
   body .btn-primary:not(:disabled):hover * { color: #fff; }
