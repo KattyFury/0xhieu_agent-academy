@@ -516,12 +516,12 @@ function Learn4() {
         {link("https://baohiemxahoi.gov.vn/tintuc/Pages/linh-vuc-bao-hiem-y-te.aspx?CateID=0&ItemID=26621&OtItem=date", "BHXH Việt Nam – Mở rộng quyền lợi, điều chỉnh mức hưởng BHYT")}.</p>
     </>}
     <H3 text={t("2. Health insurance: you need it", "3. Bảo hiểm sức khỏe: cần có")} />
-    <P text={t("Straight talk: **you need health insurance**. You pay for it every year, but without it one serious illness or accident can wipe out everything you have.", "Nói thẳng: **bảo hiểm sức khỏe là cần**. Ví dụ phí 8 triệu mỗi năm, nhưng không có mà lỡ bị gì nặng thì tán gia bại sản.")} />
+    <P text={t("Straight talk: **you need health insurance**. The yearly premium won't make you poor, one huge hospital bill will. Without insurance, a serious illness or accident can wipe out everything you have.", "Nói thẳng: **bảo hiểm sức khỏe là cần**. Bạn không nghèo vì 10 triệu phí mỗi năm, bạn nghèo vì viện phí 500 triệu. Không có bảo hiểm mà lỡ bị gì nặng là tán gia bại sản.")} />
     <P text={t("You pay a premium, and when something happens the insurer pays part of the bill under your plan. Having a plan does not make every bill free.", "Bạn đóng phí, lúc có chuyện công ty bảo hiểm trả một phần theo hợp đồng.")} />
-    <Pic of={200} note={t("A made-up plan, not the benefit of any real product.", "Hợp đồng giả định. Đây không phải mức hưởng BHYT hay quyền lợi của một sản phẩm thực tế.")} rows={[
-      { label: t("Hospital bill", "Viện phí"), value: m(200, 50000), n: 200 },
-      { label: t("Insurance pays", "Bảo hiểm trả"), value: m(160, 40000), n: 160, tone: "good" },
-      { label: t("You pay", "Tự trả"), value: m(40, 10000), n: 40 },
+    <Pic of={500} note={t("A made-up plan, not the benefit of any real product.", "Hợp đồng giả định. Đây không phải mức hưởng BHYT hay quyền lợi của một sản phẩm thực tế.")} rows={[
+      { label: t("Hospital bill", "Viện phí"), value: m(500, 100000), n: 500 },
+      { label: t("Insurance pays", "Bảo hiểm trả"), value: m(400, 80000), n: 400, tone: "good" },
+      { label: t("You pay", "Tự trả"), value: m(100, 20000), n: 100 },
     ]} />
     <P text={t("Before you sign, read 4 things: **what it does not pay, the most it pays, how long you wait before it pays, and what you pay yourself**. A pricier plan is not always the better fit.", "Trước khi ký, đọc 4 thứ: **không trả cái gì, trả tối đa bao nhiêu, chờ bao lâu mới được trả, mình tự trả bao nhiêu**. Gói đắt chưa chắc hợp.")} />
     <H3 text={t("Which tool for what", "Tóm lại")} />
