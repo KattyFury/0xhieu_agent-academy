@@ -1,4 +1,4 @@
-# HANDOFF: Agent Academy (2026-12-10)
+# HANDOFF: Agent Academy (2026-12-11)
 
 Spec: `docs/spec-v1.2.md` (§14 = decisions). Rules: `CLAUDE.md`. History: `docs/archive/` (full details up to today: `HANDOFF-2026-12-10.md`).
 
@@ -34,6 +34,7 @@ Short courses: read a little, practice a little, finish to get an on-chain certi
 2. Hackathon (deadline 2026-12-09 08:00 UTC, passed): submission not recorded here; ask the owner.
 3. Untested: Binance AI Pro on the save prompt; a real free-gas send under the two pools; full giveaway export.
 4. Course 1 page 4 sign-in has no screenshots.
+5. Design (2026-12-11) awaiting owner review: Reading lessons, nav states, Courses rows, certificate pictures. Not tested: ds-check on /certificate with a wallet (only screenshots).
 
 ## Gotchas
 - Check `git status` first, stage files by name. `docs/certified-wallets.csv` and `docs/lessons-*.md` are deliberately left uncommitted.
