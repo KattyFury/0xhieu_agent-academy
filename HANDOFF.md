@@ -38,6 +38,7 @@ Short courses: read a little, practice a little, finish to get an on-chain certi
 ## Gotchas
 - Check `git status` first, stage files by name. `docs/certified-wallets.csv` and `docs/lessons-*.md` are deliberately left uncommitted.
 - Source files use CRLF. Owner wants screenshots before "done"; deploy after verified changes without asking.
-- Design: Swiss Editorial; `node D:/Codes/0xhieu/design/ds-check.mjs <url> --product 0xhieu-xyz` must show 0 issues. Keep the hover rule last in `styles.css`.
+- Design: **Textbook** (since 2026-12-11, was Swiss): lesson list left (mist 296), one 640 column, corners 10, no uppercase. `src/ds/web.css` = copy of DS v9 `web.css`. Old class names (`sw-*`, `mz-*`) kept on purpose. `node <code root>/0xhieu/design/ds-check.mjs <url> --product 0xhieu-xyz` must show 0 issues (all 45 pages did 2026-12-11). Keep the hover rule last in `styles.css`.
+- `scripts/og.html` (share image) is still Swiss; `public/og.png` not redrawn.
 - Headless Chrome for tall phone pages (`web/scripts/shot.mjs`).
 - Foundry `~/bin/forge.exe`. Keys in `D:\Codes\.secrets\keys.env` (`ETHERSCAN`, `ACADEMY_CLAIM_RELAYER_KEY`).

@@ -5,7 +5,7 @@ import { BOOKS } from "../books";
 import { useLang, useT } from "../i18n";
 import { Nav, two } from "./Shell";
 
-/** Courses page (Swiss; file name kept): one row per course — big number, title, text, then chips + buttons. A finished book gets a "Certified" chip and a certificate button. */
+/** Courses page (Textbook; file name kept): one soft box per course — number, title, text, then chips + buttons. A finished book gets a "Certified" chip and a certificate button. */
 export default function Library({ wallet }: { wallet: Address | null; setWallet: (a: Address | null) => void }) {
   const t = useT();
   const { lang } = useLang();

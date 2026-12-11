@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { useT } from "../i18n";
 import { Label, Nav, two } from "./Shell";
 
-/** Landing (Swiss): giant headline + side text, 4 numbered steps between rules. One button. */
+/** Landing (Textbook): title + short text + one button, then 4 numbered step boxes. */
 export default function Entrance(_: { wallet: Address | null }) {
   const t = useT();
   const steps = [

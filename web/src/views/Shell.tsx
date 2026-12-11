@@ -5,7 +5,7 @@ import { LangSwitch, useT } from "../i18n";
 
 type Tab = "library" | "cert";
 
-/** Swiss header: cat icon + name on the left, text links + EN / VI on the right, one black rule below. Active link = yellow underline bar. */
+/** Header (Textbook): icon + name on the left, nav + EN / VI on the right, one thin line below. Active link = mist fill. */
 export function Nav({ active, banner }: { active?: Tab; banner?: ReactNode }) {
   const t = useT();
   const tab = (key: Tab, href: string, label: string) =>
@@ -25,7 +25,7 @@ export function Nav({ active, banner }: { active?: Tab; banner?: ReactNode }) {
   );
 }
 
-/** Small uppercase tracked label (Swiss). */
+/** Small grey label (textbook-label). */
 export const Label = ({ children, className = "" }: { children: ReactNode; className?: string }) => <span className={`sw-label ${className}`}>{children}</span>;
 
 /** 01, 02 … */

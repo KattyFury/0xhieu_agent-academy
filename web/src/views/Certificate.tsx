@@ -20,7 +20,7 @@ function useBook(wallet: Address | null, chainId: number) {
   return { p, c, err };
 }
 
-/** /certificate: one row per book (Swiss). How a book checks progress is that book's own business (book #1: its wallet address). */
+/** /certificate: one box per book (Textbook). How a book checks progress is that book's own business (book #1: its wallet address). */
 export function CertificateList({ wallet, setWallet }: { wallet: Address | null; setWallet: (a: Address | null) => void }) {
   const t = useT();
   return (
