@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import type { Address } from "viem";
 import { ArrowRight, Download, ShieldCheck } from "lucide-react";
-import { AddressForm, Nav, Poster, two } from "./Shell";
+import { AddressForm, Nav, two } from "./Shell";
 import { BOOKS, bookById, type BookMeta } from "../books";
 import { ACADEMY, BOOK_PAGES, BSCSCAN, certificate, progressOf, savedPages, short, type Progress } from "../chain";
 import { useLang, useT } from "../i18n";
@@ -20,14 +20,14 @@ function useBook(wallet: Address | null, chainId: number) {
   return { p, c, err };
 }
 
-/** /certificate: one box per book (Textbook). How a book checks progress is that book's own business (book #1: its wallet address). */
+/** /certificate: one row per book (Swiss). How a book checks progress is that book's own business (book #1: its wallet address). */
 export function CertificateList({ wallet, setWallet }: { wallet: Address | null; setWallet: (a: Address | null) => void }) {
   const t = useT();
   return (
     <div className="page">
       <Nav active="cert" />
-      <Poster kicker="Agent Academy" title={t("Certificate", "Chứng chỉ")} line={t("Complete the course to get a certificate.", "Hoàn thành khóa học để nhận chứng chỉ.")} />
-      <main className="sw-wrap sw-after">
+      <main className="sw-wrap">
+        <h1 className="sw-title">{t("Certificate", "Chứng chỉ")}</h1>
         {!wallet && <div className="sw-sec"><span className="sw-label">{t("Check your progress", "Xem tiến độ")}</span>
           <div className="sw-stack"><p className="t-content sw-measure">{t("This course is checked with the wallet you studied with.", "Khóa học này kiểm tra bằng ví bạn dùng để học.")}</p><AddressForm wallet={wallet} setWallet={setWallet} /></div></div>}
         <ul className="sw-lib">{BOOKS.map((b, i) => <CertRow key={b.id} book={b} i={i} wallet={wallet} setWallet={setWallet} />)}</ul>

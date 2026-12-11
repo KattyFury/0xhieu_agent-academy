@@ -1,11 +1,11 @@
-// Course reader (Textbook). Every course = 12 pages = 6 pairs (learn + practice); one page at a time everywhere.
-// Desktop (≥1024): lesson list on the left, one reading column. Phone: the list folds into one row above the page.
+// Course reader (Swiss). Every course = 12 pages = 6 pairs (learn + practice); one page at a time everywhere.
+// Desktop (≥1024): contents list on the left, the page beside it. Phone: the page + a bottom bar with Contents.
 // Save points come from the book (book 1: page 12; book 2: pages 4, 8, 12). When the chain shows all 12 pages after the last save, the certificate popup opens.
 // Next / Space / → next; Shift+Space / ← back.
 // QA: every state has a URL, e.g. /course/1/5/practice?qa=copied (qa: notready|nowallet|copied|timeout|confirmed|unpublished|error|own|pro|cert).
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import type { Address } from "viem";
-import { ArrowLeft, ArrowRight, Award, Check, Loader2, Lock } from "lucide-react";
+import { ArrowLeft, ArrowRight, Award, Check, List, Loader2, Lock, X } from "lucide-react";
 import { go } from "../App";
 import { Label, Nav, two } from "./Shell";
 import { useLang, useT } from "../i18n";
@@ -121,6 +121,7 @@ export default function Reader({ bookId, day, side, wallet: realWallet, setWalle
     addEventListener("keydown", on); return () => removeEventListener("keydown", on);
   });
   const touch = useRef<{ x: number; y: number } | null>(null);
+  const tocRef = useRef<HTMLDialogElement>(null);
   const names = content.usePageNames(track);
   useEffect(() => { document.title = `${names[pageNo - 1]} · Agent Academy`; }, [pageNo, names]);
 
@@ -160,21 +161,18 @@ export default function Reader({ bookId, day, side, wallet: realWallet, setWalle
     const no = 2 * target + (which === "learn" ? 1 : 2);
     return (
       <article className={`mz-col mz-${which}`} aria-label={t(`Page ${no}`, `Trang ${no}`)}>
-        <Label>{t(`Page ${no} of ${PAGES}`, `Trang ${no} / ${PAGES}`)} · {which === "learn" ? t("Learn", "Học") : t("Practice", "Thực hành")}{wide && no < Math.min(PAGES, open) && t(" · Space → next", " · Space → trang sau")}</Label>
+        <Label>{which === "learn" ? t("Learn", "Học") : t("Practice", "Thực hành")} · {two(no)}</Label>
         {content.page(target, which, c)}
       </article>
     );
   };
 
-  // Lesson list (Textbook): beside the page on desktop, folded into one row above it on phones.
-  const listRef = useRef<HTMLDetailsElement>(null);
-  const toc = (
+  const toc = (onPick?: () => void) => (
     <ol className="mz-toc-list">
       {names.map((n, i) => {
         const sp = Math.floor(i / 2), on = i === pageNo - 1;
         return <li key={i}><button className={`mz-toc-row ${on ? "on" : ""}`} aria-current={on ? "page" : undefined} disabled={i >= open}
-          onClick={() => { if (!wide && listRef.current) listRef.current.open = false; nav(sp, i % 2 ? "practice" : "learn"); }}>
-          <span>{i >= open ? <Lock size={16} aria-label={t("Locked", "Đang khoá")} /> : i < pageNo - 1 ? <Check size={16} aria-label={t("Read", "Đã đọc")} /> : i + 1}</span>{n}</button></li>;
+          onClick={() => { onPick?.(); nav(sp, i % 2 ? "practice" : "learn"); }}><span>{i >= open ? <Lock size={12} aria-label={t("Locked", "Đang khoá")} /> : two(i + 1)}</span>{n}</button></li>;
       })}
     </ol>
   );
@@ -186,36 +184,35 @@ export default function Reader({ bookId, day, side, wallet: realWallet, setWalle
         const dx = e.changedTouches[0].clientX - s.x, dy = e.changedTouches[0].clientY - s.y; if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) stepPage(dx < 0 ? 1 : -1); }}>
       <Nav active="library" banner={(chain.error || q === "error") && <p className="sw-banner t-label" role="status">{t("Can't reach the chain. Progress may be out of date.", "Không kết nối được chuỗi. Tiến độ có thể chưa mới.")}</p>} />
 
-      <section className="ps ps-lesson" data-ds-style="poster" aria-label={book.title[lang]}>
-        <div className="ps-lesson-in">
-          <div className="ps-head">
-            <p className="ps-kicker">{t(`Page ${pageNo} of ${PAGES}`, `Trang ${pageNo} / ${PAGES}`)} · {side === "learn" ? t("Learn", "Học") : t("Practice", "Thực hành")}</p>
-            <p className="ps-ltitle">{book.title[lang]}</p>
-          </div>
-          <span className="ps-num" aria-hidden>{two(pageNo)}</span>
+      <main className="sw-wrap">
+        <div className="mz-bar">
+          <Label>{t("Course", "Khóa học")} {two(book.id)} — {book.title[lang]}</Label>
+          <span className="mz-bar-right">
+            <Label>{t(`Page ${pageNo} / ${PAGES}`, `Trang ${pageNo} / ${PAGES}`)}{wide && pageNo < Math.min(PAGES, open) && <span className="mz-hint">{t(" · Space → next", " · Space → trang sau")}</span>}</Label>
+            <a className="sw-x" href="/courses" aria-label={t("Close course", "Đóng khóa học")}><X size={16} aria-hidden /></a>
+          </span>
         </div>
-      </section>
 
-      <div className="mz-grid">
-        <nav className="mz-toc" aria-label={t("Contents", "Mục lục")}>
-          <details ref={listRef} open={wide}>
-            <summary>
-              <b className="mz-course">{book.title[lang]}</b>
-              <Label>{t(`Page ${pageNo} of ${PAGES}`, `Trang ${pageNo} / ${PAGES}`)}</Label>
-              <span className="mz-bar" aria-hidden><i style={{ width: `${(100 * pageNo) / PAGES}%` }} /></span>
-            </summary>
-            {toc}
-          </details>
-        </nav>
-
-        <main className="mz-main">
+        <div className="mz-grid">
+          {wide && <nav className="mz-toc" aria-label={t("Contents", "Mục lục")}>{toc()}</nav>}
           {page(side)}
-          <footer className="mz-pager" aria-label={t("Pages", "Các trang")}>
-            <button className="btn btn-dark t-button" onClick={() => stepPage(-1)} disabled={pageNo === 1}><ArrowLeft size={16} aria-hidden /> {t("Previous", "Trước")}</button>
-            <button className="btn btn-primary t-button" onClick={() => stepPage(1)} disabled={pageNo === PAGES || pageNo >= open}>{t("Next", "Tiếp")} <ArrowRight size={16} aria-hidden /></button>
-          </footer>
-        </main>
-      </div>
+        </div>
+
+        <footer className="mz-pager" aria-label={t("Pages", "Các trang")}>
+          <button className="sw-pg" onClick={() => stepPage(-1)} disabled={pageNo === 1}><ArrowLeft size={16} aria-hidden /> <span>{t("Previous", "Trước")}</span></button>
+          {wide
+            ? <ol className="mz-dots" aria-label={t(`${PAGES} pages`, `${PAGES} trang`)}>{[...Array(PAGES)].map((_, i) => (
+                <li key={i}><button aria-label={`${t("Page", "Trang")} ${i + 1}`} aria-current={i === pageNo - 1 ? "step" : undefined} disabled={i >= open} className={`mz-dot ${i === pageNo - 1 ? "on" : ""} ${done ? "done" : ""}`} onClick={() => nav(Math.floor(i / 2), i % 2 ? "practice" : "learn")} /></li>))}</ol>
+            : <button className="sw-pg" onClick={() => tocRef.current?.showModal()}><List size={16} aria-hidden /> <span>{t("Contents", "Mục lục")}</span></button>}
+          <button className="sw-pg" onClick={() => stepPage(1)} disabled={pageNo === PAGES || pageNo >= open}><span>{t("Next", "Tiếp")}</span> <ArrowRight size={16} aria-hidden /></button>
+        </footer>
+      </main>
+
+      <dialog ref={tocRef} className="dialog sw-dialog" onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
+        <div className="sw-dialog-head"><Label>{t("Contents", "Mục lục")}</Label>
+          <button className="sw-x" aria-label={t("Close", "Đóng")} onClick={() => tocRef.current?.close()}><X size={16} /></button></div>
+        <div className="dialog-body">{toc(() => tocRef.current?.close())}</div>
+      </dialog>
       {wallet && <CertPopup ref={certRef} book={book} wallet={wallet} issuedAt={issuedAt} onClose={() => {}} />}
     </div>
   );

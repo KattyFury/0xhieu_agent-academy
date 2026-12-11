@@ -52,26 +52,7 @@ function Bars({ of, rows }: { of: number; rows: Bar[] }) {
     </div>
   );
 }
-/** Lesson picture as poster blocks (owner 2026-12-11): one block per row, big value, thin bar; ink / quiet, a good result in yellow. */
-const Pic = ({ of, rows, note }: { of: number; rows: Bar[]; note?: string }) => <Fig>
-  <div className="fin-big" data-ds-style="poster">
-    {rows.map((r, i) => (
-      <div key={r.label} className={`fin-big-row ${r.tone === "good" ? "hi" : i % 2 ? "quiet" : "ink"}`}>
-        <span className="ps-kicker">{r.label}</span>
-        <strong className="ps-ltitle">{r.value}</strong>
-        <div className="fin-big-bar" aria-hidden><i style={{ width: `${Math.max(0, Math.min(100, of ? (r.n / of) * 100 : 0))}%` }} /></div>
-        {r.note && <span className="ps-kicker fin-big-note">{r.note}</span>}
-      </div>
-    ))}
-  </div>
-  {note && <p className="t-secondary">{note}</p>}
-</Fig>;
-
-/** "Do it now" as a yellow poster block. */
-function DoNow({ items }: { items: string[] }) {
-  const t = useT();
-  return <section className="fin-do" data-ds-style="poster"><h3 className="ps-ltitle">{t("Do it now", "Làm liền")}</h3><List items={items} /></section>;
-}
+const Pic = ({ of, rows, note }: { of: number; rows: Bar[]; note?: string }) => <Fig><Bars of={of} rows={rows} />{note && <p className="t-secondary">{note}</p>}</Fig>;
 
 /** Boxes joined by arrows, with a label above. */
 function Chain({ label, items }: { label: string; items: string[] }) {
@@ -98,7 +79,7 @@ function Calc({ title, fields, result }: { title: string; fields: string[]; resu
   const { num } = useMoney();
   const [v, setV] = useState(() => fields.map(() => ""));
   return <>
-    <h3 className="t-header fin-calc-title">{title}</h3>
+    <H3 text={title} />
     <div className="fin-form">
       {fields.map((l, i) => (
         <label key={l} className="t-content">{l}
@@ -321,7 +302,7 @@ function QuizSet({ lesson, onPass }: { lesson: number; onPass?: () => void }) {
   }, [all, lesson]); // eslint-disable-line react-hooks/exhaustive-deps
   return <>
     {questions.map((q, i) => <Quiz key={i} no={i + 1} q={q} onRight={() => setRight((r) => (r.includes(i) ? r : [...r, i]))} />)}
-    <div className={`fin-result ${all ? "all" : ""}`} data-ds-style="poster" role="status"><span className="ps-num">{right.length}/{questions.length}</span><span className="ps-kicker">{t("correct", "câu đúng")}</span></div>
+    <p className="bk-result t-content" role="status"><Check size={18} aria-hidden /><span>{t(`${right.length}/${questions.length} correct`, `${right.length}/${questions.length} câu đúng`)}</span></p>
   </>;
 }
 
@@ -372,7 +353,8 @@ function Learn1() {
     <P text={t("Don't turn one 30M month into a lifestyle that needs 30M every month to keep up.", "Đừng vì tháng này kiếm được 30 triệu mà tự tạo cho mình một mức sống cần tới 30 triệu mỗi tháng để duy trì.")} />
     <H3 text={t("5. Work out your own cash flow", "5. Thử tính dòng tiền của bạn")} />
     <CashCalc />
-    <DoNow items={[
+    <H3 text={t("Do it now", "Làm liền")} />
+    <List items={[
       t("Write down all your sources of income.", "Ghi lại tất cả các nguồn thu nhập của bạn."),
       t("List last month's spending and mark which are needs and which are wants.", "Thống kê chi tiêu tháng vừa rồi, phân biệt đâu là nhu cầu và đâu là sở thích."),
       t("Pick an exact amount to save as soon as next month's income arrives.", "Đặt ra một số tiền cụ thể sẽ tiết kiệm ngay khi nhận thu nhập tháng tới."),
@@ -416,7 +398,8 @@ function Learn2() {
     <P text={t("You have 50M and borrow another 50M to invest. If the asset halves, you have just 50M, only enough to repay the principal, before interest.", "Bạn có 50 triệu, vay thêm 50 triệu để đầu tư. Nếu tài sản giảm một nửa, bạn chỉ còn 50 triệu, vừa đủ trả nợ gốc và chưa tính tiền lãi.")} />
     <P text={t("The market may not recover, but the debt still has a due date.", "Thị trường có thể chưa phục hồi, nhưng nợ vẫn có ngày đến hạn.")} />
     <InterestCalc />
-    <DoNow items={[
+    <H3 text={t("Do it now", "Làm liền")} />
+    <List items={[
       t("Write down the balance, rate, fees and due date of each debt.", "Ghi lại dư nợ, lãi suất, phí và ngày trả của từng khoản."),
       t("Check your short-term backup money.", "Kiểm tra khoản tiền dự phòng ngắn hạn."),
       t("Choose the order of extra repayments based on cost and what you can keep up.", "Chọn thứ tự trả thêm nợ dựa trên chi phí và khả năng duy trì kế hoạch."),
@@ -453,7 +436,8 @@ function Learn3() {
     <P text={t("With nothing left over, or negative cash flow, you can't estimate a finish date this way. Go back to lesson 1 and fix your cash flow first.", "Nếu chưa có tiền dư hoặc dòng tiền âm, chưa thể ước tính ngày hoàn thành theo cách này. Quay lại bài 1 để điều chỉnh dòng tiền trước.")} />
     <P text={t("After using the fund for an emergency, you can make a plan to refill it.", "Sau khi dùng quỹ cho một biến cố, bạn có thể lập kế hoạch bổ sung lại.")} />
     <FundCalc />
-    <DoNow items={[
+    <H3 text={t("Do it now", "Làm liền")} />
+    <List items={[
       t("Add up essential costs and debt payments a month, without counting anything twice.", "Tính chi phí thiết yếu và khoản trả nợ mỗi tháng, không tính trùng."),
       t("Choose a number of months that fits your income and family duties.", "Chọn số tháng phù hợp với thu nhập và trách nhiệm gia đình."),
       t("Write down what you have, what is missing and what you can add each month.", "Ghi số tiền đang có, số còn thiếu và khả năng góp hàng tháng."),
@@ -499,7 +483,8 @@ function Learn4() {
       [t("3 · Insurance", "3 · Bảo hiểm"), t("Shares eligible losses by law or contract", "Chia sẻ tổn thất đủ điều kiện theo quy định hoặc hợp đồng")],
     ]} /></div></Fig>
     <P text={t("You can prepare them side by side, by urgency. Don't skip school fees or a payment that is due just because the emergency fund isn't full.", "Bạn có thể chuẩn bị song song theo mức độ cấp thiết. Đừng bỏ qua học phí hay nghĩa vụ đến hạn chỉ vì quỹ dự phòng chưa đầy.")} />
-    <DoNow items={[
+    <H3 text={t("Do it now", "Làm liền")} />
+    <List items={[
       t("Check that your BHYT is valid and what it covers.", "Kiểm tra hiệu lực và quyền lợi BHYT của mình."),
       t("List three big costs coming up and when you need the money.", "Liệt kê ba khoản chi lớn sắp tới và hạn cần tiền."),
       t("Work out the monthly amount for each.", "Tính số tiền cần góp mỗi tháng cho từng khoản."),
@@ -538,7 +523,8 @@ function Learn5() {
       { label: t("Must rise 100% to get back", "Phải tăng 100% mới về lại"), value: m(100), n: 100, tone: "good" },
     ]} />
     <P text={t("The deeper the loss, the bigger the rise needed to break even. So don't only think about the profit you might make and forget the money you might lose.", "Càng lỗ sâu, mức tăng cần để hòa vốn càng lớn. Vì thế, đừng chỉ nghĩ tới khoản lời có thể kiếm được mà quên khoản tiền mình có thể mất.")} />
-    <DoNow items={[
+    <H3 text={t("Do it now", "Làm liền")} />
+    <List items={[
       t("Check the four readiness conditions at the top of this lesson.", "Kiểm tra bốn điều kiện sẵn sàng ở đầu bài."),
       t("Separate money you need soon from long-term capital.", "Tách tiền cần dùng sớm khỏi vốn dài hạn."),
       t("Imagine your portfolio halves and your income drops at the same time; write down how your life would be affected.", "Thử giả định danh mục giảm một nửa và thu nhập giảm cùng lúc; ghi xem cuộc sống bị ảnh hưởng thế nào."),
@@ -582,7 +568,8 @@ function Learn6() {
       t("Check you can fund long-term costs, update the plan regularly", "Xem xét khả năng tài trợ chi phí dài hạn, định kỳ cập nhật kế hoạch"),
     ]} /></Fig>
     <P text={t("You don't need to reach financial freedom to see results. Each month with less debt pressure, a bit more backup and less reliance on irregular income is progress too.", "Bạn không cần đạt tự do tài chính ngay mới thấy kết quả. Mỗi tháng ít áp lực nợ hơn, có thêm khoản dự phòng và giảm phụ thuộc vào thu nhập bất thường cũng là tiến bộ.")} />
-    <DoNow items={[
+    <H3 text={t("Do it now", "Làm liền")} />
+    <List items={[
       t("Work out your average total monthly costs, including regular ones.", "Tính tổng chi phí bình quân tháng, kể cả khoản chi định kỳ."),
       t("Work out your net passive income and coverage, if you have any.", "Tính thu nhập thụ động ròng và tỷ lệ bao phủ nếu có."),
       t("Pick one concrete job for the next 90 days: better cash flow, less debt, more backup or a skill that earns.", "Chọn một việc cụ thể trong 90 ngày tới: cải thiện dòng tiền, giảm nợ, bổ sung dự phòng hoặc phát triển kỹ năng kiếm tiền."),

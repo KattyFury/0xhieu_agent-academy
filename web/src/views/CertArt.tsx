@@ -1,5 +1,5 @@
-// The certificate (Poster): one design for the popup, the share page and the saved PNG.
-// Yellow block: kicker + seal icon, huge "CERTIFIED.", recipient, course. Black band: issued · course · on-chain proof.
+// The certificate (Swiss poster): one design for the popup, the share page and the saved PNG.
+// Left: "Certified." + recipient + course. Right: yellow seal block, then a grid of rules: issued · course · on-chain proof.
 import { Award } from "lucide-react";
 import type { BookMeta } from "../books";
 import { useLang, useT } from "../i18n";
@@ -25,22 +25,23 @@ export function CertArt({ book, name, wallet, issuedAt, compact = false }: { boo
   const { lang } = useLang();
   const x = useCertText();
   return (
-    <div className={`cert ${compact ? "cert-compact" : ""}`} data-ds-style="poster">
-      <div className="cert-top">
-        <div className="cert-row"><span className="ps-kicker">{x.kicker}</span><Award className="cert-icon" strokeWidth={2} aria-hidden /></div>
+    <div className={`cert ${compact ? "cert-compact" : ""}`}>
+      <div className="cert-l">
+        <span className="sw-label">{x.kicker}</span>
         <span className="cert-big">{x.big}</span>
-        <div className="cert-who">
-          <span className="ps-kicker">{x.certifies}</span>
-          <span className="cert-name" translate="no">{name}</span>
-          <span className="ps-kicker">{x.completed}</span>
-          <span className="cert-course">{book.title[lang]}</span>
-        </div>
+        <span className="sw-label">{x.certifies}</span>
+        <span className="cert-name" translate="no">{name}</span>
+        <span className="sw-label">{x.completed}</span>
+        <span className="cert-course">{book.title[lang]}</span>
       </div>
-      <dl className="cert-dl">
-        <div><dt className="ps-kicker">{x.issued}</dt><dd className="cert-val">{certDate(issuedAt, lang)}</dd></div>
-        <div><dt className="ps-kicker">{x.course}</dt><dd className="cert-val">{book.number}</dd></div>
-        <div className="cert-wide"><dt className="ps-kicker">{x.proof}</dt><dd className="ps-kicker cert-mono" translate="no">{wallet}</dd></div>
-      </dl>
+      <div className="cert-r">
+        <div className="cert-seal" aria-hidden><Award strokeWidth={1.5} /></div>
+        <dl className="cert-dl">
+          <div><dt className="sw-label">{x.issued}</dt><dd>{certDate(issuedAt, lang)}</dd></div>
+          <div><dt className="sw-label">{x.course}</dt><dd>{book.number}</dd></div>
+          <div className="cert-wide"><dt className="sw-label">{x.proof}</dt><dd className="cert-mono" translate="no">{wallet}</dd></div>
+        </dl>
+      </div>
     </div>
   );
 }
@@ -52,13 +53,14 @@ export function useCertPng() {
   return (book: BookMeta, name: string, wallet: string, issuedAt: number) => {
     const css = getComputedStyle(document.documentElement);
     const v = (k: string, d: string) => css.getPropertyValue(k).trim() || d;
-    const ink = "#000000", paper = "#FFFFFF", accent = v("--ds-accent", "#F5B301");
+    const ink = "#000000", paper = "#FFFFFF", accent = v("--ds-accent", "#F5B301"), grey = v("--ds-color-grey", "#525252");
     const font = getComputedStyle(document.body).fontFamily;
     const W = 1200, H = 800, c = document.createElement("canvas");
     c.width = W; c.height = H;
     const g = c.getContext("2d")!;
     g.fillStyle = paper; g.fillRect(0, 0, W, H);
     const L = 48, T = 48, R = W - 48, B = H - 48, SPLIT = 744; // outer box, left/right split
+    const line = (x1: number, y1: number, x2: number, y2: number) => { g.strokeStyle = ink; g.lineWidth = 2; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); };
     const text = (s: string, x0: number, y: number, size: number, weight: number, color = ink, track = 0, max = SPLIT - L - 96) => {
       g.fillStyle = color; g.font = `${weight} ${size}px ${font}`; g.letterSpacing = `${track}px`; g.fillText(s, x0, y, max); g.letterSpacing = "0px";
     };
@@ -69,29 +71,31 @@ export function useCertPng() {
       return [...out, cur];
     };
     g.textAlign = "left"; g.textBaseline = "alphabetic";
-    // Poster sheet: yellow block, black proof band at the bottom, square corners.
-    const P = 64, BAND = 600, fit = (s: string, size: number, weight: number, max: number) => { g.font = `${weight} ${size}px ${font}`; const w = g.measureText(s).width; return w > max ? Math.floor((size * max) / w) : size; };
-    g.fillStyle = accent; g.fillRect(0, 0, W, BAND);
-    g.fillStyle = ink; g.fillRect(0, BAND, W, H - BAND);
-    text(x.kicker, P, 96, 22, 400, ink, 0, W - 2 * P - 96);
-    g.save(); g.translate(W - P - 72, 48); g.scale(3, 3); g.strokeStyle = ink; g.lineWidth = 2; g.lineCap = "round"; g.lineJoin = "round";
+    g.strokeStyle = ink; g.lineWidth = 2; g.strokeRect(L, T, R - L, B - T);
+    line(SPLIT, T, SPLIT, B);
+    // Left column
+    const lx = L + 48;
+    text(x.kicker.toUpperCase(), lx, T + 72, 14, 600, grey, 2);
+    text(x.big, lx, T + 176, 96, 800, ink, -4);
+    text(x.certifies.toUpperCase(), lx, T + 248, 14, 600, grey, 2);
+    text(name, lx, T + 330, 64, 800, ink, -2);
+    text(x.completed.toUpperCase(), lx, T + 392, 14, 600, grey, 2);
+    wrap(book.title[lang], 32, 700, SPLIT - lx - 48).slice(0, 3).forEach((l, i) => text(l, lx, T + 448 + i * 40, 32, 700, ink, -0.5));
+    // Right column: yellow seal block, then rule grid
+    const sealB = T + 400;
+    g.fillStyle = accent; g.fillRect(SPLIT + 1, T + 1, R - SPLIT - 2, sealB - T - 1);
+    g.save(); g.translate((SPLIT + R) / 2 - 72, (T + sealB) / 2 - 72); g.scale(6, 6); g.strokeStyle = ink; g.lineWidth = 1.5; g.lineCap = "round"; g.lineJoin = "round";
     g.stroke(new Path2D("m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526")); g.stroke(new Path2D("M18 8a6 6 0 1 1-12 0 6 6 0 0 1 12 0")); g.restore();
-    const big = x.big.toUpperCase(), bs = fit(big, 168, 800, W - 2 * P);
-    text(big, P, 264, bs, 800, ink, -0.04 * bs, W - 2 * P);
-    text(x.certifies, P, 336, 22, 400, ink, 0, W - 2 * P);
-    const ns = fit(name, 64, 800, W - 2 * P);
-    text(name, P, 408, ns, 800, ink, -0.02 * ns, W - 2 * P);
-    text(x.completed, P, 456, 22, 400, ink, 0, W - 2 * P);
-    wrap(book.title[lang], 32, 600, W - 2 * P).slice(0, 2).forEach((l, i) => text(l, P, 504 + i * 40, 32, 600, ink, 0, W - 2 * P));
-    // Band: issued · course · on-chain proof (white on black), site at the bottom in yellow.
-    const c2 = 344, c3 = 600;
-    text(x.issued, P, BAND + 64, 18, 400, paper, 0, c2 - P - 24);
-    text(certDate(issuedAt, lang), P, BAND + 108, 32, 700, paper, 0, c2 - P - 24);
-    text(x.course, c2, BAND + 64, 18, 400, paper, 0, c3 - c2 - 24);
-    text(book.number, c2, BAND + 108, 32, 700, paper, 0, c3 - c2 - 24);
-    text(x.proof, c3, BAND + 64, 18, 400, paper, 0, W - c3 - P);
-    g.font = `400 20px ui-monospace, Menlo, Consolas, monospace`; g.fillStyle = paper; g.fillText(wallet, c3, BAND + 104, W - c3 - P);
-    text(location.host || "academy.0xhieu.xyz", P, H - 32, 18, 600, accent, 0, W - 2 * P);
+    line(SPLIT, sealB, R, sealB);
+    const mid = (SPLIT + R) / 2, rowB = sealB + 112;
+    line(mid, sealB, mid, rowB); line(SPLIT, rowB, R, rowB);
+    text(x.issued.toUpperCase(), SPLIT + 24, sealB + 40, 14, 600, grey, 2, 180);
+    text(certDate(issuedAt, lang), SPLIT + 24, sealB + 80, 24, 700, ink, 0, 180);
+    text(x.course.toUpperCase(), mid + 24, sealB + 40, 14, 600, grey, 2, 180);
+    text(book.number, mid + 24, sealB + 80, 24, 700, ink, 0, 180);
+    text(x.proof.toUpperCase(), SPLIT + 24, rowB + 40, 14, 600, grey, 2, R - SPLIT - 48);
+    g.font = `400 16px ui-monospace, Menlo, Consolas, monospace`; g.fillStyle = ink;
+    g.fillText(wallet.slice(0, 22), SPLIT + 24, rowB + 76); g.fillText(wallet.slice(22), SPLIT + 24, rowB + 100);
     const fname = "agent-academy-certificate.png", url = c.toDataURL("image/png");
     const download = () => { const a = document.createElement("a"); a.download = fname; a.href = url; a.click(); };
     // Phones: open the share sheet so iOS offers "Save Image" (Photos) instead of a download to Files.

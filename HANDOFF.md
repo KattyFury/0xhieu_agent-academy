@@ -30,6 +30,7 @@ Short courses: read a little, practice a little, finish to get an on-chain certi
 - Giveaway list: `cd web && npx tsx scripts/certified-wallets.ts <bookId>`. Never trust old `getLogs` from publicnode.
 
 ## Next
+0. Owner picks the lesson style (3 options), then build it and swap Textbook out of the DS.
 1. Owner reads course 3 on a phone, signs it once with 0xhieu.ai, then turns Developer Mode off.
 2. Hackathon (deadline 2026-12-09 08:00 UTC, passed): submission not recorded here; ask the owner.
 3. Untested: Binance AI Pro on the save prompt; a real free-gas send under the two pools; full giveaway export.
@@ -38,7 +39,7 @@ Short courses: read a little, practice a little, finish to get an on-chain certi
 ## Gotchas
 - Check `git status` first, stage files by name. `docs/certified-wallets.csv` and `docs/lessons-*.md` are deliberately left uncommitted.
 - Source files use CRLF. Owner wants screenshots before "done"; deploy after verified changes without asking.
-- Design: **Poster + Textbook** (2026-12-11). Lesson body: section titles (direct h2.t-page / h3.t-header in the column) = black bars; course 3 pictures (`Pic`) = poster number blocks, "Do it now" + quiz score = yellow blocks. Poster (`data-ds-style="poster"` on the block, `Poster` in `Shell.tsx`, `.ps-*` in `styles.css`): yellow hero on home/Courses/Certificate, number band on home (live `/api/status`), course rows ink/quiet/ink, yellow banner on every lesson page, certificate = yellow sheet + black proof band (screen and PNG). VI headlines use poster-number size (accents collide at 152). Everything else Textbook: lesson list left (mist 296), one 640 column, corners 10. `src/ds/web.css` = copy of DS v9 `web.css`. Old class names (`sw-*`, `mz-*`) kept on purpose. `node <code root>/0xhieu/design/ds-check.mjs <url> --product 0xhieu-xyz` must show 0 issues (all 45 pages did 2026-12-11). Keep the hover rule last in `styles.css`.
+- Design: **Swiss** again (owner 2026-12-11, "too ugly": Poster and Textbook dropped). Site files restored from before `57e7739`; `src/ds/web.css` = copy of DS v10 `web.css`. `.t-header` = swiss-row, `.t-content` = swiss-body. Logo excluded from the hover rule; active nav = yellow underline, no fill. Lessons still render in old Swiss and fail ds-check (toc border #D4D4D4, mist #F2F2F2): they get a new lesson style next, picked by the owner from 3 options. Keep the hover rule last in `styles.css`.
 - `scripts/og.html` (share image) is still Swiss; `public/og.png` not redrawn.
 - Headless Chrome for tall phone pages (`web/scripts/shot.mjs`).
 - Foundry `~/bin/forge.exe`. Keys in `D:\Codes\.secrets\keys.env` (`ETHERSCAN`, `ACADEMY_CLAIM_RELAYER_KEY`).
