@@ -192,15 +192,21 @@ function SinkingCalc() {
   const t = useT();
   const { cash } = useMoney();
   return (
-    <Calc title={t("How much to set aside each month", "Mỗi tháng cần dành bao nhiêu")} fields={[t("Target amount", "Số tiền mục tiêu"), t("Already saved", "Số tiền đã có"), t("Months left", "Số tháng còn lại")]} plain={[2]}
-      result={([goal, have, months], [, , hasMonths]) => {
+    <Calc title={t("How much to set aside each month", "Mỗi tháng cần dành bao nhiêu")} plain={[2]}
+      fields={[t("Target amount", "Số tiền mục tiêu"), t("Already saved", "Số tiền đã có"), t("Months left", "Số tháng còn lại"), t("Left over each month now", "Mỗi tháng đang dư")]}
+      result={([goal, have, months, left], [, , hasMonths, hasLeft]) => {
         const missing = Math.max(0, goal - have);
         if (!goal) return null;
         if (!missing) return <Line label={t("Still missing", "Còn thiếu")} value={cash(0)} />;
         if (!hasMonths) return null;
-        return months > 0
-          ? <Line label={t("Each month", "Mỗi tháng")} value={cash(missing / months)} />
-          : <Line label={t("Due now, still missing", "Đã đến hạn, còn thiếu")} value={cash(missing)} />;
+        if (!(months > 0)) return <Line label={t("Due now, still missing", "Đã đến hạn, còn thiếu")} value={cash(missing)} />;
+        const each = missing / months;
+        return <>
+          <Line label={t("Each month", "Mỗi tháng")} value={cash(each)} />
+          {hasLeft && <p className="t-secondary">{left >= each
+            ? t("What you have left over is enough.", "Tiền dư của bạn đủ để góp.")
+            : t(`You are ${cash(each - left)} short each month. Push the date back, aim lower or fix your cash flow first.`, `Mỗi tháng còn thiếu ${cash(each - left)}. Lùi ngày mua, giảm mục tiêu hoặc chỉnh dòng tiền trước.`)}</p>}
+        </>;
       }} />
   );
 }
@@ -488,55 +494,47 @@ function Learn3() {
 
 function Learn4() {
   const t = useT();
-  const { lang } = useLang(); // the Vietnamese lesson covers BHYT, the English one does not
   const { m } = useMoney();
+  const { lang } = useLang(); // the Vietnamese lesson covers BHYT, the English one does not
   const link = (href: string, text: string) => <a className="sw-link" href={href} target="_blank" rel="noreferrer">{text}</a>;
   return <>
-    <P text={t("Some costs we know are coming. Some events are too expensive to rely on savings alone.", "Có những khoản tiền mình biết trước sẽ phải chi. Cũng có những biến cố quá tốn kém để chỉ dựa vào tiền tiết kiệm.")} />
-    <P text={t("Insurance and sinking funds help us prepare for these two groups.", "Bảo hiểm và quỹ chi tiêu định trước giúp mình chuẩn bị cho hai nhóm này.")} />
-    {lang === "vi" ? <>
-      <H3 text={t("What is state health insurance?", "Bảo hiểm y tế là gì?")} />
-      <P text={t("Vietnam's state health insurance (BHYT) is a scheme run by the government that lowers the burden of medical costs for members, within the scope and conditions of the benefits.", "Bảo hiểm y tế (BHYT) là chính sách do Nhà nước tổ chức, giúp người tham gia giảm gánh nặng chi phí khám chữa bệnh trong phạm vi và điều kiện được hưởng.")} />
-      <P text={t("A BHYT card does not make every hospital bill free. Benefits depend on your member group, the service, the facility and the rules for treatment.", "Đừng hiểu rằng có thẻ BHYT thì mọi hóa đơn bệnh viện đều miễn phí. Quyền lợi còn tùy nhóm tham gia, dịch vụ, cơ sở y tế và điều kiện khám chữa bệnh theo quy định.")} />
-      <P text={t("Check that your card is valid, where you are registered for first-line care and what you are entitled to. If you are unsure how to join or what it pays, look it up with Vietnam Social Security before deciding.", "Bạn hãy kiểm tra thẻ còn hiệu lực, nơi đăng ký khám chữa bệnh ban đầu và quyền lợi của mình. Nếu chưa rõ cách tham gia hoặc mức hưởng, tra cứu Bảo hiểm xã hội Việt Nam trước khi quyết định.")} />
-      <p className="t-secondary">{t("Official sources (in Vietnamese), checked 10 December 2026: ", "Nguồn chính thức, kiểm tra ngày 10/12/2026: ")}
-        {link("https://baohiemxahoi.gov.vn/tintuc/Pages/linh-vuc-bao-hiem-y-te.aspx?CateID=169&ItemID=26727", t("New health insurance rules from 1 July 2026", "BHXH Việt Nam – Những điểm mới về chính sách BHYT có hiệu lực từ ngày 01/7/2026"))}{"; "}
-        {link("https://baohiemxahoi.gov.vn/tintuc/Pages/linh-vuc-bao-hiem-y-te.aspx?CateID=0&ItemID=26621&OtItem=date", t("Wider benefits and adjusted payment levels", "BHXH Việt Nam – Mở rộng quyền lợi, điều chỉnh mức hưởng BHYT"))}.</p>
-      <H3 text={t("Do you need extra health insurance?", "Có cần bảo hiểm sức khỏe thêm không?")} />
-      <P text={t("Private health insurance can add benefits under a contract. You pay a premium to get help with eligible costs when an insured event happens.", "Bảo hiểm sức khỏe thương mại có thể bổ sung quyền lợi theo hợp đồng. Bạn đóng phí để được hỗ trợ những chi phí đủ điều kiện khi sự kiện bảo hiểm xảy ra.")} />
-    </> : <>
-      <H3 text="Do you have health insurance?" />
-      <P text="Health insurance is a plan that helps with medical costs. You, your employer or the government pay for it, depending on where you live." />
-      <P text="Having a plan does not make every bill free. It pays for the services it covers, under its own rules." />
-      <P text="Check that your plan is active, which doctors and hospitals it covers and what you still pay yourself." />
-    </>}
-    <P text={t("Before choosing, check which illnesses or services are not covered, payment limits, waiting periods and the part you pay yourself. A pricier plan is not always the better fit.", "Trước khi chọn, xem những bệnh hoặc dịch vụ không được chi trả, giới hạn chi trả, thời gian chờ và phần mình phải tự trả. Không phải gói đắt hơn luôn phù hợp hơn.")} />
-    <Pic of={20} note={t("A made-up plan, not the benefit of any real product.", "Hợp đồng giả định. Đây không phải mức hưởng BHYT hay quyền lợi của một sản phẩm thực tế.")} rows={[
-      { label: t("Bill", "Hóa đơn"), value: m(20, 5000), n: 20 },
-      { label: t("Insurance pays", "Bảo hiểm thanh toán"), value: m(12, 3000), n: 12, tone: "good" },
-      { label: t("You pay", "Tự trả"), value: m(8, 2000), n: 8 },
+    <P text={t("You are saving nicely, then school fees come due, or you suddenly end up in hospital, and the money is gone. There are two kinds of big costs, and each is prepared for differently:", "Đang để dành ngon lành thì tới hạn học phí, hay tự nhiên nằm viện, thế là sạch tiền. Có 2 loại khoản chi lớn, mỗi loại chuẩn bị một kiểu:")} />
+    <List items={[
+      t("You know it is coming: school fees, a new laptop, car servicing. Save for it separately, early.", "Biết trước: học phí, đổi laptop, bảo dưỡng xe. Để dành riêng từ sớm."),
+      t("You can't know and it is too big: serious illness, an accident. Insurance carries part of it.", "Không biết trước và quá lớn: bệnh nặng, tai nạn. Bảo hiểm gánh bớt."),
     ]} />
-    <H3 text={t("How to prepare for a cost you know is coming?", "Khoản chi biết trước thì chuẩn bị thế nào?")} />
-    <P text={t("Say you need a $1,200 laptop in a year. Instead of waiting and taking it from the emergency fund, you open a separate **sinking fund** for it.", "Giả sử bạn cần mua laptop 12 triệu sau một năm. Thay vì đợi đến ngày mua rồi lấy tiền dự phòng, bạn tạo riêng một **Sinking Fund** (quỹ chi tiêu định trước).")} />
-    <P text={t("Monthly amount = (target − already saved) ÷ months left. If you reached the target, add nothing; if it is due and you are short, look at the whole gap.", "Mỗi tháng cần dành = (mục tiêu − số tiền đã có) ÷ số tháng còn lại. Nếu đã đủ mục tiêu thì không cần góp thêm; khi đến hạn mà chưa đủ, xem toàn bộ số tiền thiếu.")} />
-    <Pic of={12} rows={[
-      { label: t("Laptop $0 / $1,200, 12 months left", "Laptop 0/12 triệu, còn 12 tháng"), value: t(`${m(1, 100)} a month`, `${m(1, 100)}/tháng`), n: 0 },
-      { label: t("Laptop $600 / $1,200, 4 months left", "Laptop 6/12 triệu, còn 4 tháng"), value: t(`${m(1.5, 150)} a month`, `${m(1.5, 150)}/tháng`), n: 6 },
-    ]} />
-    <P text={t("School fees, a yearly insurance premium or regular vehicle servicing can have funds like this too. For money you will use soon, keep it safe and easy to withdraw.", "Học phí, phí bảo hiểm hàng năm hay bảo dưỡng xe định kỳ cũng có thể lập quỹ như vậy. Khoản nào sắp dùng thì ưu tiên bảo toàn tiền và khả năng rút.")} />
+    <H3 text={t("1. Known costs: cut them into pieces", "1. Biết trước thì chia nhỏ ra")} />
+    <P text={t("You need a $1,200 laptop in a year, so put $100 aside every month. When the day comes the money is there, and your emergency fund stays untouched. This is called a **sinking fund**.", "Cần laptop 12 triệu sau 1 năm, mỗi tháng bỏ riêng 1 triệu. Tới ngày mua là có, khỏi đụng quỹ dự phòng. Cái này gọi là quỹ chi tiêu định trước (**Sinking Fund**).")} />
+    <P text={t("Start late and each month gets heavier: with 4 months left and only $600 saved, you have to add $150 a month.", "Để trễ thì góp nặng hơn: còn 4 tháng mà mới có 6 triệu thì mỗi tháng phải góp 1,5 triệu.")} />
     <SinkingCalc />
-    <H3 text={t("Three different tools", "Ba công cụ khác nhau")} />
+    {lang === "vi" && <>
+      <H3 text="2. Bảo hiểm y tế (BHYT): có trước đã" />
+      <P text="BHYT do Nhà nước tổ chức, đi khám chữa bệnh được trả bớt. Nhưng **có thẻ không có nghĩa là miễn phí hết**." />
+      <P text="Kiểm tra 3 thứ: thẻ còn hạn không, đăng ký khám ban đầu ở đâu, mình được hưởng tới đâu." />
+      <p className="t-secondary">Nguồn chính thức, kiểm tra ngày 10/12/2026:{" "}
+        {link("https://baohiemxahoi.gov.vn/tintuc/Pages/linh-vuc-bao-hiem-y-te.aspx?CateID=169&ItemID=26727", "BHXH Việt Nam – Những điểm mới về chính sách BHYT có hiệu lực từ ngày 01/7/2026")}{"; "}
+        {link("https://baohiemxahoi.gov.vn/tintuc/Pages/linh-vuc-bao-hiem-y-te.aspx?CateID=0&ItemID=26621&OtItem=date", "BHXH Việt Nam – Mở rộng quyền lợi, điều chỉnh mức hưởng BHYT")}.</p>
+    </>}
+    <H3 text={t("2. Health insurance: you need it", "3. Bảo hiểm sức khỏe: cần có")} />
+    <P text={t("Straight talk: **you need health insurance**. You pay for it every year, but without it one serious illness or accident can wipe out everything you have.", "Nói thẳng: **bảo hiểm sức khỏe là cần**. Ví dụ phí 8 triệu mỗi năm, nhưng không có mà lỡ bị gì nặng thì tán gia bại sản.")} />
+    <P text={t("You pay a premium, and when something happens the insurer pays part of the bill under your plan. Having a plan does not make every bill free.", "Bạn đóng phí, lúc có chuyện công ty bảo hiểm trả một phần theo hợp đồng.")} />
+    <Pic of={200} note={t("A made-up plan, not the benefit of any real product.", "Hợp đồng giả định. Đây không phải mức hưởng BHYT hay quyền lợi của một sản phẩm thực tế.")} rows={[
+      { label: t("Hospital bill", "Viện phí"), value: m(200, 50000), n: 200 },
+      { label: t("Insurance pays", "Bảo hiểm trả"), value: m(160, 40000), n: 160, tone: "good" },
+      { label: t("You pay", "Tự trả"), value: m(40, 10000), n: 40 },
+    ]} />
+    <P text={t("Before you sign, read 4 things: **what it does not pay, the most it pays, how long you wait before it pays, and what you pay yourself**. A pricier plan is not always the better fit.", "Trước khi ký, đọc 4 thứ: **không trả cái gì, trả tối đa bao nhiêu, chờ bao lâu mới được trả, mình tự trả bao nhiêu**. Gói đắt chưa chắc hợp.")} />
+    <H3 text={t("Which tool for what", "Tóm lại")} />
     <Fig><div className="art-win art-body"><Rows rows={[
-      [t("1 · Emergency fund", "1 · Quỹ dự phòng"), t("Surprises", "Biến cố bất ngờ")],
-      [t("2 · Sinking fund", "2 · Sinking Fund"), t("Costs you know about", "Khoản chi đã biết")],
-      [t("3 · Insurance", "3 · Bảo hiểm"), t("Shares eligible losses by law or contract", "Chia sẻ tổn thất đủ điều kiện theo quy định hoặc hợp đồng")],
+      [t("Urgent, can't be predicted", "Gấp, không đoán được"), t("Emergency fund", "Quỹ dự phòng")],
+      [t("You know the date", "Biết trước ngày cần"), t("Sinking fund", "Quỹ để dành riêng")],
+      [t("Too big to carry alone", "Quá lớn, tự gánh không nổi"), t("Insurance", "Bảo hiểm")],
     ]} /></div></Fig>
-    <P text={t("You can prepare them side by side, by urgency. Don't skip school fees or a payment that is due just because the emergency fund isn't full.", "Bạn có thể chuẩn bị song song theo mức độ cấp thiết. Đừng bỏ qua học phí hay nghĩa vụ đến hạn chỉ vì quỹ dự phòng chưa đầy.")} />
     <H3 text={t("Do it now", "Làm liền")} />
     <List items={[
-      t("Check that your health insurance is active and what it covers.", "Kiểm tra hiệu lực và quyền lợi BHYT của mình."),
-      t("List three big costs coming up and when you need the money.", "Liệt kê ba khoản chi lớn sắp tới và hạn cần tiền."),
-      t("Work out the monthly amount for each.", "Tính số tiền cần góp mỗi tháng cho từng khoản."),
+      t("Check that your health insurance is active and what it covers.", "Kiểm tra thẻ BHYT còn hạn và được hưởng gì."),
+      t("Write down three big costs coming up and when you need the money.", "Ghi 3 khoản lớn sắp tới và ngày cần tiền."),
+      t("Work out the monthly amount for each.", "Tính mỗi tháng góp bao nhiêu cho từng khoản."),
     ]} />
   </>;
 }
