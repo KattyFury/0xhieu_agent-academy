@@ -159,18 +159,30 @@ function InterestCalc() {
 function FundCalc() {
   const t = useT();
   const { cash } = useMoney();
+  const note = (text: string) => <p className="t-secondary">{text}</p>;
   return (
-    <Calc title={t("Your emergency fund", "Tính quỹ dự phòng của bạn")} plain={[2]}
-      fields={[t("Essential costs a month", "Chi phí thiết yếu mỗi tháng"), t("Required debt payments a month", "Tiền trả nợ bắt buộc mỗi tháng"), t("Months to cover", "Số tháng dự phòng"), t("Already saved", "Số tiền đang có"), t("You can add each month", "Mỗi tháng góp được")]}
-      result={([costs, debt, months, have, add]) => {
+    <Calc title={t("Your emergency fund", "Tính quỹ dự phòng của bạn")} plain={[3]}
+      fields={[t("Income a month", "Thu nhập mỗi tháng"), t("Essential costs a month", "Chi phí thiết yếu mỗi tháng"), t("Required debt payments a month", "Tiền trả nợ bắt buộc mỗi tháng"), t("Months to cover", "Số tháng dự phòng"), t("Already saved", "Số tiền đang có"), t("You can add each month", "Mỗi tháng góp được")]}
+      result={([income, costs, debt, months, have, add], [hasIncome, , , , , hasAdd]) => {
         const goal = (costs + debt) * months, missing = Math.max(0, goal - have);
         if (!goal) return null;
+        const left = income - costs - debt;
+        const use = hasAdd ? Math.min(add, left) : left; // you cannot add more than what is left over
         return <>
           <Line label={t("Target", "Mục tiêu")} value={cash(goal)} />
           <Line label={t("Still missing", "Còn thiếu")} value={cash(missing)} />
-          {missing > 0 && (add > 0
-            ? <Line label={t("Months to go", "Số tháng cần thêm")} value={String(Math.ceil(missing / add))} />
-            : <p className="t-secondary">{t("With nothing to add each month, there is no finish date yet.", "Chưa có tiền góp mỗi tháng thì chưa ước tính được ngày đủ quỹ.")}</p>)}
+          {missing > 0 && (!hasIncome
+            ? note(t("Enter your income to see how long it takes.", "Nhập thu nhập để biết bao lâu thì đủ quỹ."))
+            : left <= 0
+              ? note(t("Your income leaves nothing after costs and debt, so you can't add to the fund yet. Go back to lesson 1 and fix your cash flow.", "Thu nhập trừ chi phí và nợ không còn dư, nên chưa góp được. Quay lại bài 1 để chỉnh dòng tiền."))
+              : <>
+                <Line label={t("Left over each month", "Tiền dư mỗi tháng")} value={cash(left)} />
+                {hasAdd && add > left && note(t(`You only have ${cash(left)} left a month, so you can't add more than that.`, `Mỗi tháng chỉ dư ${cash(left)} nên không góp hơn được.`))}
+                {!hasAdd && note(t("Counted as if you add everything left over.", "Đang tính như bạn góp hết tiền dư."))}
+                {use > 0
+                  ? <Line label={t("Months to go", "Số tháng cần thêm")} value={String(Math.ceil(missing / use))} />
+                  : note(t("With nothing to add each month, there is no finish date yet.", "Chưa có tiền góp mỗi tháng thì chưa ước tính được ngày đủ quỹ."))}
+              </>)}
         </>;
       }} />
   );
