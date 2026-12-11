@@ -160,7 +160,7 @@ export default function Reader({ bookId, day, side, wallet: realWallet, setWalle
     const c: Ctx = { track, picked: q === "own" || q === "pro" ? q : trackState, setTrack, wallet, setWallet, save, status, ready, setReady };
     const no = 2 * target + (which === "learn" ? 1 : 2);
     return (
-      <article className={`mz-col mz-${which}`} data-ds-style="magazine" aria-label={t(`Page ${no}`, `Trang ${no}`)}>
+      <article className={`mz-col mz-${which}`} data-ds-style="reading" aria-label={t(`Page ${no}`, `Trang ${no}`)}>
         <div className="mg-no"><span className="mg-label">{which === "learn" ? t("Learn", "Học") : t("Practice", "Thực hành")}</span><span className="mg-num">{two(no)}</span></div>
         {content.page(target, which, c)}
       </article>
@@ -197,7 +197,7 @@ export default function Reader({ bookId, day, side, wallet: realWallet, setWalle
           {page(side)}
         </div>
 
-        <footer className="mz-pager" aria-label={t("Pages", "Các trang")}>
+        <footer className="mz-pager" data-ds-style="reading" aria-label={t("Pages", "Các trang")}>
           <button className="sw-pg" onClick={() => stepPage(-1)} disabled={pageNo === 1}><ArrowLeft size={16} aria-hidden /> <span>{t("Previous", "Trước")}</span></button>
           {wide
             ? <ol className="mz-dots" aria-label={t(`${PAGES} pages`, `${PAGES} trang`)}>{[...Array(PAGES)].map((_, i) => (
