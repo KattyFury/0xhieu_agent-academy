@@ -422,6 +422,10 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 .fin-opt.wrong { border: 2px solid var(--ds-color-red-text); color: var(--ds-color-red-text); }
 .fin-form { display: flex; flex-direction: column; gap: var(--ds-space-12); }
 .fin-form label { display: flex; flex-direction: column; gap: var(--ds-space-4); color: #000; }
+.fin-input { position: relative; display: flex; }
+.fin-input input { flex: 1; min-width: 0; }
+.fin-input input:not(:last-child) { padding-right: var(--ds-space-48); }
+.fin-input > span { position: absolute; right: var(--ds-space-12); top: 50%; transform: translateY(-50%); pointer-events: none; }
 
 /* ===== Lessons: Reading style (DS v12, owner 2026-12-11 "Swiss but less big and sharp"; design/reading.md). One calm column, grey hairlines, corners 6. ===== */
 .mz-grid { display: block; padding: var(--ds-space-32) 0 var(--ds-space-48); }
