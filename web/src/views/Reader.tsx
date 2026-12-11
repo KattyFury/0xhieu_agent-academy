@@ -160,8 +160,8 @@ export default function Reader({ bookId, day, side, wallet: realWallet, setWalle
     const c: Ctx = { track, picked: q === "own" || q === "pro" ? q : trackState, setTrack, wallet, setWallet, save, status, ready, setReady };
     const no = 2 * target + (which === "learn" ? 1 : 2);
     return (
-      <article className={`mz-col mz-${which}`} aria-label={t(`Page ${no}`, `Trang ${no}`)}>
-        <Label>{which === "learn" ? t("Learn", "Học") : t("Practice", "Thực hành")} · {two(no)}</Label>
+      <article className={`mz-col mz-${which}`} data-ds-style="magazine" aria-label={t(`Page ${no}`, `Trang ${no}`)}>
+        <div className="mg-no"><span className="mg-label">{which === "learn" ? t("Learn", "Học") : t("Practice", "Thực hành")}</span><span className="mg-num">{two(no)}</span></div>
         {content.page(target, which, c)}
       </article>
     );
@@ -194,7 +194,6 @@ export default function Reader({ bookId, day, side, wallet: realWallet, setWalle
         </div>
 
         <div className="mz-grid">
-          {wide && <nav className="mz-toc" aria-label={t("Contents", "Mục lục")}>{toc()}</nav>}
           {page(side)}
         </div>
 

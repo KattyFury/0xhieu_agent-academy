@@ -412,6 +412,54 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 .fin-form { display: flex; flex-direction: column; gap: var(--ds-space-12); }
 .fin-form label { display: flex; flex-direction: column; gap: var(--ds-space-4); color: #000; }
 
+/* ===== Lessons: Magazine style (DS v11, owner 2026-12-11; design/magazine.md). Gutter (page number, section numbers) + one column. ===== */
+.mz-grid { display: block; padding: var(--ds-space-32) 0 var(--ds-space-48); }
+.mz-col[data-ds-style] { --ds-swiss-hair: var(--ds-color-line); display: grid; grid-template-columns: var(--ds-magazine-gutter) minmax(0, var(--ds-magazine-column)); column-gap: var(--ds-magazine-gap); row-gap: var(--ds-space-16); align-content: start; border-top: 0; padding-top: 0; }
+.mz-col[data-ds-style] > * { grid-column: 2; margin: 0; }
+.mz-col[data-ds-style] > .mg-no { grid-column: 1; grid-row: 1 / span 2; display: flex; flex-direction: column; }
+.mg-label, .mz-col[data-ds-style] :is(.sw-label, .t-label, .art figcaption, .bk-table th, .chip, .sw-chip) { font-size: var(--ds-type-magazine-label-size); line-height: var(--ds-type-magazine-label-line); font-weight: var(--ds-type-magazine-label-weight); letter-spacing: var(--ds-type-magazine-label-tracking); text-transform: uppercase; color: var(--ds-color-grey); }
+.mg-num { font-size: var(--ds-type-magazine-number-size); line-height: var(--ds-type-magazine-number-line); font-weight: var(--ds-type-magazine-number-weight); letter-spacing: var(--ds-type-magazine-number-tracking); font-variant-numeric: tabular-nums; }
+.mz-col[data-ds-style] > h1.t-page { font-size: var(--ds-type-magazine-title-size); line-height: var(--ds-type-magazine-title-line); font-weight: var(--ds-type-magazine-title-weight); letter-spacing: var(--ds-type-magazine-title-tracking); }
+.mz-col[data-ds-style] > h1.t-page + .t-lead { font-size: var(--ds-type-magazine-lead-size); line-height: var(--ds-type-magazine-lead-line); font-weight: var(--ds-type-magazine-lead-weight); letter-spacing: var(--ds-type-magazine-lead-tracking); color: #000; }
+/* sections: rule across gutter + column, number (if the heading had one) in the gutter */
+.mz-col[data-ds-style] > :is(h2.t-page, h3.t-header) { position: relative; margin-top: var(--ds-space-32); padding-top: var(--ds-space-48); font-size: var(--ds-type-magazine-section-size); line-height: var(--ds-type-magazine-section-line); font-weight: var(--ds-type-magazine-section-weight); letter-spacing: var(--ds-type-magazine-section-tracking); text-transform: none; color: #000; }
+.mz-col[data-ds-style] > :is(h2.t-page, h3.t-header)::after { content: ""; position: absolute; top: 0; right: 0; left: calc(-1 * (var(--ds-magazine-gutter) + var(--ds-magazine-gap))); border-top: var(--ds-magazine-rule-hair) solid #000; }
+.mz-col[data-ds-style] > h3[data-n]::before { content: attr(data-n); position: absolute; top: var(--ds-space-48); left: calc(-1 * (var(--ds-magazine-gutter) + var(--ds-magazine-gap))); font-size: var(--ds-type-magazine-figure-size); line-height: var(--ds-type-magazine-figure-line); font-weight: var(--ds-type-magazine-figure-weight); letter-spacing: var(--ds-type-magazine-figure-tracking); }
+/* first heading on a page (quiz pages start with h2) = the page title: no rule, title size */
+.mz-col[data-ds-style] > .mg-no + :is(h2.t-page, h3.t-header) { margin-top: 0; padding-top: 0; font-size: var(--ds-type-magazine-title-size); line-height: var(--ds-type-magazine-title-line); font-weight: var(--ds-type-magazine-title-weight); letter-spacing: var(--ds-type-magazine-title-tracking); }
+.mz-col[data-ds-style] > .mg-no + :is(h2.t-page, h3.t-header)::after { content: none; }
+.mg-sub { margin-top: var(--ds-space-16) !important; font-size: var(--ds-type-magazine-label-size); line-height: var(--ds-type-magazine-label-line); font-weight: var(--ds-type-magazine-label-weight); letter-spacing: var(--ds-type-magazine-label-tracking); text-transform: uppercase; }
+/* text */
+.mz-col[data-ds-style] :is(.t-lead, .bk-list li, .bk-list li.t-lead) { font-size: var(--ds-type-magazine-body-size); line-height: var(--ds-type-magazine-body-line); font-weight: var(--ds-type-magazine-body-weight); letter-spacing: var(--ds-type-magazine-body-tracking); color: #000; }
+.mz-col[data-ds-style] :is(.t-content, .t-secondary, .t-note, .bk-read, .fin-opt, .bk-table td, .art p, .art-words p, .input, .t-input, .mg-note, .art-box, .art-bubble, .art-me, .sw-link) { font-size: var(--ds-type-magazine-small-size); line-height: var(--ds-type-magazine-small-line); font-weight: var(--ds-type-magazine-small-weight); letter-spacing: var(--ds-type-magazine-small-tracking); }
+.mz-col[data-ds-style] :is(.btn, .t-button, .sw-textlink, .bk-code .btn) { font-size: var(--ds-type-magazine-button-size); line-height: var(--ds-type-magazine-button-line); font-weight: var(--ds-type-magazine-button-weight); letter-spacing: var(--ds-type-magazine-button-tracking); }
+.mz-col[data-ds-style] :is(.bk-code pre, .t-data, code) { font-size: var(--ds-type-magazine-code-size); line-height: var(--ds-type-magazine-code-line); font-weight: var(--ds-type-magazine-code-weight); letter-spacing: var(--ds-type-magazine-code-tracking); }
+.mz-col[data-ds-style] .bk-steps > li::before { font-size: var(--ds-type-magazine-figure-size); line-height: var(--ds-type-magazine-figure-line); font-weight: var(--ds-type-magazine-figure-weight); letter-spacing: var(--ds-type-magazine-figure-tracking); }
+.mz-col[data-ds-style] :is(strong, b) { font-weight: 600; }
+/* key figures */
+.art-fig:has(.mg-figs) { max-width: none; }
+.mg-figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); column-gap: var(--ds-space-24); margin: 0; border-bottom: 1px solid #000; }
+.mg-figs > div { display: flex; flex-direction: column; gap: var(--ds-space-4); padding: var(--ds-space-16) 0; border-top: 1px solid #000; }
+.mg-figs dd { margin: 0; }
+.mg-fig { font-size: var(--ds-type-magazine-figure-size); line-height: var(--ds-type-magazine-figure-line); font-weight: var(--ds-type-magazine-figure-weight); letter-spacing: var(--ds-type-magazine-figure-tracking); font-variant-numeric: tabular-nums; }
+.mg-figs .good .mg-fig { color: var(--ds-color-green-text); }
+.mg-figs .bad .mg-fig { color: var(--ds-color-red-text); }
+.mg-note { color: var(--ds-color-grey); }
+@media (max-width: 640px) {
+  .mz-col[data-ds-style] { grid-template-columns: minmax(0, 1fr); }
+  .mz-col[data-ds-style] > .mg-no { grid-column: 1; grid-row: auto; flex-direction: row; align-items: baseline; gap: var(--ds-space-12); }
+  .mz-col[data-ds-style] > * { grid-column: 1; }
+  .mz-col[data-ds-style] > :is(h2.t-page, h3.t-header) { padding-top: var(--ds-space-24); margin-top: var(--ds-space-16); }
+  .mz-col[data-ds-style] > :is(h2.t-page, h3.t-header)::after { left: 0; }
+  .mz-col[data-ds-style] > h3[data-n] { display: flex; gap: var(--ds-space-12); }
+  .mz-col[data-ds-style] > h3[data-n]::before { position: static; }
+}
+
+/* lesson pager (Magazine): previous outlined, next yellow */
+.mz-pager > .sw-pg:first-child { min-height: 48px; padding: var(--ds-space-12) var(--ds-space-24); border: 2px solid #000; }
+.mz-pager > .sw-pg:last-child { min-height: 48px; padding: var(--ds-space-12) var(--ds-space-24); background: var(--ds-accent); }
+.mz-pager > .sw-pg:disabled { border-color: var(--ds-color-line); background: var(--ds-color-line); color: var(--ds-color-grey); }
+
 /* ONE HOVER RULE (owner 2026-12-03): accent fill on anything clickable. Nothing moves. Keep last. */
 @media (hover: hover) {
   body :is(a[href], button:not(:disabled), summary):not([aria-pressed="true"]):not([aria-selected="true"]):not([aria-checked="true"]):not([aria-current]):not(.btn-primary):not(.sw-logo):hover { background: var(--ds-accent) !important; color: #000 !important; }

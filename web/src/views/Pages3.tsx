@@ -6,7 +6,8 @@ import { useT } from "../i18n";
 import { H1, H2, List, P, SaveHelp, SaveStep, Steps, type BookContent, type Ctx, type TitleRef } from "./Pages";
 import { Fig, Rows } from "./Art";
 
-const H3 = ({ text }: { text: string }) => <h3 className="t-header">{text}</h3>;
+/** Section heading. A leading "1. " moves into the Magazine gutter as the section number (same words, number shown big). */
+const H3 = ({ text }: { text: string }) => { const m = text.match(/^(\d+)\.\s+(.*)$/); return <h3 className="t-header" data-n={m?.[1]}>{m ? m[2] : text}</h3>; };
 const LESSONS = 6;
 
 function useTitles() {
@@ -52,7 +53,11 @@ function Bars({ of, rows }: { of: number; rows: Bar[] }) {
     </div>
   );
 }
-const Pic = ({ of, rows, note }: { of: number; rows: Bar[]; note?: string }) => <Fig><Bars of={of} rows={rows} />{note && <p className="t-secondary">{note}</p>}</Fig>;
+/** Lesson picture (Magazine): key figures as big numbers between black lines, label above, note below. */
+const Pic = ({ rows, note }: { of: number; rows: Bar[]; note?: string }) => <Fig>
+  <dl className="mg-figs">{rows.map((r) => <div key={r.label} className={r.tone ?? ""}><dt className="mg-label">{r.label}</dt><dd className="mg-fig">{r.value}</dd>{r.note && <dd className="mg-note">{r.note}</dd>}</div>)}</dl>
+  {note && <p className="t-secondary">{note}</p>}
+</Fig>;
 
 /** Boxes joined by arrows, with a label above. */
 function Chain({ label, items }: { label: string; items: string[] }) {
@@ -79,7 +84,7 @@ function Calc({ title, fields, result }: { title: string; fields: string[]; resu
   const { num } = useMoney();
   const [v, setV] = useState(() => fields.map(() => ""));
   return <>
-    <H3 text={title} />
+    <h4 className="mg-sub">{title}</h4>
     <div className="fin-form">
       {fields.map((l, i) => (
         <label key={l} className="t-content">{l}
