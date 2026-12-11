@@ -1,8 +1,9 @@
 // Course #3 "Personal finance": 6 lessons = learn page + quiz page, one save on page 12 (on-chain bookId 4).
-// The Vietnamese text is the owner's approved document (2026-12-10): do not reword it. English is its translation.
+// The Vietnamese text is the owner's approved document (2026-12-10): do not reword it. English is its own version for readers outside Vietnam:
+// own USD amounts and no Vietnam-only content (owner 2026-12-11).
 import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { ArrowRight, Check, X } from "lucide-react";
-import { useT } from "../i18n";
+import { useLang, useT } from "../i18n";
 import { H1, H2, List, P, SaveHelp, SaveStep, Steps, type BookContent, type Ctx, type TitleRef } from "./Pages";
 import { Fig, Rows } from "./Art";
 
@@ -236,9 +237,9 @@ function useQuestions(lesson: number): Question[] {
         [["6 months", "6 tháng"], ["8 months", "8 tháng"], ["12 months", "12 tháng"]], 1, ["$4,800 ÷ $600 = 8 months.", "24 ÷ 3 = 8 tháng."]),
     ];
     case 3: return [
-      one(["What does having state health insurance mean?", "Có BHYT có nghĩa là gì?"],
+      one(["What does having health insurance mean?", "Có BHYT có nghĩa là gì?"],
         [["Every bill is free", "Mọi hóa đơn đều miễn phí"], ["You are supported within the set scope, benefit level and conditions", "Được hỗ trợ theo phạm vi, mức hưởng và điều kiện quy định"], ["You never need money for any medical cost", "Không cần chuẩn bị tiền cho bất kỳ chi phí y tế nào"]], 1,
-        ["State health insurance does not automatically pay every cost in full.", "BHYT không mặc định thanh toán toàn bộ mọi chi phí."]),
+        ["Health insurance does not automatically pay every cost in full.", "BHYT không mặc định thanh toán toàn bộ mọi chi phí."]),
       one(["School fees are due in six months. How do you prepare?", "Cần đóng học phí sau sáu tháng. Nên chuẩn bị bằng cách nào?"],
         [["Set up a sinking fund", "Lập quỹ chi tiêu định trước"], ["Wait until due, then use the emergency fund", "Đợi đến hạn rồi dùng quỹ dự phòng"], ["Treat it as a cost no one could predict", "Coi đây là khoản không thể dự đoán"]], 0,
         ["School fees are known ahead, so they get their own fund.", "Học phí đã biết trước nên có quỹ riêng."]),
@@ -461,22 +462,30 @@ function Learn3() {
 
 function Learn4() {
   const t = useT();
+  const { lang } = useLang(); // the Vietnamese lesson covers BHYT, the English one does not
   const { m } = useMoney();
   const link = (href: string, text: string) => <a className="sw-link" href={href} target="_blank" rel="noreferrer">{text}</a>;
   return <>
     <P text={t("Some costs we know are coming. Some events are too expensive to rely on savings alone.", "Có những khoản tiền mình biết trước sẽ phải chi. Cũng có những biến cố quá tốn kém để chỉ dựa vào tiền tiết kiệm.")} />
     <P text={t("Insurance and sinking funds help us prepare for these two groups.", "Bảo hiểm và quỹ chi tiêu định trước giúp mình chuẩn bị cho hai nhóm này.")} />
-    <H3 text={t("What is state health insurance?", "Bảo hiểm y tế là gì?")} />
-    <P text={t("Vietnam's state health insurance (BHYT) is a scheme run by the government that lowers the burden of medical costs for members, within the scope and conditions of the benefits.", "Bảo hiểm y tế (BHYT) là chính sách do Nhà nước tổ chức, giúp người tham gia giảm gánh nặng chi phí khám chữa bệnh trong phạm vi và điều kiện được hưởng.")} />
-    <P text={t("A BHYT card does not make every hospital bill free. Benefits depend on your member group, the service, the facility and the rules for treatment.", "Đừng hiểu rằng có thẻ BHYT thì mọi hóa đơn bệnh viện đều miễn phí. Quyền lợi còn tùy nhóm tham gia, dịch vụ, cơ sở y tế và điều kiện khám chữa bệnh theo quy định.")} />
-    <P text={t("Check that your card is valid, where you are registered for first-line care and what you are entitled to. If you are unsure how to join or what it pays, look it up with Vietnam Social Security before deciding.", "Bạn hãy kiểm tra thẻ còn hiệu lực, nơi đăng ký khám chữa bệnh ban đầu và quyền lợi của mình. Nếu chưa rõ cách tham gia hoặc mức hưởng, tra cứu Bảo hiểm xã hội Việt Nam trước khi quyết định.")} />
-    <p className="t-secondary">{t("Official sources (in Vietnamese), checked 10 December 2026: ", "Nguồn chính thức, kiểm tra ngày 10/12/2026: ")}
-      {link("https://baohiemxahoi.gov.vn/tintuc/Pages/linh-vuc-bao-hiem-y-te.aspx?CateID=169&ItemID=26727", t("New health insurance rules from 1 July 2026", "BHXH Việt Nam – Những điểm mới về chính sách BHYT có hiệu lực từ ngày 01/7/2026"))}{"; "}
-      {link("https://baohiemxahoi.gov.vn/tintuc/Pages/linh-vuc-bao-hiem-y-te.aspx?CateID=0&ItemID=26621&OtItem=date", t("Wider benefits and adjusted payment levels", "BHXH Việt Nam – Mở rộng quyền lợi, điều chỉnh mức hưởng BHYT"))}.</p>
-    <H3 text={t("Do you need extra health insurance?", "Có cần bảo hiểm sức khỏe thêm không?")} />
-    <P text={t("Private health insurance can add benefits under a contract. You pay a premium to get help with eligible costs when an insured event happens.", "Bảo hiểm sức khỏe thương mại có thể bổ sung quyền lợi theo hợp đồng. Bạn đóng phí để được hỗ trợ những chi phí đủ điều kiện khi sự kiện bảo hiểm xảy ra.")} />
+    {lang === "vi" ? <>
+      <H3 text={t("What is state health insurance?", "Bảo hiểm y tế là gì?")} />
+      <P text={t("Vietnam's state health insurance (BHYT) is a scheme run by the government that lowers the burden of medical costs for members, within the scope and conditions of the benefits.", "Bảo hiểm y tế (BHYT) là chính sách do Nhà nước tổ chức, giúp người tham gia giảm gánh nặng chi phí khám chữa bệnh trong phạm vi và điều kiện được hưởng.")} />
+      <P text={t("A BHYT card does not make every hospital bill free. Benefits depend on your member group, the service, the facility and the rules for treatment.", "Đừng hiểu rằng có thẻ BHYT thì mọi hóa đơn bệnh viện đều miễn phí. Quyền lợi còn tùy nhóm tham gia, dịch vụ, cơ sở y tế và điều kiện khám chữa bệnh theo quy định.")} />
+      <P text={t("Check that your card is valid, where you are registered for first-line care and what you are entitled to. If you are unsure how to join or what it pays, look it up with Vietnam Social Security before deciding.", "Bạn hãy kiểm tra thẻ còn hiệu lực, nơi đăng ký khám chữa bệnh ban đầu và quyền lợi của mình. Nếu chưa rõ cách tham gia hoặc mức hưởng, tra cứu Bảo hiểm xã hội Việt Nam trước khi quyết định.")} />
+      <p className="t-secondary">{t("Official sources (in Vietnamese), checked 10 December 2026: ", "Nguồn chính thức, kiểm tra ngày 10/12/2026: ")}
+        {link("https://baohiemxahoi.gov.vn/tintuc/Pages/linh-vuc-bao-hiem-y-te.aspx?CateID=169&ItemID=26727", t("New health insurance rules from 1 July 2026", "BHXH Việt Nam – Những điểm mới về chính sách BHYT có hiệu lực từ ngày 01/7/2026"))}{"; "}
+        {link("https://baohiemxahoi.gov.vn/tintuc/Pages/linh-vuc-bao-hiem-y-te.aspx?CateID=0&ItemID=26621&OtItem=date", t("Wider benefits and adjusted payment levels", "BHXH Việt Nam – Mở rộng quyền lợi, điều chỉnh mức hưởng BHYT"))}.</p>
+      <H3 text={t("Do you need extra health insurance?", "Có cần bảo hiểm sức khỏe thêm không?")} />
+      <P text={t("Private health insurance can add benefits under a contract. You pay a premium to get help with eligible costs when an insured event happens.", "Bảo hiểm sức khỏe thương mại có thể bổ sung quyền lợi theo hợp đồng. Bạn đóng phí để được hỗ trợ những chi phí đủ điều kiện khi sự kiện bảo hiểm xảy ra.")} />
+    </> : <>
+      <H3 text="Do you have health insurance?" />
+      <P text="Health insurance is a plan that helps with medical costs. You, your employer or the government pay for it, depending on where you live." />
+      <P text="Having a plan does not make every bill free. It pays for the services it covers, under its own rules." />
+      <P text="Check that your plan is active, which doctors and hospitals it covers and what you still pay yourself." />
+    </>}
     <P text={t("Before choosing, check which illnesses or services are not covered, payment limits, waiting periods and the part you pay yourself. A pricier plan is not always the better fit.", "Trước khi chọn, xem những bệnh hoặc dịch vụ không được chi trả, giới hạn chi trả, thời gian chờ và phần mình phải tự trả. Không phải gói đắt hơn luôn phù hợp hơn.")} />
-    <Pic of={20} note={t("A made-up contract. This is not a BHYT payment level or the benefit of any real product.", "Hợp đồng giả định. Đây không phải mức hưởng BHYT hay quyền lợi của một sản phẩm thực tế.")} rows={[
+    <Pic of={20} note={t("A made-up plan, not the benefit of any real product.", "Hợp đồng giả định. Đây không phải mức hưởng BHYT hay quyền lợi của một sản phẩm thực tế.")} rows={[
       { label: t("Bill", "Hóa đơn"), value: m(20, 5000), n: 20 },
       { label: t("Insurance pays", "Bảo hiểm thanh toán"), value: m(12, 3000), n: 12, tone: "good" },
       { label: t("You pay", "Tự trả"), value: m(8, 2000), n: 8 },
@@ -499,7 +508,7 @@ function Learn4() {
     <P text={t("You can prepare them side by side, by urgency. Don't skip school fees or a payment that is due just because the emergency fund isn't full.", "Bạn có thể chuẩn bị song song theo mức độ cấp thiết. Đừng bỏ qua học phí hay nghĩa vụ đến hạn chỉ vì quỹ dự phòng chưa đầy.")} />
     <H3 text={t("Do it now", "Làm liền")} />
     <List items={[
-      t("Check that your BHYT is valid and what it covers.", "Kiểm tra hiệu lực và quyền lợi BHYT của mình."),
+      t("Check that your health insurance is active and what it covers.", "Kiểm tra hiệu lực và quyền lợi BHYT của mình."),
       t("List three big costs coming up and when you need the money.", "Liệt kê ba khoản chi lớn sắp tới và hạn cần tiền."),
       t("Work out the monthly amount for each.", "Tính số tiền cần góp mỗi tháng cho từng khoản."),
     ]} />
