@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import type { Address } from "viem";
 import { ArrowRight, Download, ShieldCheck } from "lucide-react";
-import { AddressForm, Nav, two } from "./Shell";
+import { AddressForm, Nav, Poster, two } from "./Shell";
 import { BOOKS, bookById, type BookMeta } from "../books";
 import { ACADEMY, BOOK_PAGES, BSCSCAN, certificate, progressOf, savedPages, short, type Progress } from "../chain";
 import { useLang, useT } from "../i18n";
@@ -26,8 +26,8 @@ export function CertificateList({ wallet, setWallet }: { wallet: Address | null;
   return (
     <div className="page">
       <Nav active="cert" />
-      <main className="sw-wrap">
-        <h1 className="sw-title">{t("Certificate", "Chứng chỉ")}</h1>
+      <Poster kicker="Agent Academy" title={t("Certificate", "Chứng chỉ")} line={t("Complete the course to get a certificate.", "Hoàn thành khóa học để nhận chứng chỉ.")} />
+      <main className="sw-wrap sw-after">
         {!wallet && <div className="sw-sec"><span className="sw-label">{t("Check your progress", "Xem tiến độ")}</span>
           <div className="sw-stack"><p className="t-content sw-measure">{t("This course is checked with the wallet you studied with.", "Khóa học này kiểm tra bằng ví bạn dùng để học.")}</p><AddressForm wallet={wallet} setWallet={setWallet} /></div></div>}
         <ul className="sw-lib">{BOOKS.map((b, i) => <CertRow key={b.id} book={b} i={i} wallet={wallet} setWallet={setWallet} />)}</ul>

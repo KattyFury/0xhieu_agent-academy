@@ -7,7 +7,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import type { Address } from "viem";
 import { ArrowLeft, ArrowRight, Award, Check, Loader2, Lock } from "lucide-react";
 import { go } from "../App";
-import { Label, Nav } from "./Shell";
+import { Label, Nav, two } from "./Shell";
 import { useLang, useT } from "../i18n";
 import { SPREADS, bookById, savePrompt } from "../books";
 import { ACADEMY, BOOK_PAGES, certificate, chapterCount, completeCalldata, hasAgentId, isAddr, progressOf, savedPages } from "../chain";
@@ -185,6 +185,16 @@ export default function Reader({ bookId, day, side, wallet: realWallet, setWalle
       onTouchEnd={(e) => { const s = touch.current; touch.current = null; if (!s || wide || getSelection()?.toString()) return;
         const dx = e.changedTouches[0].clientX - s.x, dy = e.changedTouches[0].clientY - s.y; if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) stepPage(dx < 0 ? 1 : -1); }}>
       <Nav active="library" banner={(chain.error || q === "error") && <p className="sw-banner t-label" role="status">{t("Can't reach the chain. Progress may be out of date.", "Không kết nối được chuỗi. Tiến độ có thể chưa mới.")}</p>} />
+
+      <section className="ps ps-lesson" data-ds-style="poster" aria-label={book.title[lang]}>
+        <div className="ps-lesson-in">
+          <div className="ps-head">
+            <p className="ps-kicker">{t(`Page ${pageNo} of ${PAGES}`, `Trang ${pageNo} / ${PAGES}`)} · {side === "learn" ? t("Learn", "Học") : t("Practice", "Thực hành")}</p>
+            <p className="ps-ltitle">{book.title[lang]}</p>
+          </div>
+          <span className="ps-num" aria-hidden>{two(pageNo)}</span>
+        </div>
+      </section>
 
       <div className="mz-grid">
         <nav className="mz-toc" aria-label={t("Contents", "Mục lục")}>

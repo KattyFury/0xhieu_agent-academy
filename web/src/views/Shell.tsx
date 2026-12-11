@@ -25,6 +25,23 @@ export function Nav({ active, banner }: { active?: Tab; banner?: ReactNode }) {
   );
 }
 
+/** Poster block (DS Poster, owner 2026-12-11): yellow edge to edge, huge uppercase headline bottom-left, at most one button bottom-right,
+ *  then an optional band of up to 3 number blocks (ink / quiet / ink). Rest of the page stays Textbook. */
+export function Poster({ kicker, title, line, action, band }: { kicker: ReactNode; title: string; line?: string; action?: ReactNode; band?: [ReactNode, string][] }) {
+  return (
+    <section className="ps" data-ds-style="poster">
+      <div className="sw-wrap ps-hero">
+        <p className="ps-kicker">{kicker}</p>
+        <div className="ps-foot">
+          <div className="ps-head"><h1 className="ps-title">{title}</h1>{line && <p className="ps-line">{line}</p>}</div>
+          {action}
+        </div>
+      </div>
+      {band && <ul className="ps-band">{band.map(([n, label], i) => <li key={i}><span className="ps-num">{n}</span><span className="ps-kicker">{label}</span></li>)}</ul>}
+    </section>
+  );
+}
+
 /** Small grey label (textbook-label). */
 export const Label = ({ children, className = "" }: { children: ReactNode; className?: string }) => <span className={`sw-label ${className}`}>{children}</span>;
 

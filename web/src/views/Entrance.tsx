@@ -1,11 +1,18 @@
+import { useEffect, useState } from "react";
 import type { Address } from "viem";
 import { ArrowRight } from "lucide-react";
+import { BOOKS } from "../books";
 import { useT } from "../i18n";
-import { Label, Nav, two } from "./Shell";
+import { Nav, Poster, two } from "./Shell";
 
-/** Landing (Textbook): title + short text + one button, then 4 numbered step boxes. */
+type Stats = { wallets: number; courses: { finished: number }[] };
+
+/** Landing: Poster block (headline + one button) + live number band, then 4 numbered steps (Textbook). */
 export default function Entrance(_: { wallet: Address | null }) {
   const t = useT();
+  const [s, setS] = useState<Stats | null>(null);
+  useEffect(() => { fetch("/api/status").then((r) => (r.ok ? r.json() : null)).then(setS).catch(() => {}); }, []);
+  const certs = s ? s.courses.reduce((a, c) => a + (c.finished || 0), 0) : null;
   const steps = [
     [t("Learn", "Học"), t("Read a short, simple lesson.", "Đọc một bài lý thuyết ngắn, dễ hiểu.")],
     [t("Practice", "Thực hành"), t("Try it yourself with a small exercise.", "Tự làm một bài thực hành nhỏ.")],
@@ -16,17 +23,19 @@ export default function Entrance(_: { wallet: Address | null }) {
   return (
     <div className="page">
       <Nav />
+      <Poster
+        kicker={t("A learning platform", "Nền tảng học tập")}
+        title={t("Learn by doing.", "Học bằng cách làm.")}
+        line={t("Short courses. Read a little, practice a little, finish to get a certificate.",
+          "Những khóa học ngắn. Đọc một chút, thực hành một chút, học xong nhận chứng chỉ.")}
+        action={<a className="ps-btn" href="/courses">{t("Start learning", "Bắt đầu học")} <ArrowRight size={20} aria-hidden /></a>}
+        band={[
+          [certs ?? "–", t("Certificates issued", "Chứng chỉ đã cấp")],
+          [s ? s.wallets : "–", t("Learners", "Người học")],
+          [BOOKS.length, t("Courses", "Khóa học")],
+        ]}
+      />
       <main className="sw-wrap">
-        <section className="sw-hero">
-          <h1 className="sw-hero-title">{t("Learn by doing.", "Học bằng cách làm.")}</h1>
-          <div className="sw-hero-side">
-            <Label>{t("A learning platform", "Nền tảng học tập")}</Label>
-            <p className="t-content">{t("Short courses. Read a little, practice a little, finish to get a certificate.",
-              "Những khóa học ngắn. Đọc một chút, thực hành một chút, học xong nhận chứng chỉ.")}</p>
-            <a className="btn btn-primary t-button" href="/courses">{t("Start learning", "Bắt đầu học")} <ArrowRight size={16} aria-hidden /></a>
-          </div>
-        </section>
-
         <ol className="sw-steps">
           {steps.map(([h, p], i) => (
             <li key={h}><span className="sw-num">{two(i + 1)}</span><h3 className="t-header">{h}</h3><p className="t-secondary">{p}</p></li>
