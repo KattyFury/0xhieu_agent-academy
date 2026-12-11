@@ -26,13 +26,13 @@ function useNames() {
   return useTitles().flatMap((s, i) => [s, `${t("Quiz", "Bài tập")} 0${i + 1}: ${s}`]);
 }
 
-/** Amounts: m = millions as written in the Vietnamese text (English shows USD, 1 triệu = $100), cash = a typed number. */
+/** Amounts: m = millions as written in the Vietnamese text (English has its own USD amounts at US living costs, not a conversion), cash = a typed number. */
 const usd = (n: number) => `$${n.toLocaleString("en-US", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 })}`;
 function useMoney() {
   const t = useT();
   const locale = t("en-US", "vi-VN");
   return {
-    m: (n: number) => t(usd(n * 100), `${n.toLocaleString("vi-VN")} triệu`),
+    m: (vi: number, en: number) => t(usd(en), `${vi.toLocaleString("vi-VN")} triệu`),
     cash: (n: number) => t(usd(Math.round(n)), `${Math.round(n).toLocaleString("vi-VN")}đ`),
     num: (n: number) => n.toLocaleString(locale, { maximumFractionDigits: 1 }),
   };
@@ -200,40 +200,40 @@ function useQuestions(lesson: number): Question[] {
   const same = (s: string): [string, string] => [s, s];
   switch (lesson) {
     case 0: return [
-      one(["You earn $1,200 a month and spend $900. What is your cash flow?", "Bạn kiếm được 12 triệu/tháng và tiêu hết 9 triệu. Dòng tiền của bạn là bao nhiêu?"],
-        [["Plus $300", "Dương 3 triệu"], ["Minus $300", "Âm 3 triệu"], ["Plus $900", "Dương 9 triệu"]], 0, ["$1,200 minus $900 leaves you $300.", "Lấy 12 triệu trừ 9 triệu, bạn còn 3 triệu."]),
+      one(["You earn $4,000 a month and spend $3,200. What is your cash flow?", "Bạn kiếm được 12 triệu/tháng và tiêu hết 9 triệu. Dòng tiền của bạn là bao nhiêu?"],
+        [["Plus $800", "Dương 3 triệu"], ["Minus $800", "Âm 3 triệu"], ["Plus $3,200", "Dương 9 triệu"]], 0, ["$4,000 minus $3,200 leaves you $800.", "Lấy 12 triệu trừ 9 triệu, bạn còn 3 triệu."]),
       one(["You want a new phone although your current one still does the job. Which group is this?", "Bạn muốn mua điện thoại mới dù điện thoại hiện tại vẫn đáp ứng tốt nhu cầu. Khoản chi này thuộc nhóm nào?"],
         [["Essential need", "Nhu cầu thiết yếu"], ["Want", "Sở thích"], ["Savings", "Tiết kiệm"]], 1, ["You want the new phone but don't really need it yet.", "Bạn muốn có chiếc máy mới nhưng chưa thực sự cần nó."]),
       one(["With Pay Yourself First, what do you do when your salary arrives?", "Theo phương pháp Pay Yourself First, bạn nên làm gì khi nhận lương?"],
         [["Spend freely, then save what is left", "Chi tiêu thoải mái rồi tiết kiệm phần còn lại"], ["Invest all of it", "Dùng toàn bộ tiền để đầu tư"], ["Set a suitable amount aside first, then plan your spending", "Dành trước một khoản tiết kiệm phù hợp rồi lên kế hoạch chi tiêu"]], 2,
         ["You save on purpose and still cover what you must.", "Bạn chủ động tích lũy mà vẫn bảo đảm các nghĩa vụ cần thiết."]),
-      one(["This month you made $5,000 from an airdrop (free tokens), but you usually earn about $1,000 a month. What should you do?", "Tháng này bạn kiếm được 50 triệu từ airdrop, nhưng thu nhập thường xuyên chỉ khoảng 10 triệu/tháng. Bạn nên làm gì?"],
-        [["Raise your lifestyle to $5,000 a month", "Nâng mức sống lên 50 triệu/tháng"], ["Budget on a careful income figure", "Lập ngân sách dựa trên mức thu nhập thận trọng"], ["Treat $5,000 as your fixed income from now on", "Xem 50 triệu là thu nhập cố định từ nay về sau"]], 1,
+      one(["This month you made $10,000 from an airdrop (free tokens), but you usually earn about $3,000 a month. What should you do?", "Tháng này bạn kiếm được 50 triệu từ airdrop, nhưng thu nhập thường xuyên chỉ khoảng 10 triệu/tháng. Bạn nên làm gì?"],
+        [["Raise your lifestyle to $10,000 a month", "Nâng mức sống lên 50 triệu/tháng"], ["Budget on a careful income figure", "Lập ngân sách dựa trên mức thu nhập thận trọng"], ["Treat $10,000 as your fixed income from now on", "Xem 50 triệu là thu nhập cố định từ nay về sau"]], 1,
         ["A one-off windfall should not create long-term fixed costs.", "Khoản thu bất thường không nên tạo ra chi phí cố định lâu dài."]),
     ];
     case 1: return [
-      one(["You borrow $1,000 at 20% a year, balance unchanged, no fees. Interest for one year?", "Vay 10 triệu, lãi 20%/năm, dư nợ không đổi và không có phí. Tiền lãi một năm?"],
-        [["$20", "200 nghìn"], ["$200", "2 triệu"], ["$1,200", "12 triệu"]], 1, ["$1,000 × 20% = $200.", "10 triệu × 20% = 2 triệu."]),
+      one(["You borrow $5,000 at 20% a year, balance unchanged, no fees. Interest for one year?", "Vay 10 triệu, lãi 20%/năm, dư nợ không đổi và không có phí. Tiền lãi một năm?"],
+        [["$100", "200 nghìn"], ["$1,000", "2 triệu"], ["$6,000", "12 triệu"]], 1, ["$5,000 × 20% = $1,000.", "10 triệu × 20% = 2 triệu."]),
       one(["Three debts at 12%, 18% and 25%, all else equal. With Avalanche, which gets the extra money first?", "Ba khoản nợ lãi 12%, 18%, 25%, điều kiện khác giống nhau. Theo Avalanche, ưu tiên trả thêm khoản nào?"],
         [["The 25% debt", "Khoản 25%"], ["The 12% debt", "Khoản 12%"], ["The 18% debt", "Khoản 18%"]], 0,
         ["The highest rate usually costs the most on every unit you owe.", "Khoản lãi cao nhất thường tốn nhiều chi phí nhất trên mỗi đồng dư nợ."]),
       one(["What is good about Snowball?", "Snowball có lợi thế gì?"],
         [["It always costs the least interest", "Luôn ít tốn lãi nhất"], ["Other debts don't need to be paid on time", "Không cần trả đúng hạn các khoản khác"], ["Small debts are cleared early, which keeps you going", "Sớm trả hết những khoản nhỏ, tạo động lực"]], 2,
         ["Seeing fewer debts can help you stick to the plan.", "Nhìn thấy số khoản nợ giảm có thể giúp bạn duy trì kế hoạch."]),
-      one(["You have $5,000, borrow another $5,000 to invest, and the asset falls 50%. After repaying the principal, what is left (interest not counted)?", "Có 50 triệu, vay thêm 50 triệu đầu tư, tài sản giảm 50%. Sau khi trả nợ gốc còn bao nhiêu, chưa tính lãi?"],
-        [["Nothing", "0 đồng"], ["$2,500", "25 triệu"], ["$5,000", "50 triệu"]], 0, ["The asset is now $5,000, exactly what you borrowed.", "Tài sản còn 50 triệu, bằng đúng khoản nợ gốc."]),
+      one(["You have $10,000, borrow another $10,000 to invest, and the asset falls 50%. After repaying the principal, what is left (interest not counted)?", "Có 50 triệu, vay thêm 50 triệu đầu tư, tài sản giảm 50%. Sau khi trả nợ gốc còn bao nhiêu, chưa tính lãi?"],
+        [["Nothing", "0 đồng"], ["$5,000", "25 triệu"], ["$10,000", "50 triệu"]], 0, ["The asset is now $10,000, exactly what you borrowed.", "Tài sản còn 50 triệu, bằng đúng khoản nợ gốc."]),
     ];
     case 2: return [
-      one(["Essential costs $800, debt payments $200 (not included), 6 months of cover. The target is?", "Chi thiết yếu 8 triệu, trả nợ 2 triệu chưa tính trong đó, chọn 6 tháng dự phòng. Mục tiêu là?"],
-        [["$4,800", "48 triệu"], ["$6,000", "60 triệu"], ["$1,200", "12 triệu"]], 1, ["($800 + $200) × 6 = $6,000.", "(8 + 2) × 6 = 60 triệu."]),
+      one(["Essential costs $2,500, debt payments $500 (not included), 6 months of cover. The target is?", "Chi thiết yếu 8 triệu, trả nợ 2 triệu chưa tính trong đó, chọn 6 tháng dự phòng. Mục tiêu là?"],
+        [["$15,000", "48 triệu"], ["$18,000", "60 triệu"], ["$3,000", "12 triệu"]], 1, ["($2,500 + $500) × 6 = $18,000.", "(8 + 2) × 6 = 60 triệu."]),
       one(["When is it right to use the emergency fund?", "Tình huống nào phù hợp để dùng quỹ dự phòng?"],
         [["Crypto prices fall hard", "Thấy giá crypto giảm mạnh"], ["Buying a new phone because you like it", "Mua điện thoại mới theo sở thích"], ["You lost your job and need to pay rent", "Mất việc và cần trả tiền nhà"]], 2,
         ["This is an essential need caused by losing your income.", "Đây là nhu cầu thiết yếu phát sinh do mất thu nhập."]),
       one(["Someone with unsteady income and a small child should consider what?", "Người thu nhập bấp bênh và có con nhỏ nên cân nhắc điều gì?"],
         [["They may need more months of cover", "Có thể cần nhiều tháng dự phòng hơn"], ["Exactly one month is enough", "Chỉ cần đúng một tháng"], ["No fund is needed if they own investments", "Không cần dự phòng nếu có tài sản đầu tư"]], 0,
         ["How long it takes to earn again and your family duties both affect the amount.", "Thời gian phục hồi thu nhập và trách nhiệm gia đình ảnh hưởng tới mức dự phòng."]),
-      one(["The fund is $2,400 short and you add $300 a month. How long, if nothing changes?", "Quỹ còn thiếu 24 triệu, góp 3 triệu/tháng. Cần bao lâu nếu không có thay đổi?"],
-        [["6 months", "6 tháng"], ["8 months", "8 tháng"], ["12 months", "12 tháng"]], 1, ["$2,400 ÷ $300 = 8 months.", "24 ÷ 3 = 8 tháng."]),
+      one(["The fund is $4,800 short and you add $600 a month. How long, if nothing changes?", "Quỹ còn thiếu 24 triệu, góp 3 triệu/tháng. Cần bao lâu nếu không có thay đổi?"],
+        [["6 months", "6 tháng"], ["8 months", "8 tháng"], ["12 months", "12 tháng"]], 1, ["$4,800 ÷ $600 = 8 months.", "24 ÷ 3 = 8 tháng."]),
     ];
     case 3: return [
       one(["What does having state health insurance mean?", "Có BHYT có nghĩa là gì?"],
@@ -242,31 +242,31 @@ function useQuestions(lesson: number): Question[] {
       one(["School fees are due in six months. How do you prepare?", "Cần đóng học phí sau sáu tháng. Nên chuẩn bị bằng cách nào?"],
         [["Set up a sinking fund", "Lập quỹ chi tiêu định trước"], ["Wait until due, then use the emergency fund", "Đợi đến hạn rồi dùng quỹ dự phòng"], ["Treat it as a cost no one could predict", "Coi đây là khoản không thể dự đoán"]], 0,
         ["School fees are known ahead, so they get their own fund.", "Học phí đã biết trước nên có quỹ riêng."]),
-      one(["Target $1,500, you have $500, 5 months left. How much a month?", "Mục tiêu 15 triệu, đã có 5 triệu, còn 5 tháng. Cần góp bao nhiêu?"],
-        [["$100 a month", "1 triệu/tháng"], ["$300 a month", "3 triệu/tháng"], ["$200 a month", "2 triệu/tháng"]], 2, ["(15 − 5) ÷ 5 = $200 a month.", "(15 − 5) ÷ 5 = 2 triệu/tháng."]),
+      one(["Target $3,000, you have $1,000, 5 months left. How much a month?", "Mục tiêu 15 triệu, đã có 5 triệu, còn 5 tháng. Cần góp bao nhiêu?"],
+        [["$200 a month", "1 triệu/tháng"], ["$600 a month", "3 triệu/tháng"], ["$400 a month", "2 triệu/tháng"]], 2, ["($3,000 − $1,000) ÷ 5 = $400 a month.", "(15 − 5) ÷ 5 = 2 triệu/tháng."]),
       one(["Before buying health insurance, what should you read?", "Trước khi mua bảo hiểm sức khỏe, thông tin nào cần xem?"],
         [["Only the price", "Chỉ giá phí"], ["Benefits, limits, exclusions and waiting periods", "Quyền lợi, giới hạn, loại trừ và thời gian chờ"], ["Only the adverts", "Chỉ hình ảnh quảng cáo"]], 1,
         ["These terms decide when the policy helps you and by how much.", "Những điều khoản này quyết định hợp đồng hỗ trợ bạn khi nào và bao nhiêu."]),
     ];
     case 4: return [
-      one(["You need all of $3,000 for school fees in three months. What comes first?", "Bạn cần dùng toàn bộ 30 triệu để đóng học phí sau ba tháng. Ưu tiên nào phù hợp?"],
+      one(["You need all of $8,000 for school fees in three months. What comes first?", "Bạn cần dùng toàn bộ 30 triệu để đóng học phí sau ba tháng. Ưu tiên nào phù hợp?"],
         [["The highest growth", "Tăng trưởng cao nhất"], ["Keeping the money safe and ready on time", "Bảo toàn tiền và có thể sử dụng đúng hạn"], ["Risking all of it for profit", "Chấp nhận mất hết để tìm lợi nhuận"]], 1,
         ["A near and essential goal must be protected from big swings.", "Mục tiêu gần và thiết yếu cần được bảo vệ khỏi biến động lớn."]),
-      one(["$1,000 grows a fixed 5% a year for two years, all interest reinvested. What do you end with?", "10 triệu tăng cố định 5%/năm trong hai năm, tái đầu tư toàn bộ lãi. Số tiền cuối kỳ là?"],
-        [["$1,100", "11 triệu"], ["$1,050", "10,5 triệu"], ["$1,102.50", "11,025 triệu"]], 2, ["$1,000 × 1.05 × 1.05 = $1,102.50.", "10 triệu × 1,05 × 1,05 = 11,025 triệu."]),
+      one(["$10,000 grows a fixed 5% a year for two years, all interest reinvested. What do you end with?", "10 triệu tăng cố định 5%/năm trong hai năm, tái đầu tư toàn bộ lãi. Số tiền cuối kỳ là?"],
+        [["$11,000", "11 triệu"], ["$10,500", "10,5 triệu"], ["$11,025", "11,025 triệu"]], 2, ["$10,000 × 1.05 × 1.05 = $11,025.", "10 triệu × 1,05 × 1,05 = 11,025 triệu."]),
       one(["Does owning 20 crypto tokens mean you are well diversified?", "Sở hữu 20 token crypto có đảm bảo đã đa dạng hóa tốt không?"],
         [["No, they can all depend on the same risk", "Không, vẫn có thể tập trung vào cùng nguồn rủi ro"], ["Yes, because there are enough of them", "Có, vì số lượng đủ lớn"], ["Yes, because tokens move in opposite directions", "Có, vì mọi token biến động ngược nhau"]], 0,
         ["Holding many things does not remove the risk the whole market shares.", "Số lượng khoản nắm giữ không tự loại bỏ rủi ro chung của thị trường."]),
-      one(["An asset drops from $10,000 to $5,000. How much must it rise from $5,000 to break even?", "Một tài sản giảm từ 100 triệu xuống 50 triệu. Cần tăng bao nhiêu từ mức 50 triệu để hòa vốn?"],
-        [same("50%"), same("100%"), same("150%")], 1, ["Adding $5,000 to the $5,000 you have left is 100%.", "Tăng thêm 50 triệu trên số vốn còn lại 50 triệu tương đương 100%."]),
+      one(["An asset drops from $20,000 to $10,000. How much must it rise from $10,000 to break even?", "Một tài sản giảm từ 100 triệu xuống 50 triệu. Cần tăng bao nhiêu từ mức 50 triệu để hòa vốn?"],
+        [same("50%"), same("100%"), same("150%")], 1, ["Adding $10,000 to the $10,000 you have left is 100%.", "Tăng thêm 50 triệu trên số vốn còn lại 50 triệu tương đương 100%."]),
     ];
     default: return [
-      one(["Costs are $1,500 a month, net passive income $300. How much is covered?", "Chi 15 triệu/tháng, thu nhập thụ động ròng 3 triệu. Tỷ lệ bao phủ là?"],
-        [same("15%"), same("20%"), same("80%")], 1, ["3 ÷ 15 × 100% = 20%.", "3 ÷ 15 × 100% = 20%."]),
-      one(["Costs are $1,000 a month, net passive income $400. What is the monthly gap?", "Chi 10 triệu/tháng, nguồn thu thụ động ròng 4 triệu. Còn thiếu bao nhiêu trên mỗi tháng?"],
-        [["$600", "6 triệu"], ["$400", "4 triệu"], ["$1,400", "14 triệu"]], 0, ["10 − 4 = $600.", "10 − 4 = 6 triệu."]),
-      one(["Costs are $12,000 a year and you assume taking out 3% of your capital each year. The reference capital is?", "Chi 120 triệu/năm và giả định rút 3% giá trị vốn mỗi năm. Vốn tham chiếu ban đầu là?"],
-        [["$36,000", "360 triệu"], ["1.2 billion", "1,2 tỷ"], ["4 billion", "4 tỷ"]], 2, ["$12,000 ÷ 0.03 = 4 billion, under this example assumption.", "120 triệu ÷ 0,03 = 4 tỷ, theo giả định minh họa."]),
+      one(["Costs are $4,000 a month, net passive income $800. How much is covered?", "Chi 15 triệu/tháng, thu nhập thụ động ròng 3 triệu. Tỷ lệ bao phủ là?"],
+        [same("15%"), same("20%"), same("80%")], 1, ["$800 ÷ $4,000 × 100% = 20%.", "3 ÷ 15 × 100% = 20%."]),
+      one(["Costs are $3,000 a month, net passive income $1,200. What is the monthly gap?", "Chi 10 triệu/tháng, nguồn thu thụ động ròng 4 triệu. Còn thiếu bao nhiêu trên mỗi tháng?"],
+        [["$1,800", "6 triệu"], ["$1,200", "4 triệu"], ["$4,200", "14 triệu"]], 0, ["$3,000 − $1,200 = $1,800.", "10 − 4 = 6 triệu."]),
+      one(["Costs are $36,000 a year and you assume taking out 3% of your capital each year. The reference capital is?", "Chi 120 triệu/năm và giả định rút 3% giá trị vốn mỗi năm. Vốn tham chiếu ban đầu là?"],
+        [["$108,000", "360 triệu"], ["$360,000", "1,2 tỷ"], ["$1,200,000", "4 tỷ"]], 2, ["$36,000 ÷ 0.03 = $1,200,000, under this example assumption.", "120 triệu ÷ 0,03 = 4 tỷ, theo giả định minh họa."]),
       one(["Passive income just covers this month's spending. What does that mean?", "Thu nhập thụ động vừa đủ chi tiêu tháng này có nghĩa là?"],
         [["You surely never need to work again", "Chắc chắn không cần làm việc thêm suốt đời"], ["You reached a milestone but should check how lasting it is and the risks", "Đã đạt một mốc nhưng cần kiểm tra tính bền vững và rủi ro"], ["You no longer need an emergency fund", "Không còn cần quỹ dự phòng"]], 1,
         ["Both costs and income can change in the future.", "Chi phí và thu nhập tương lai đều có thể thay đổi."]),
@@ -328,22 +328,22 @@ function Learn1() {
     <H3 text={t("1. Where is your money going?", "1. Tiền của bạn đang đi đâu?")} />
     <P text={t("Cash flow is simply the money going into and out of your pocket.", "Dòng tiền (Cash Flow) đơn giản là số tiền đi vào và đi ra khỏi túi bạn.")} />
     <P text={t("**Income** is all the money coming in: salary, rent from a house you let out, bank deposit interest, side jobs, business and so on.", "**Thu nhập** là mọi khoản tiền đi vào: lương, tiền cho thuê nhà, lãi gửi ngân hàng, làm thêm, kinh doanh…")} />
-    <P text={t("For example, you earn $1,500 a month and spend $1,200, so you have $300 left.", "Ví dụ mỗi tháng bạn kiếm được 15 triệu, tiêu hết 12 triệu thì bạn còn dư 3 triệu.")} />
+    <P text={t("For example, you earn $4,000 a month and spend $3,200, so you have $800 left.", "Ví dụ mỗi tháng bạn kiếm được 15 triệu, tiêu hết 12 triệu thì bạn còn dư 3 triệu.")} />
     <Pic of={15} rows={[
-      { label: t("Income", "Thu nhập"), value: `+${m(15)}`, n: 15 },
-      { label: t("Spending", "Chi tiêu"), value: `−${m(12)}`, n: 12 },
-      { label: t("Money left", "Tiền còn lại"), value: m(3), n: 3, tone: "good" },
+      { label: t("Income", "Thu nhập"), value: `+${m(15, 4000)}`, n: 15 },
+      { label: t("Spending", "Chi tiêu"), value: `−${m(12, 3200)}`, n: 12 },
+      { label: t("Money left", "Tiền còn lại"), value: m(3, 800), n: 3, tone: "good" },
     ]} />
     <P text={t("If you earn more than you spend, your cash flow is positive. If you spend more than you earn, it is negative and you have to use savings or borrow to cover it.", "Nếu kiếm nhiều hơn tiêu, bạn có dòng tiền dương. Nếu tiêu nhiều hơn kiếm, bạn có dòng tiền âm và phải lấy tiền tích lũy ra dùng hoặc vay mượn để bù đắp.")} />
-    <P text={t("Someone who earns $1,500 and spends $1,000 saves more than someone who earns $5,000 and spends $4,800.", "Một người kiếm 15 triệu, tiêu 10 triệu sẽ tích lũy được nhiều hơn một người kiếm 50 triệu nhưng tiêu hết 48 triệu.")} />
+    <P text={t("Someone who earns $4,000 and spends $3,000 saves more than someone who earns $12,000 and spends $11,500.", "Một người kiếm 15 triệu, tiêu 10 triệu sẽ tích lũy được nhiều hơn một người kiếm 50 triệu nhưng tiêu hết 48 triệu.")} />
     <P text={t("So how much you earn is one thing, and how much you keep is another.", "Cho nên kiếm được bao nhiêu tiền là một chuyện, giữ lại được bao nhiêu tiền lại là chuyện khác.")} />
     <H3 text={t("2. How should you split your money?", "2. Nên chia tiền như thế nào?")} />
     <P text={t("A fairly common method for beginners is called **50/30/20**.", "Có một phương pháp quản lý chi tiêu khá phổ biến dành cho người mới, gọi là **50/30/20**.")} />
-    <P text={t("With this method, your income after tax is split into 3 parts. Example: $1,500 a month.", "Theo phương pháp này, thu nhập sau thuế của bạn được chia thành 3 phần. Ví dụ thu nhập 15 triệu/tháng:")} />
+    <P text={t("With this method, your income after tax is split into 3 parts. Example: $4,000 a month.", "Theo phương pháp này, thu nhập sau thuế của bạn được chia thành 3 phần. Ví dụ thu nhập 15 triệu/tháng:")} />
     <Pic of={100} rows={[
-      { label: t("50% · Needs", "50% · Nhu cầu thiết yếu (Needs)"), value: m(7.5), n: 50, note: t("Rent, food, power and water, transport.", "Tiền nhà, ăn uống, điện nước, đi lại.") },
-      { label: t("30% · Wants", "30% · Sở thích (Wants)"), value: m(4.5), n: 30, note: t("Nice to have, you can live without it: coffee, travel, fun, shopping.", "Thích thì mua, không có vẫn sống được: cà phê, du lịch, giải trí, mua sắm.") },
-      { label: t("20% · Savings", "20% · Tích lũy (Savings)"), value: m(3), n: 20, note: t("Saving, building an emergency fund, paying extra on debt.", "Tiết kiệm, xây quỹ dự phòng, trả thêm nợ.") },
+      { label: t("50% · Needs", "50% · Nhu cầu thiết yếu (Needs)"), value: m(7.5, 2000), n: 50, note: t("Rent, food, power and water, transport.", "Tiền nhà, ăn uống, điện nước, đi lại.") },
+      { label: t("30% · Wants", "30% · Sở thích (Wants)"), value: m(4.5, 1200), n: 30, note: t("Nice to have, you can live without it: coffee, travel, fun, shopping.", "Thích thì mua, không có vẫn sống được: cà phê, du lịch, giải trí, mua sắm.") },
+      { label: t("20% · Savings", "20% · Tích lũy (Savings)"), value: m(3, 800), n: 20, note: t("Saving, building an emergency fund, paying extra on debt.", "Tiết kiệm, xây quỹ dự phòng, trả thêm nợ.") },
     ]} />
     <P text={t("50/30/20 is only a reference ratio, not a required formula.", "50/30/20 chỉ là một tỷ lệ tham khảo chứ không phải công thức bắt buộc.")} />
     <P text={t("With a low income you may need up to 70% for essentials. With a good income you can easily save 40–50%.", "Nếu thu nhập còn thấp, bạn có thể cần tới 70% cho nhu cầu thiết yếu. Nếu thu nhập tốt, bạn hoàn toàn có thể dành 40–50% để tích lũy.")} />
@@ -355,16 +355,16 @@ function Learn1() {
       <Chain label={t("The usual way", "Cách thông thường")} items={[t("Get paid", "Nhận lương"), t("Spend", "Chi tiêu"), t("Save", "Tiết kiệm")]} />
       <Chain label="Pay Yourself First" items={[t("Get paid", "Nhận lương"), t("Save", "Tiết kiệm"), t("Spend", "Chi tiêu")]} />
     </Fig>
-    <P text={t("For example, from a $1,500 salary you put $300 into savings right away and plan your living on the $1,200 left.", "Ví dụ nhận lương 15 triệu, bạn dành ngay 3 triệu vào tài khoản tiết kiệm và lên kế hoạch sinh hoạt với 12 triệu còn lại.")} />
+    <P text={t("For example, from a $4,000 salary you put $800 into savings right away and plan your living on the $3,200 left.", "Ví dụ nhận lương 15 triệu, bạn dành ngay 3 triệu vào tài khoản tiết kiệm và lên kế hoạch sinh hoạt với 12 triệu còn lại.")} />
     <P text={t("Of course, the amount you save must still leave enough for your essential needs and debt payments.", "Tất nhiên, số tiền tiết kiệm phải phù hợp với khả năng chi trả các nhu cầu thiết yếu và nghĩa vụ trả nợ của bạn.")} />
     <H3 text={t("4. What if your income is not steady?", "4. Nếu thu nhập không ổn định thì sao?")} />
     <P text={t("Freelancers, business owners and people earning from crypto often have this.", "Anh em làm freelancer, kinh doanh hoặc kiếm tiền từ crypto thường gặp trường hợp này.")} />
     <Fig><div className="art-win art-body"><Rows rows={[
-      [t("Month 1", "Tháng 1"), m(10)], [t("Month 2", "Tháng 2"), m(30)], [t("Month 3", "Tháng 3"), m(5)],
-      [t("Average", "Trung bình"), t(`${m(15)} a month`, `${m(15)}/tháng`)],
+      [t("Month 1", "Tháng 1"), m(10, 3000)], [t("Month 2", "Tháng 2"), m(30, 7000)], [t("Month 3", "Tháng 3"), m(5, 2000)],
+      [t("Average", "Trung bình"), t(`${m(15, 4000)} a month`, `${m(15, 4000)}/tháng`)],
     ]} /></div></Fig>
     <P text={t("You can average your income over 6–12 months to know what you are able to earn. But when budgeting, use a more careful figure if your income swings a lot.", "Bạn có thể tính thu nhập trung bình trong 6–12 tháng để biết khả năng kiếm tiền của mình. Tuy nhiên, khi lập ngân sách, nên sử dụng một mức thu nhập thận trọng hơn nếu thu nhập biến động mạnh.")} />
-    <P text={t("Don't turn one $3,000 month into a lifestyle that needs $3,000 every month to keep up.", "Đừng vì tháng này kiếm được 30 triệu mà tự tạo cho mình một mức sống cần tới 30 triệu mỗi tháng để duy trì.")} />
+    <P text={t("Don't turn one $7,000 month into a lifestyle that needs $7,000 every month to keep up.", "Đừng vì tháng này kiếm được 30 triệu mà tự tạo cho mình một mức sống cần tới 30 triệu mỗi tháng để duy trì.")} />
     <H3 text={t("5. Work out your own cash flow", "5. Thử tính dòng tiền của bạn")} />
     <CashCalc />
     <H3 text={t("Do it now", "Làm liền")} />
@@ -384,32 +384,32 @@ function Learn2() {
     <P text={t("Being in debt does not always mean you manage money badly. Borrowing for work or an essential need can make sense if you know the cost and can repay it.", "Không phải cứ mắc nợ là quản lý tài chính kém. Vay để phục vụ công việc hay nhu cầu thiết yếu có thể hợp lý nếu bạn hiểu chi phí và đủ khả năng trả.")} />
     <H3 text={t("What does borrowing really cost?", "Vay tiền thực sự tốn bao nhiêu?")} />
     <P text={t("Principal is the amount you borrow. Interest is the price of using the loan.", "Tiền gốc là số tiền bạn vay. Tiền lãi là chi phí sử dụng khoản vay.")} />
-    <P text={t("Say you borrow $2,000 at 15% a year. If you repay no principal during the year and there are no fees, the interest is $2,000 × 15% = $300.", "Ví dụ vay 20 triệu với lãi suất 15%/năm. Nếu chưa trả bớt gốc trong năm và không có phí, tiền lãi là 20 triệu × 15% = 3 triệu.")} />
+    <P text={t("Say you borrow $5,000 at 15% a year. If you repay no principal during the year and there are no fees, the interest is $5,000 × 15% = $750.", "Ví dụ vay 20 triệu với lãi suất 15%/năm. Nếu chưa trả bớt gốc trong năm và không có phí, tiền lãi là 20 triệu × 15% = 3 triệu.")} />
     <Pic of={23} note={t("Example with simple interest, unchanged balance, no fees.", "Ví dụ lãi đơn, dư nợ không đổi, chưa tính phí.")} rows={[
-      { label: t("Principal", "Tiền gốc"), value: m(20), n: 20 },
-      { label: t("Interest", "Tiền lãi"), value: m(3), n: 3, tone: "bad" },
-      { label: t("Total to pay", "Tổng phải trả"), value: m(23), n: 23 },
+      { label: t("Principal", "Tiền gốc"), value: m(20, 5000), n: 20 },
+      { label: t("Interest", "Tiền lãi"), value: m(3, 750), n: 3, tone: "bad" },
+      { label: t("Total to pay", "Tổng phải trả"), value: m(23, 5750), n: 23 },
     ]} />
     <P text={t("Don't only ask how much you pay each month. Look at the total to pay, late fees, early repayment fees and how interest is charged on the balance.", "Đừng chỉ hỏi mỗi tháng trả bao nhiêu. Hãy xem tổng tiền phải trả, phí trả chậm, phí trả trước hạn và cách tính lãi trên dư nợ.")} />
     <H3 text={t("Save first or repay first?", "Nên tiết kiệm hay trả nợ trước?")} />
-    <P text={t("High-interest debt should be dealt with first. Say you owe $2,000 at 20% a year, while saving the same amount would earn only 5% a year.", "Nợ lãi suất cao nên được ưu tiên giải quyết. Ví dụ bạn đang nợ 20 triệu với lãi suất 20%/năm, trong khi gửi tiết kiệm cùng số tiền chỉ nhận 5%/năm.")} />
-    <Pic of={4} note={t("You lose $300, assuming the balance stays the same, before fees and tax.", "Chênh lệch bất lợi 3 triệu, giả định dư nợ không đổi, chưa tính phí và thuế.")} rows={[
-      { label: t("Loan interest a year", "Chi phí lãi vay một năm"), value: m(4), n: 4, tone: "bad" },
-      { label: t("Savings interest a year", "Lãi tiết kiệm một năm"), value: m(1), n: 1, tone: "good" },
+    <P text={t("High-interest debt should be dealt with first. Say you owe $5,000 at 20% a year, while saving the same amount would earn only 5% a year.", "Nợ lãi suất cao nên được ưu tiên giải quyết. Ví dụ bạn đang nợ 20 triệu với lãi suất 20%/năm, trong khi gửi tiết kiệm cùng số tiền chỉ nhận 5%/năm.")} />
+    <Pic of={4} note={t("You lose $750, assuming the balance stays the same, before fees and tax.", "Chênh lệch bất lợi 3 triệu, giả định dư nợ không đổi, chưa tính phí và thuế.")} rows={[
+      { label: t("Loan interest a year", "Chi phí lãi vay một năm"), value: m(4, 1000), n: 4, tone: "bad" },
+      { label: t("Savings interest a year", "Lãi tiết kiệm một năm"), value: m(1, 250), n: 1, tone: "good" },
     ]} />
     <P text={t("No single interest rate fits everyone. Compare what the loan really costs, how urgent it is and what you can pay.", "Không có một mức lãi suất cố định phù hợp với tất cả mọi người. Hãy so sánh chi phí thực tế của khoản vay, mức độ cấp bách và khả năng chi trả.")} />
     <P text={t("Before putting spare money into extra repayments, pay what is due and try to keep at least one month of essential costs, including required debt payments. With no backup money, one surprise can push you to borrow again.", "Trước khi dồn tiền trả thêm nợ, hãy thanh toán các khoản đến hạn và cố gắng giữ sẵn ít nhất một tháng chi phí thiết yếu, gồm cả tiền trả nợ bắt buộc. Nếu không có tiền dự phòng, một chuyện bất ngờ có thể khiến bạn phải đi vay tiếp.")} />
     <H3 text={t("Several debts: how to repay them?", "Có nhiều khoản nợ thì trả thế nào?")} />
-    <Fig><div className="art-win art-body"><Rows rows={["A", "B", "C"].map((k, i) => [t(`Debt ${k}`, `Khoản ${k}`), t(`${m([20, 10, 5][i])} · ${[24, 15, 12][i]}% a year`, `${m([20, 10, 5][i])} · ${[24, 15, 12][i]}%/năm`)] as [string, string])} /></div></Fig>
+    <Fig><div className="art-win art-body"><Rows rows={["A", "B", "C"].map((k, i) => [t(`Debt ${k}`, `Khoản ${k}`), t(`${m([20, 10, 5][i], [8000, 4000, 2000][i])} · ${[24, 15, 12][i]}% a year`, `${m([20, 10, 5][i], [8000, 4000, 2000][i])} · ${[24, 15, 12][i]}%/năm`)] as [string, string])} /></div></Fig>
     <P text={t("**Avalanche** (highest rate first): put spare money on debt A first, then B, then C. This usually saves more interest if everything else is similar.", "**Avalanche** (lãi cao trước): dùng tiền dư trả thêm khoản A trước, rồi B, C. Cách này thường tiết kiệm lãi hơn nếu các điều kiện khác tương đương.")} />
     <P text={t("**Snowball** (smallest first): C first, then B, then A. You see results sooner but may pay more interest.", "**Snowball** (khoản nhỏ trước): ưu tiên C, rồi B, A. Bạn sớm thấy kết quả nhưng có thể tốn nhiều lãi hơn.")} />
     <Fig>
       <Chain label="Avalanche" items={["A · 24%", "B · 15%", "C · 12%"]} />
-      <Chain label="Snowball" items={[`C · ${m(5)}`, `B · ${m(10)}`, `A · ${m(20)}`]} />
+      <Chain label="Snowball" items={[`C · ${m(5, 2000)}`, `B · ${m(10, 4000)}`, `A · ${m(20, 8000)}`]} />
     </Fig>
     <P text={t("Whichever you choose, the other debts must still be paid on time. If you can't pay, talk to the lender about options instead of taking a new loan to cover the old one.", "Dù chọn cách nào, các khoản khác vẫn phải được trả đúng hạn. Nếu đang không đủ tiền thanh toán, liên hệ bên cho vay để trao đổi phương án thay vì vay mới để che khoản cũ.")} />
     <H3 text={t("Don't borrow to speculate", "Đừng vay để đầu cơ")} />
-    <P text={t("You have $5,000 and borrow another $5,000 to invest. If the asset halves, you have just $5,000, only enough to repay the principal, before interest.", "Bạn có 50 triệu, vay thêm 50 triệu để đầu tư. Nếu tài sản giảm một nửa, bạn chỉ còn 50 triệu, vừa đủ trả nợ gốc và chưa tính tiền lãi.")} />
+    <P text={t("You have $10,000 and borrow another $10,000 to invest. If the asset halves, you have just $10,000, only enough to repay the principal, before interest.", "Bạn có 50 triệu, vay thêm 50 triệu để đầu tư. Nếu tài sản giảm một nửa, bạn chỉ còn 50 triệu, vừa đủ trả nợ gốc và chưa tính tiền lãi.")} />
     <P text={t("The market may not recover, but the debt still has a due date.", "Thị trường có thể chưa phục hồi, nhưng nợ vẫn có ngày đến hạn.")} />
     <InterestCalc />
     <H3 text={t("Do it now", "Làm liền")} />
@@ -432,8 +432,8 @@ function Learn3() {
     <P text={t("A crypto sell-off is not a reason to use it. A laptop you planned to buy since last year is not a surprise either.", "Đợt giảm giá crypto không phải tình huống cần sử dụng quỹ dự phòng. Một chiếc laptop đã có kế hoạch mua từ năm ngoái cũng không phải khoản bất ngờ.")} />
     <H3 text={t("How much do you need?", "Cần để dành bao nhiêu?")} />
     <P text={t("Add your essential monthly costs and required monthly debt payments (if not already included), then multiply by the number of months.", "Lấy chi phí thiết yếu mỗi tháng cộng tiền trả nợ bắt buộc hàng tháng (nếu chưa tính trong chi phí), rồi nhân số tháng dự phòng.")} />
-    <P text={t("Say you need $800 to live and $200 for debt each month, $1,000 in total.", "Ví dụ bạn cần 8 triệu sinh hoạt và 2 triệu trả nợ mỗi tháng, tổng cộng 10 triệu.")} />
-    <Pic of={120} rows={[3, 6, 9, 12].map((n) => ({ label: t(`${n} months`, `${n} tháng`), value: m(n * 10), n: n * 10 }))} />
+    <P text={t("Say you need $2,500 to live and $500 for debt each month, $3,000 in total.", "Ví dụ bạn cần 8 triệu sinh hoạt và 2 triệu trả nợ mỗi tháng, tổng cộng 10 triệu.")} />
+    <Pic of={120} rows={[3, 6, 9, 12].map((n) => ({ label: t(`${n} months`, `${n} tháng`), value: m(n * 10, n * 3000), n: n * 10 }))} />
     <P text={t("Three to six months can be a starting point if your job is steady. If your income is irregular, a new job is hard to find, or you support children and parents, you may need 9–12 months or more.", "Ba đến sáu tháng có thể là điểm khởi đầu nếu công việc ổn định. Nếu thu nhập thất thường, khó tìm việc thay thế hoặc đang nuôi con và bố mẹ, bạn có thể cần 9–12 tháng hoặc hơn.")} />
     <P text={t("These are marks for judging your own case, not everyone needs the same amount. Choose by your real situation.", "Đây là những mốc để bạn tự đánh giá, không phải ai cũng cần cùng số tiền. Chọn theo hoàn cảnh thực tế.")} />
     <H3 text={t("Where to keep it?", "Để quỹ ở đâu?")} />
@@ -441,10 +441,10 @@ function Learn3() {
     <P text={t("A **stablecoin** is a token designed to hold the price of a currency, such as the US dollar. It can still lose that peg (depeg), carry exchange-rate, custody or smart contract risk, or be hard to turn into cash.", "**Stablecoin** là token được thiết kế để giữ giá tham chiếu một đồng tiền, chẳng hạn USD. Nó vẫn có thể mất mức giá tham chiếu (depeg), gặp rủi ro tỷ giá, nơi lưu giữ, hợp đồng thông minh hoặc khó chuyển sang VNĐ.")} />
     <P text={t("Don't keep your emergency fund in assets that can fall hard right when you need the money.", "Không nên dành quỹ dự phòng cho tài sản có thể giảm giá mạnh đúng lúc bạn cần tiền.")} />
     <H3 text={t("How long until it is full?", "Bao lâu thì đủ quỹ?")} />
-    <P text={t("Say the target is $6,000, you have $2,000 and have $400 left over each month.", "Giả sử mục tiêu 60 triệu, đã để dành 20 triệu và mỗi tháng còn dư 4 triệu.")} />
-    <Pic of={60} note={t("Adding $400 a month: about 10 months.", "Nếu góp đều 4 triệu/tháng: khoảng 10 tháng.")} rows={[
-      { label: t("Saved (33.3%)", "Đã có (33,3%)"), value: `${m(20)} / ${m(60)}`, n: 20, tone: "good" },
-      { label: t("Still missing", "Còn thiếu"), value: m(40), n: 40 },
+    <P text={t("Say the target is $18,000, you have $6,000 and have $1,200 left over each month.", "Giả sử mục tiêu 60 triệu, đã để dành 20 triệu và mỗi tháng còn dư 4 triệu.")} />
+    <Pic of={60} note={t("Adding $1,200 a month: about 10 months.", "Nếu góp đều 4 triệu/tháng: khoảng 10 tháng.")} rows={[
+      { label: t("Saved (33.3%)", "Đã có (33,3%)"), value: `${m(20, 6000)} / ${m(60, 18000)}`, n: 20, tone: "good" },
+      { label: t("Still missing", "Còn thiếu"), value: m(40, 12000), n: 40 },
     ]} />
     <P text={t("Months to go = amount missing ÷ amount added each month, rounded up if you add monthly.", "Công thức: số tháng cần thêm = số tiền còn thiếu ÷ số tiền góp mỗi tháng, làm tròn lên nếu tính theo kỳ góp tháng.")} />
     <P text={t("With nothing left over, or negative cash flow, you can't estimate a finish date this way. Go back to lesson 1 and fix your cash flow first.", "Nếu chưa có tiền dư hoặc dòng tiền âm, chưa thể ước tính ngày hoàn thành theo cách này. Quay lại bài 1 để điều chỉnh dòng tiền trước.")} />
@@ -477,16 +477,16 @@ function Learn4() {
     <P text={t("Private health insurance can add benefits under a contract. You pay a premium to get help with eligible costs when an insured event happens.", "Bảo hiểm sức khỏe thương mại có thể bổ sung quyền lợi theo hợp đồng. Bạn đóng phí để được hỗ trợ những chi phí đủ điều kiện khi sự kiện bảo hiểm xảy ra.")} />
     <P text={t("Before choosing, check which illnesses or services are not covered, payment limits, waiting periods and the part you pay yourself. A pricier plan is not always the better fit.", "Trước khi chọn, xem những bệnh hoặc dịch vụ không được chi trả, giới hạn chi trả, thời gian chờ và phần mình phải tự trả. Không phải gói đắt hơn luôn phù hợp hơn.")} />
     <Pic of={20} note={t("A made-up contract. This is not a BHYT payment level or the benefit of any real product.", "Hợp đồng giả định. Đây không phải mức hưởng BHYT hay quyền lợi của một sản phẩm thực tế.")} rows={[
-      { label: t("Bill", "Hóa đơn"), value: m(20), n: 20 },
-      { label: t("Insurance pays", "Bảo hiểm thanh toán"), value: m(12), n: 12, tone: "good" },
-      { label: t("You pay", "Tự trả"), value: m(8), n: 8 },
+      { label: t("Bill", "Hóa đơn"), value: m(20, 5000), n: 20 },
+      { label: t("Insurance pays", "Bảo hiểm thanh toán"), value: m(12, 3000), n: 12, tone: "good" },
+      { label: t("You pay", "Tự trả"), value: m(8, 2000), n: 8 },
     ]} />
     <H3 text={t("How to prepare for a cost you know is coming?", "Khoản chi biết trước thì chuẩn bị thế nào?")} />
     <P text={t("Say you need a $1,200 laptop in a year. Instead of waiting and taking it from the emergency fund, you open a separate **sinking fund** for it.", "Giả sử bạn cần mua laptop 12 triệu sau một năm. Thay vì đợi đến ngày mua rồi lấy tiền dự phòng, bạn tạo riêng một **Sinking Fund** (quỹ chi tiêu định trước).")} />
     <P text={t("Monthly amount = (target − already saved) ÷ months left. If you reached the target, add nothing; if it is due and you are short, look at the whole gap.", "Mỗi tháng cần dành = (mục tiêu − số tiền đã có) ÷ số tháng còn lại. Nếu đã đủ mục tiêu thì không cần góp thêm; khi đến hạn mà chưa đủ, xem toàn bộ số tiền thiếu.")} />
     <Pic of={12} rows={[
-      { label: t("Laptop $0 / $1,200, 12 months left", "Laptop 0/12 triệu, còn 12 tháng"), value: t(`${m(1)} a month`, `${m(1)}/tháng`), n: 0 },
-      { label: t("Laptop $600 / $1,200, 4 months left", "Laptop 6/12 triệu, còn 4 tháng"), value: t(`${m(1.5)} a month`, `${m(1.5)}/tháng`), n: 6 },
+      { label: t("Laptop $0 / $1,200, 12 months left", "Laptop 0/12 triệu, còn 12 tháng"), value: t(`${m(1, 100)} a month`, `${m(1, 100)}/tháng`), n: 0 },
+      { label: t("Laptop $600 / $1,200, 4 months left", "Laptop 6/12 triệu, còn 4 tháng"), value: t(`${m(1.5, 150)} a month`, `${m(1.5, 150)}/tháng`), n: 6 },
     ]} />
     <P text={t("School fees, a yearly insurance premium or regular vehicle servicing can have funds like this too. For money you will use soon, keep it safe and easy to withdraw.", "Học phí, phí bảo hiểm hàng năm hay bảo dưỡng xe định kỳ cũng có thể lập quỹ như vậy. Khoản nào sắp dùng thì ưu tiên bảo toàn tiền và khả năng rút.")} />
     <SinkingCalc />
@@ -521,9 +521,9 @@ function Learn5() {
     ]} /></Fig>
     <P text={t("If you need that money for school fees in a few months, don't put it into an asset that swings hard. The time until you need the money is called your **time horizon**.", "Nếu còn cần khoản tiền ấy để đóng học phí vài tháng nữa, không nên đặt nó vào tài sản biến động mạnh. Thời gian tới lúc cần dùng tiền gọi là **thời gian đầu tư** (Time Horizon).")} />
     <H3 text={t("How does compound interest work?", "Lãi kép hoạt động thế nào?")} />
-    <P text={t("Compound interest is when the interest stays in and earns interest too. Say $1,000 earns a fixed 5% a year, nothing withdrawn, nothing added, before tax and fees.", "Lãi kép là khi phần lãi được giữ lại và tiếp tục sinh lãi. Giả sử 10 triệu sinh lãi cố định 5% mỗi năm, không rút ra, không góp thêm và chưa tính thuế, phí.")} />
-    <Pic of={11.57625} rows={[10, 10.5, 11.025, 11.57625].map((n, i) => ({ label: i ? t(`Year ${i}`, `Năm ${i}`) : t("Start", "Ban đầu"), value: t(`${n}M`, `${String(n).replace(".", ",")} triệu`), n }))} />
-    <P text={t("In year two, interest is counted on $1,050, not the first $1,000. In real investing, returns can be negative and are not as even as this example.", "Năm thứ hai, lãi được tính trên 10,5 triệu thay vì 10 triệu ban đầu. Nhưng khi đầu tư thực tế, lợi nhuận có thể âm và không đều như ví dụ.")} />
+    <P text={t("Compound interest is when the interest stays in and earns interest too. Say $10,000 earns a fixed 5% a year, nothing withdrawn, nothing added, before tax and fees.", "Lãi kép là khi phần lãi được giữ lại và tiếp tục sinh lãi. Giả sử 10 triệu sinh lãi cố định 5% mỗi năm, không rút ra, không góp thêm và chưa tính thuế, phí.")} />
+    <Pic of={11.57625} rows={[10, 10.5, 11.025, 11.57625].map((n, i) => ({ label: i ? t(`Year ${i}`, `Năm ${i}`) : t("Start", "Ban đầu"), value: t(usd(n * 1000), `${String(n).replace(".", ",")} triệu`), n }))} />
+    <P text={t("In year two, interest is counted on $10,500, not the first $10,000. In real investing, returns can be negative and are not as even as this example.", "Năm thứ hai, lãi được tính trên 10,5 triệu thay vì 10 triệu ban đầu. Nhưng khi đầu tư thực tế, lợi nhuận có thể âm và không đều như ví dụ.")} />
     <P text={t("Inflation also lowers what money can buy. More money does not always mean more goods.", "Lạm phát cũng làm giảm sức mua. Tiền tăng về số lượng chưa chắc đã mua được nhiều hàng hóa hơn.")} />
     <H3 text={t("Splitting money across asset types", "Chia tiền vào nhiều loại tài sản")} />
     <P text={t("Cash and deposits cover payments; a bond is a loan to its issuer; a share is part ownership of a business. Gold produces no cash flow of its own, and crypto can swing very hard.", "Tiền mặt và tiền gửi giúp đáp ứng nhu cầu chi trả; trái phiếu là khoản cho tổ chức phát hành vay; cổ phiếu là một phần quyền sở hữu doanh nghiệp. Vàng không tự tạo dòng tiền, còn crypto có thể biến động rất mạnh.")} />
@@ -532,9 +532,9 @@ function Learn5() {
     <P text={t("No ratio fits everyone. Age, when you need the money, income, family duties and how much you can afford to lose all matter.", "Không có tỷ lệ phù hợp với tất cả. Tuổi, thời gian cần tiền, thu nhập, nghĩa vụ gia đình và khả năng chịu mất vốn đều quan trọng.")} />
     <H3 text={t("Down 50%: how much to get back?", "Lỗ 50% phải lời bao nhiêu mới hòa?")} />
     <Pic of={100} rows={[
-      { label: t("Start", "Ban đầu"), value: m(100), n: 100 },
-      { label: t("Falls 50%", "Giảm 50%"), value: m(50), n: 50, tone: "bad" },
-      { label: t("Must rise 100% to get back", "Phải tăng 100% mới về lại"), value: m(100), n: 100, tone: "good" },
+      { label: t("Start", "Ban đầu"), value: m(100, 20000), n: 100 },
+      { label: t("Falls 50%", "Giảm 50%"), value: m(50, 10000), n: 50, tone: "bad" },
+      { label: t("Must rise 100% to get back", "Phải tăng 100% mới về lại"), value: m(100, 20000), n: 100, tone: "good" },
     ]} />
     <P text={t("The deeper the loss, the bigger the rise needed to break even. So don't only think about the profit you might make and forget the money you might lose.", "Càng lỗ sâu, mức tăng cần để hòa vốn càng lớn. Vì thế, đừng chỉ nghĩ tới khoản lời có thể kiếm được mà quên khoản tiền mình có thể mất.")} />
     <H3 text={t("Do it now", "Làm liền")} />
@@ -555,21 +555,21 @@ function Learn6() {
     <P text={t("Passive income is money that does not require you to keep working directly to receive it, such as interest, dividends or rent after costs.", "Thu nhập thụ động là khoản thu không đòi hỏi bạn làm việc trực tiếp liên tục để nhận tiền, ví dụ tiền lãi, cổ tức hoặc tiền cho thuê sau chi phí.")} />
     <P text={t("It does not mean this income is certain or needs no effort to manage. A house can sit empty, a company can cut its dividend and assets can lose value.", "Không có nghĩa là những khoản thu này chắc chắn hoặc không cần công sức quản lý. Nhà có thể trống thuê, doanh nghiệp có thể giảm cổ tức và tài sản có thể mất giá.")} />
     <H3 text={t("How far are you from financial freedom?", "Bạn đang cách tự do tài chính bao xa?")} />
-    <P text={t("Say your total monthly costs are $1,500, including living, obligations and a share for regular costs. Passive income after costs and tax is $300.", "Giả sử tổng chi phí hàng tháng của bạn là 15 triệu, gồm sinh hoạt, nghĩa vụ và phần dành cho các chi phí định kỳ. Thu nhập thụ động ròng sau chi phí và thuế là 3 triệu.")} />
+    <P text={t("Say your total monthly costs are $4,000, including living, obligations and a share for regular costs. Passive income after costs and tax is $800.", "Giả sử tổng chi phí hàng tháng của bạn là 15 triệu, gồm sinh hoạt, nghĩa vụ và phần dành cho các chi phí định kỳ. Thu nhập thụ động ròng sau chi phí và thuế là 3 triệu.")} />
     <Pic of={15} rows={[
-      { label: t("Costs (100%)", "Chi phí (100%)"), value: m(15), n: 15 },
-      { label: t("Net passive income (20%)", "Thu nhập thụ động ròng (20%)"), value: m(3), n: 3, tone: "good" },
-      { label: t("Gap (80%)", "Khoảng thiếu (80%)"), value: m(12), n: 12 },
+      { label: t("Costs (100%)", "Chi phí (100%)"), value: m(15, 4000), n: 15 },
+      { label: t("Net passive income (20%)", "Thu nhập thụ động ròng (20%)"), value: m(3, 800), n: 3, tone: "good" },
+      { label: t("Gap (80%)", "Khoảng thiếu (80%)"), value: m(12, 3200), n: 12 },
     ]} />
     <P text={t("Coverage = net passive income ÷ total costs × 100%.", "Tỷ lệ bao phủ chi phí = thu nhập thụ động ròng ÷ tổng chi phí × 100%.")} />
     <P text={t("In this example 20% of costs are covered. At 100% you have reached a milestone worth noting, but check that the income will last, whether future costs will rise and whether your backup is enough.", "Ở ví dụ này, 20% chi phí đã được bao phủ. Khi đạt 100%, bạn đã chạm một mốc đáng quan tâm, nhưng cần kiểm tra dòng thu có bền vững không, chi phí tương lai có tăng không và mình có đủ dự phòng không.")} />
     <CoverCalc />
     <H3 text={t("How much capital do you need?", "Cần bao nhiêu tài sản?")} />
-    <P text={t("If you spend $1,500 a month, you need $18,000 a year. Assuming a portfolio can provide 3% of its starting value each year to spend, the reference figure is $18,000 ÷ 3% = $600,000.", "Nếu chi 15 triệu/tháng thì một năm bạn cần 180 triệu. Giả sử một danh mục có thể cung cấp 3% giá trị ban đầu mỗi năm để chi tiêu, con số tham chiếu là 180 triệu ÷ 3% = 6 tỷ đồng.")} />
+    <P text={t("If you spend $4,000 a month, you need $48,000 a year. Assuming a portfolio can provide 3% of its starting value each year to spend, the reference figure is $48,000 ÷ 3% = $1,600,000.", "Nếu chi 15 triệu/tháng thì một năm bạn cần 180 triệu. Giả sử một danh mục có thể cung cấp 3% giá trị ban đầu mỗi năm để chi tiêu, con số tham chiếu là 180 triệu ÷ 3% = 6 tỷ đồng.")} />
     <Pic of={6000} note={t("An illustration only. Not a guaranteed return or a guaranteed safe withdrawal rate.", "Đây là phép tính minh họa, không phải mức sinh lời hoặc tỷ lệ rút tiền an toàn được bảo đảm.")} rows={[
-      { label: t("Need a year", "Nhu cầu một năm"), value: m(180), n: 180 },
-      { label: t("Capital at 3% a year", "Vốn nếu rút 3%/năm"), value: t("6 billion", "6 tỷ"), n: 6000 },
-      { label: t("Capital at 4% a year", "Vốn nếu rút 4%/năm"), value: t("4.5 billion", "4,5 tỷ"), n: 4500 },
+      { label: t("Need a year", "Nhu cầu một năm"), value: m(180, 48000), n: 180 },
+      { label: t("Capital at 3% a year", "Vốn nếu rút 3%/năm"), value: t("$1,600,000", "6 tỷ"), n: 6000 },
+      { label: t("Capital at 4% a year", "Vốn nếu rút 4%/năm"), value: t("$1,200,000", "4,5 tỷ"), n: 4500 },
     ]} />
     <P text={t("The withdrawal rate is the part of your assets you use each year, which can include selling some, not only the interest. Losses, inflation, tax, fees and how long you live can all change the capital needed.", "Tỷ lệ rút tiền là phần tài sản bạn sử dụng mỗi năm, có thể gồm cả bán bớt tài sản chứ không chỉ tiền lãi. Thua lỗ, lạm phát, thuế, phí và tuổi thọ đều có thể khiến số vốn cần thiết thay đổi.")} />
     <P text={t("If you have a pension or another lasting income, only count the costs those don't cover when doing this estimate.", "Nếu có lương hưu hoặc nguồn thu bền vững khác, chỉ cần tính phần chi phí chưa được các nguồn ấy đáp ứng khi làm phép tính tham khảo.")} />

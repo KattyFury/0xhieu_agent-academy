@@ -23,7 +23,7 @@ Người mới đi làm, làm tự do hoặc chơi crypto đi từ chỗ chưa b
 - Nguồn BHYT (kiểm 2026-12-10) phải kiểm lại khi quy định đổi.
 
 ## Khác với bản gốc dưới đây
-Bài 1 trên web dùng bản chủ khóa gửi sau (máy tính dòng tiền nằm trong trang học, câu chữ chỉnh lại). Bài 2-6 theo đúng bản gốc, web có thêm hình, máy tính và bản tiếng Anh. Web không ghi "MoonSafe". Chủ khóa 2026-12-11: bài 1 giải thích thu nhập gồm gì và "sở thích" là gì (thêm gợi ý dưới ô máy tính); bản tiếng Anh dùng USD (1 triệu = $100), bản tiếng Việt dùng VND.
+Bài 1 trên web dùng bản chủ khóa gửi sau (máy tính dòng tiền nằm trong trang học, câu chữ chỉnh lại). Bài 2-6 theo đúng bản gốc, web có thêm hình, máy tính và bản tiếng Anh. Web không ghi "MoonSafe". Chủ khóa 2026-12-11: bài 1 giải thích thu nhập gồm gì và "sở thích" là gì (thêm gợi ý dưới ô máy tính); hai hệ quy chiếu riêng: bản tiếng Việt tính VND theo mức sống Việt Nam, bản tiếng Anh tính USD theo mức sống Mỹ (không quy đổi).
 
 ---
 
