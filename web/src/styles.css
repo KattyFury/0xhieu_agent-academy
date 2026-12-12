@@ -62,7 +62,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 
 /* ===== Header ===== */
 .sw-wrap { width: 100%; max-width: var(--ds-swiss-max-width); margin: 0 auto; padding: 0 var(--ds-swiss-padding); }
-.sw-head { border-bottom: 1px solid #000; background: #fff; }
+.sw-head { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid #000; background: #fff; }
 .sw-head-in { height: 72px; display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-16); }
 .sw-logo { display: flex; align-items: center; gap: var(--ds-space-12); color: #000; text-decoration: none; }
 .sw-logo img { width: 28px; height: 28px; }
