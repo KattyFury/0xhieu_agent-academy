@@ -226,13 +226,9 @@ Stablecoin là token được thiết kế để giữ giá tham chiếu một �
 
 Không nên dành quỹ dự phòng cho tài sản có thể giảm giá mạnh đúng lúc bạn cần tiền.
 
-### Bao lâu thì đủ quỹ?
+### Làm đầy quỹ thế nào?
 
-Giả sử mục tiêu 60 triệu, đã để dành 20 triệu và mỗi tháng còn dư 4 triệu.
-
-> **Hình 2 — Thanh tiến độ:** Đã có 20/60 triệu (33,3%); còn thiếu 40 triệu. Nếu góp đều 4 triệu/tháng: khoảng 10 tháng.
-
-Công thức: số tháng cần thêm = số tiền còn thiếu ÷ số tiền góp mỗi tháng, làm tròn lên nếu tính theo kỳ góp tháng.
+Mỗi tháng, dùng phần tiền còn dư để bổ sung vào quỹ cho đến khi đủ mục tiêu.
 
 Nếu chưa có tiền dư hoặc dòng tiền âm, chưa thể ước tính ngày hoàn thành theo cách này. Quay lại bài 1 để điều chỉnh dòng tiền trước.
 

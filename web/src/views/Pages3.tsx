@@ -473,13 +473,8 @@ function Learn3() {
     <P text={t("The most important thing: when you need it, you can use it right away.", "Quan trọng nhất: lúc cần là phải xài được ngay.")} />
     <P text={t("**Good:** cash and a bank account you can withdraw from any time. Keeping part of it in **stablecoins** is fine too: when you need it, you turn it into cash.", "**Ổn:** tiền mặt, tài khoản ngân hàng rút lúc nào cũng được. Để một phần ở **stablecoin** cũng được, lúc cần đổi ra tiền mặt vô tư.")} />
     <P text={t("**Bad:** locking it in a one-year deposit, or buying gold, diamonds and other things you have to sell first and may sell at a loss.", "**Không ổn:** gửi ngân hàng kỳ hạn 1 năm, mua vàng, kim cương hay những thứ phải bán đi mới có tiền, lúc bán dễ bị lỗ.")} />
-    <H3 text={t("How long until it is full?", "Bao lâu thì đủ quỹ?")} />
-    <P text={t("Say the target is $18,000, you have $6,000 and have $1,200 left over each month.", "Giả sử mục tiêu 60 triệu, đã để dành 20 triệu và mỗi tháng còn dư 4 triệu.")} />
-    <Pic of={60} note={t("Adding $1,200 a month: about 10 months.", "Nếu góp đều 4 triệu/tháng: khoảng 10 tháng.")} rows={[
-      { label: t("Saved (33.3%)", "Đã có (33,3%)"), value: `${m(20, 6000)} / ${m(60, 18000)}`, n: 20, tone: "good" },
-      { label: t("Still missing", "Còn thiếu"), value: m(40, 12000), n: 40 },
-    ]} />
-    <P text={t("Months to go = amount missing ÷ amount added each month, rounded up if you add monthly.", "Công thức: số tháng cần thêm = số tiền còn thiếu ÷ số tiền góp mỗi tháng, làm tròn lên nếu tính theo kỳ góp tháng.")} />
+    <H3 text={t("How to fill it?", "Làm đầy quỹ thế nào?")} />
+    <P text={t("Each month, put what is left over into the fund until it reaches your target.", "Mỗi tháng, dùng phần tiền còn dư để bổ sung vào quỹ cho đến khi đủ mục tiêu.")} />
     <P text={t("With nothing left over, or negative cash flow, you can't estimate a finish date this way. Go back to lesson 1 and fix your cash flow first.", "Nếu chưa có tiền dư hoặc dòng tiền âm, chưa thể ước tính ngày hoàn thành theo cách này. Quay lại bài 1 để điều chỉnh dòng tiền trước.")} />
     <P text={t("After using the fund for an emergency, you can make a plan to refill it.", "Sau khi dùng quỹ cho một biến cố, bạn có thể lập kế hoạch bổ sung lại.")} />
     <FundCalc />
