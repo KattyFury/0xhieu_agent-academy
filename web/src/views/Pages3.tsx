@@ -314,10 +314,19 @@ const passedLessons = (): number[] => {
   return (localStorage.getItem(PASSED_KEY) ?? "").split(",").filter(Boolean).map(Number);
 };
 
+// Right answers per lesson, kept in this browser so a reload does not start the quiz again.
+const RIGHT_KEY = "academy.quiz3.right";
+const savedRight = (lesson: number): number[] => {
+  try { const v = JSON.parse(localStorage.getItem(RIGHT_KEY) ?? "{}")[lesson]; return Array.isArray(v) ? v.filter((n) => Number.isInteger(n)) : []; } catch { return []; }
+};
+const saveRight = (lesson: number, right: number[]) => {
+  try { const all = JSON.parse(localStorage.getItem(RIGHT_KEY) ?? "{}"); all[lesson] = right; localStorage.setItem(RIGHT_KEY, JSON.stringify(all)); } catch { /* not remembered */ }
+};
+
 /** One question: a wrong pick says so and can be retried; the right pick shows why. */
-function Quiz({ no, q, onRight }: { no: number; q: Question; onRight: () => void }) {
+function Quiz({ no, q, solved, onRight }: { no: number; q: Question; solved: boolean; onRight: () => void }) {
   const t = useT();
-  const [picked, setPicked] = useState<number | null>(null);
+  const [picked, setPicked] = useState<number | null>(solved ? q.right : null);
   const ok = picked === q.right;
   return (
     <div className="fin-q">
@@ -338,7 +347,7 @@ function Quiz({ no, q, onRight }: { no: number; q: Question; onRight: () => void
 function QuizSet({ lesson, onPass }: { lesson: number; onPass?: () => void }) {
   const t = useT();
   const questions = useQuestions(lesson);
-  const [right, setRight] = useState<number[]>([]);
+  const [right, setRight] = useState<number[]>(() => savedRight(lesson));
   const all = right.length === questions.length;
   useEffect(() => {
     if (!all) return;
@@ -347,7 +356,7 @@ function QuizSet({ lesson, onPass }: { lesson: number; onPass?: () => void }) {
     onPass?.();
   }, [all, lesson]); // eslint-disable-line react-hooks/exhaustive-deps
   return <>
-    {questions.map((q, i) => <Quiz key={i} no={i + 1} q={q} onRight={() => setRight((r) => (r.includes(i) ? r : [...r, i]))} />)}
+    {questions.map((q, i) => <Quiz key={i} no={i + 1} q={q} solved={right.includes(i)} onRight={() => { if (right.includes(i)) return; const next = [...right, i]; setRight(next); saveRight(lesson, next); }} />)}
     <p className="bk-result t-content" role="status"><Check size={18} aria-hidden /><span>{t(`${right.length}/${questions.length} correct`, `${right.length}/${questions.length} câu đúng`)}</span></p>
   </>;
 }
@@ -662,7 +671,7 @@ function QuizPage({ lesson }: { lesson: number }) {
   const n = useNames();
   return <>
     <H2 text={n[2 * lesson + 1]} />
-    <QuizSet lesson={lesson} />
+    <QuizSet key={lesson} lesson={lesson} />
     {lesson === 0 && <p className="t-secondary">{t("Next lesson: Managing personal debt. When you have money, save first or repay first?", "Bài tiếp theo: Quản lý nợ cá nhân. Khi có tiền, nên tiết kiệm hay trả nợ trước?")}</p>}
   </>;
 }
