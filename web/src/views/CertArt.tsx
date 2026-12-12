@@ -5,7 +5,11 @@ import type { BookMeta } from "../books";
 import { useLang, useT } from "../i18n";
 
 export const certDate = (issuedAt: number, lang: "en" | "vi") =>
-  new Date((issuedAt || Date.now() / 1000) * 1000).toLocaleDateString(lang === "vi" ? "vi-VN" : "en-US", { year: "numeric", month: "short", day: "numeric" });
+  new Date((issuedAt || Date.now() / 1000) * 1000).toLocaleDateString(lang === "vi" ? "vi-VN" : "en-US",
+    lang === "vi" ? { year: "numeric", month: "2-digit", day: "2-digit" } : { year: "numeric", month: "short", day: "numeric" });
+
+/** The address in two even lines (0x + 40 hex = 42 chars), so it never breaks in an odd place. */
+const halves = (a: string): [string, string] => { const k = Math.ceil(a.length / 2); return [a.slice(0, k), a.slice(k)]; };
 
 /** Copy shared by the screen and the PNG. */
 function useCertText() {
@@ -27,19 +31,23 @@ export function CertArt({ book, name, wallet, issuedAt, compact = false }: { boo
   return (
     <div className={`cert ${compact ? "cert-compact" : ""}`}>
       <div className="cert-l">
-        <span className="sw-label">{x.kicker}</span>
-        <span className="cert-big">{x.big}</span>
-        <span className="sw-label">{x.certifies}</span>
-        <span className="cert-name" translate="no">{name}</span>
-        <span className="sw-label">{x.completed}</span>
-        <span className="cert-course">{book.title[lang]}</span>
+        <div className="cert-top">
+          <span className="sw-label">{x.kicker}</span>
+          <span className="cert-big">{x.big}</span>
+        </div>
+        <div className="cert-bottom">
+          <span className="sw-label">{x.certifies}</span>
+          <span className="cert-name" translate="no">{name}</span>
+          <span className="sw-label">{x.completed}</span>
+          <span className="cert-course">{book.title[lang]}</span>
+        </div>
       </div>
       <div className="cert-r">
         <div className="cert-seal" aria-hidden><Award strokeWidth={1.5} /></div>
         <dl className="cert-dl">
           <div><dt className="sw-label">{x.issued}</dt><dd>{certDate(issuedAt, lang)}</dd></div>
           <div><dt className="sw-label">{x.course}</dt><dd>{book.number}</dd></div>
-          <div className="cert-wide"><dt className="sw-label">{x.proof}</dt><dd className="cert-mono" translate="no">{wallet}</dd></div>
+          <div className="cert-wide"><dt className="sw-label">{x.proof}</dt><dd className="cert-mono" translate="no">{halves(wallet).map((h, i) => <span key={i} className="cert-addr">{h}</span>)}</dd></div>
         </dl>
       </div>
     </div>
@@ -77,12 +85,15 @@ export function useCertDraw() {
     const lx = L + 48;
     text(x.kicker.toUpperCase(), lx, T + 72, 14, 600, grey, 2);
     text(x.big, lx, T + 176, 96, 800, ink, -4);
-    text(x.certifies.toUpperCase(), lx, T + 248, 14, 600, grey, 2);
-    text(name, lx, T + 330, 64, 800, ink, -2);
-    text(x.completed.toUpperCase(), lx, T + 392, 14, 600, grey, 2);
-    wrap(book.title[lang], 32, 700, SPLIT - lx - 48).slice(0, 3).forEach((l, i) => text(l, lx, T + 448 + i * 40, 32, 700, ink, -0.5));
+    // recipient + course sit at the bottom of the column, like the proof block on the right
+    const lines = wrap(book.title[lang], 44, 700, SPLIT - lx - 48).slice(0, 3);
+    const y0 = B - 56 - (lines.length - 1) * 52; // baseline of the first course line
+    text(x.certifies.toUpperCase(), lx, y0 - 200, 14, 600, grey, 2);
+    text(name, lx, y0 - 118, 64, 800, ink, -2);
+    text(x.completed.toUpperCase(), lx, y0 - 56, 14, 600, grey, 2);
+    lines.forEach((l, i) => text(l, lx, y0 + i * 52, 44, 700, ink, -1));
     // Right column: yellow seal block, then rule grid
-    const sealB = T + 400;
+    const sealB = T + 448;
     g.fillStyle = accent; g.fillRect(SPLIT + 1, T + 1, R - SPLIT - 2, sealB - T - 1);
     g.save(); g.translate((SPLIT + R) / 2 - 72, (T + sealB) / 2 - 72); g.scale(6, 6); g.strokeStyle = ink; g.lineWidth = 1.5; g.lineCap = "round"; g.lineJoin = "round";
     g.stroke(new Path2D("m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526")); g.stroke(new Path2D("M18 8a6 6 0 1 1-12 0 6 6 0 0 1 12 0")); g.restore();
@@ -95,7 +106,8 @@ export function useCertDraw() {
     text(book.number, mid + 24, sealB + 80, 24, 700, ink, 0, 180);
     text(x.proof.toUpperCase(), SPLIT + 24, rowB + 40, 14, 600, grey, 2, R - SPLIT - 48);
     g.font = `400 16px ui-monospace, Menlo, Consolas, monospace`; g.fillStyle = ink;
-    g.fillText(wallet.slice(0, 22), SPLIT + 24, rowB + 76); g.fillText(wallet.slice(22), SPLIT + 24, rowB + 100);
+    const [a1, a2] = halves(wallet);
+    g.fillText(a1, SPLIT + 24, rowB + 76); g.fillText(a2, SPLIT + 24, rowB + 100);
     return c.toDataURL("image/png");
   };
 }

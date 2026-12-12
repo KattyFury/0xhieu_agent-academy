@@ -296,7 +296,9 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 
 /* ===== Certificate poster (CertArt) ===== */
 .cert { display: grid; grid-template-columns: 7fr 5fr; border: 1px solid #000; background: #fff; }
-.cert-l { display: flex; flex-direction: column; gap: var(--ds-space-16); padding: var(--ds-space-48); border-right: 1px solid #000; min-width: 0; }
+.cert-l { display: flex; flex-direction: column; justify-content: space-between; gap: var(--ds-space-16); padding: var(--ds-space-48); border-right: 1px solid #000; min-width: 0; }
+.cert-top, .cert-bottom { display: flex; flex-direction: column; gap: inherit; min-width: 0; }
+.cert-bottom { margin-top: var(--ds-space-24); }
 .cert-big { margin-bottom: var(--ds-space-8); }
 .cert-name { overflow-wrap: anywhere; }
 .cert-course { text-wrap: balance; }
@@ -307,7 +309,8 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 .cert-dl > div { padding: var(--ds-space-16) var(--ds-space-24); border-top: 1px solid #000; display: flex; flex-direction: column; gap: var(--ds-space-4); }
 .cert-dl > div:nth-child(1) { border-right: 1px solid #000; }
 .cert-dl .cert-wide { grid-column: 1 / -1; }
-.cert-dl .cert-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+.cert-dl .cert-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.cert-addr { display: block; white-space: nowrap; }
 .cert-compact .cert-l { padding: var(--ds-space-32); gap: var(--ds-space-12); }
 .cert-compact .cert-seal { min-height: 200px; }
 .cert-compact .cert-seal svg { width: 88px; height: 88px; }
@@ -360,7 +363,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 .sw-num, .bk-steps > li::before, .cert-compact .cert-name { font-size: var(--ds-type-swiss-number-size); line-height: var(--ds-type-swiss-number-line); font-weight: var(--ds-type-swiss-number-weight); letter-spacing: var(--ds-type-swiss-number-tracking); }
 .mz-col .t-page, .sw-heading { font-size: var(--ds-type-swiss-heading-size); line-height: var(--ds-type-swiss-heading-line); font-weight: var(--ds-type-swiss-heading-weight); letter-spacing: var(--ds-type-swiss-heading-tracking); }
 .sw-lib-title { font-size: var(--ds-type-swiss-subhead-size); line-height: var(--ds-type-swiss-subhead-line); font-weight: var(--ds-type-swiss-subhead-weight); letter-spacing: var(--ds-type-swiss-subhead-tracking); }
-.cert-course { font-size: var(--ds-type-swiss-course-size); line-height: var(--ds-type-swiss-course-line); font-weight: var(--ds-type-swiss-course-weight); letter-spacing: var(--ds-type-swiss-course-tracking); }
+.cert-course { font-size: var(--ds-type-swiss-heading-size); line-height: var(--ds-type-swiss-heading-line); font-weight: var(--ds-type-swiss-heading-weight); letter-spacing: var(--ds-type-swiss-heading-tracking); }
 .cert-dl dd, .cert-compact .cert-course { font-size: var(--ds-type-swiss-row-size); line-height: var(--ds-type-swiss-row-line); font-weight: var(--ds-type-swiss-row-weight); letter-spacing: var(--ds-type-swiss-row-tracking); }
 .sw-logo { font-size: var(--ds-type-swiss-logo-size); line-height: var(--ds-type-swiss-logo-line); font-weight: var(--ds-type-swiss-logo-weight); letter-spacing: var(--ds-type-swiss-logo-tracking); }
 .mz-col .t-lead, .bk-list li.t-lead { font-size: var(--ds-type-swiss-body-size); line-height: var(--ds-type-swiss-body-line); font-weight: var(--ds-type-swiss-body-weight); letter-spacing: var(--ds-type-swiss-body-tracking); }

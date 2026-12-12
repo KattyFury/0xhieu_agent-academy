@@ -1,4 +1,4 @@
-# HANDOFF: Agent Academy (2026-12-11)
+# HANDOFF: Agent Academy (2026-12-12)
 
 Spec: `docs/spec-v1.2.md` (§14 = decisions). Rules: `CLAUDE.md`. History: `docs/archive/` (full details up to today: `HANDOFF-2026-12-10.md`).
 
@@ -30,11 +30,12 @@ Short courses: read a little, practice a little, finish to get an on-chain certi
 - Giveaway list: `cd web && npx tsx scripts/certified-wallets.ts <bookId>`. Never trust old `getLogs` from publicnode.
 
 ## Next
-1. Owner reads course 3 on a phone, signs it once with 0xhieu.ai, then turns Developer Mode off.
+1. Owner reads course 3 on a phone (2026-12-12: ELI12 rewrite, risk per asset type on page 9, quiz 5, page 11, certificate redesign are live; owner "tạm hài lòng"), signs it once with 0xhieu.ai, then turns Developer Mode off.
 2. Hackathon (deadline 2026-12-09 08:00 UTC, passed): submission not recorded here; ask the owner.
+2b. Verify the VN deposit-insurance cap (350 million VND per person per bank, Thông tư 05/2026/TT-NHNN, from 2026-07-13, page 9) against the official circular; only press articles were read. No verified VN bank-failure example yet (owner mentioned "SGB", probably SCB): do not add one unchecked.
 3. Untested: Binance AI Pro on the save prompt; a real free-gas send under the two pools; full giveaway export.
 4. Course 1 page 4 sign-in has no screenshots.
-5. Design (2026-12-11) awaiting owner review: Reading lessons, nav states, Courses rows, certificate pictures. Not tested: ds-check on /certificate with a wallet (only screenshots).
+5. Design: Reading lessons, nav states, Courses rows reviewed by owner 2026-12-12. Certificate redesigned 2026-12-12 (recipient + course anchored bottom-left, address in two even lines, VI date 12/12/2026, course title one step bigger); ds-check 0 issues on `/course/3/12?qa=cert&lang=vi`, PNG checked; not checked: `/certificate` with a real wallet. Calculator inputs still reset on reload (language and right quiz answers are saved).
 
 ## Gotchas
 - Check `git status` first, stage files by name. `docs/certified-wallets.csv` and `docs/lessons-*.md` are deliberately left uncommitted.
