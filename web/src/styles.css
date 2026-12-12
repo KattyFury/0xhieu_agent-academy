@@ -484,7 +484,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 .mz-col[data-ds-style] .btn:not(.bk-code .btn) { border-radius: var(--r); }
 @media (max-width: 640px) {
   .mz-col[data-ds-style] > :is(h2.t-page, h3.t-header) { margin-top: var(--ds-space-8); padding-top: var(--ds-space-24); }
-  .mz-col[data-ds-style] .bk-steps > li { padding-left: var(--ds-space-40); }
+  .mz-col[data-ds-style] .bk-steps > li { padding-left: var(--ds-space-48); }
 }
 
 /* lesson pager (Reading): same column, previous hairline, next yellow, corners 6 */
