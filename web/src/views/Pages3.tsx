@@ -474,8 +474,8 @@ function Learn3() {
     <P text={t("**Good:** cash and a bank account you can withdraw from any time. Keeping part of it in **stablecoins** is fine too: when you need it, you turn it into cash.", "**Ổn:** tiền mặt, tài khoản ngân hàng rút lúc nào cũng được. Để một phần ở **stablecoin** cũng được, lúc cần đổi ra tiền mặt vô tư.")} />
     <P text={t("**Bad:** locking it in a one-year deposit, or buying gold, diamonds and other things you have to sell first and may sell at a loss.", "**Không ổn:** gửi ngân hàng kỳ hạn 1 năm, mua vàng, kim cương hay những thứ phải bán đi mới có tiền, lúc bán dễ bị lỗ.")} />
     <H3 text={t("How to fill it?", "Làm đầy quỹ thế nào?")} />
-    <P text={t("Each month, put your positive cash flow into the fund until it reaches your target.", "Mỗi tháng, dùng dòng tiền dương để bổ sung vào quỹ cho đến khi đủ mục tiêu.")} />
-    <P text={t("If your cash flow is not positive yet, go back to lesson 1 and fix it first.", "Nếu dòng tiền chưa dương, quay lại bài 1 để điều chỉnh trước.")} />
+    <P text={t("Each month, put your savings into the fund until it reaches your target.", "Mỗi tháng, dùng tiền tiết kiệm để bổ sung vào quỹ cho đến khi đủ mục tiêu.")} />
+    <P text={t("If you cannot save yet, or your cash flow is negative, go back to lesson 1 and fix your cash flow first.", "Nếu chưa tiết kiệm được hoặc dòng tiền âm, quay lại bài 1 để điều chỉnh dòng tiền trước.")} />
     <P text={t("After using the fund for an emergency, you can make a plan to refill it.", "Sau khi dùng quỹ cho một biến cố, bạn có thể lập kế hoạch bổ sung lại.")} />
     <FundCalc />
     <H3 text={t("Do it now", "Làm liền")} />

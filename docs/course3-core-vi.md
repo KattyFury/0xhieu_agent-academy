@@ -228,9 +228,9 @@ Không nên dành quỹ dự phòng cho tài sản có thể giảm giá mạnh 
 
 ### Làm đầy quỹ thế nào?
 
-Mỗi tháng, dùng dòng tiền dương để bổ sung vào quỹ cho đến khi đủ mục tiêu.
+Mỗi tháng, dùng tiền tiết kiệm để bổ sung vào quỹ cho đến khi đủ mục tiêu.
 
-Nếu dòng tiền chưa dương, quay lại bài 1 để điều chỉnh trước.
+Nếu chưa tiết kiệm được hoặc dòng tiền âm, quay lại bài 1 để điều chỉnh dòng tiền trước.
 
 Sau khi dùng quỹ cho một biến cố, bạn có thể lập kế hoạch bổ sung lại.
 
