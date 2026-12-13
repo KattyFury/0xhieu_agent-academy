@@ -1,6 +1,6 @@
-# HANDOFF: Agent Academy (2026-12-12)
+# HANDOFF: Agent Academy (2026-12-13)
 
-Spec: `docs/spec-v1.2.md` (§14 = decisions). Rules: `CLAUDE.md`. History: `docs/archive/` (full details up to today: `HANDOFF-2026-12-10.md`).
+Spec: `docs/spec-v1.2.md` (§14 = decisions). Rules: `CLAUDE.md`. History: git.
 
 Short courses: read a little, practice a little, finish to get an on-chain certificate. UI says "course" (code says `book`). Site-wide copy fits ANY course.
 
