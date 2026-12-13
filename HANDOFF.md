@@ -17,9 +17,10 @@ Short courses: read a little, practice a little, finish to get an on-chain certi
 - No real signature on course 3 seen yet. BHYT links on page 7 (VI only) checked 2026-12-10.
 
 ## Course 4 (draft, live but hidden)
-- `docs/course4-core-vi.md`: VI, 6 lessons / 12 pages, drafted by Claude, polished by owner with GPT, finished 2026-12-13. Owner has not yet reviewed the final edits.
-- Borrowing is fine when planned (owner 2026-12-13); a household can do every exercise together.
-- To do: owner review, EN version (own USD example), `Pages4.tsx` + `books.ts`, later `createBook` only with owner's OK.
+- https://academy.0xhieu.xyz/course/4/0?lang=vi (deployed 2026-12-13). `views/Pages4.tsx` reads `docs/course4-core-vi.md` directly: edit the .md, build, deploy.
+- Text: 6 lessons / 12 pages, drafted by Claude, polished by owner with GPT. Borrowing is fine when planned; a household can do every exercise together.
+- Not in `BOOKS` (`DRAFT` in `books.ts`), VI only, no save or certificate, quiz answers not remembered.
+- To do: owner review on phone, EN version (own USD examples), then list it and add the save on page 12; `createBook` only with owner's OK.
 
 ## Courses 1 and 2
 - `Pages.tsx`, `Pages2.tsx`, shared `Reader.tsx`; every string `t(en, vi)`; 6 pairs, one page at a time.
