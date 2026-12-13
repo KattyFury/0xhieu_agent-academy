@@ -11,7 +11,9 @@ export const BOOKS: BookMeta[] = [
   { id: 3, chainId: 4, number: "#3", title: { en: "Get started with Personal finance", vi: "Bắt đầu với Quản lý tài chính cá nhân" },
     blurb: { en: "Understand money before you invest.", vi: "Hiểu về tiền trước khi đầu tư." } },
 ];
-export const bookById = (id: number) => BOOKS.find((b) => b.id === id) ?? BOOKS[0];
+/** Draft course: reachable at /course/4 only, not in BOOKS (list, certificates and status ignore it). chainId 5 is not created on-chain. */
+const DRAFT: BookMeta = { id: 4, chainId: 5, number: "#4", title: { en: "Personal finance in practice (draft)", vi: "Thực hành quản lý tài chính cá nhân (bản nháp)" }, blurb: { en: "", vi: "" } };
+export const bookById = (id: number) => [...BOOKS, DRAFT].find((b) => b.id === id) ?? BOOKS[0];
 
 /** Every book: 12 pages = 6 spreads; spread p holds pages 2p+1 (learn) and 2p+2 (practice). */
 export const SPREADS = 6;
