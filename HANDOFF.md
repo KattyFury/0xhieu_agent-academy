@@ -16,6 +16,11 @@ Short courses: read a little, practice a little, finish to get an on-chain certi
 - 6 lessons = learn + quiz; calculators in 1, 2, 3, 4, 6. No wallet needed to learn. Passed quizzes in `localStorage` `academy.quiz3`; page 12 shows signing only after all 6 (`?qa=passed`).
 - No real signature on course 3 seen yet. BHYT links on page 7 (VI only) checked 2026-12-10.
 
+## Course 4 (draft text, not on the web)
+- `docs/course4-core-vi.md`: VI, 6 lessons / 12 pages, drafted by Claude, polished by owner with GPT, finished 2026-12-13. Owner has not yet reviewed the final edits.
+- Borrowing is fine when planned (owner 2026-12-13); a household can do every exercise together.
+- To do: owner review, EN version (own USD example), `Pages4.tsx` + `books.ts`, later `createBook` only with owner's OK.
+
 ## Courses 1 and 2
 - `Pages.tsx`, `Pages2.tsx`, shared `Reader.tsx`; every string `t(en, vi)`; 6 pairs, one page at a time.
 - Voice (approved 2026-11-29): full friendly ELI12 sentences, hard words explained, length is fine.
