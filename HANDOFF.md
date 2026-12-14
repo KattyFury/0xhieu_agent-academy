@@ -33,6 +33,7 @@ Short courses: read a little, practice a little, finish to get an on-chain certi
 ## Worker
 - Routes in 2 places, keep in sync: `pickView` (`App.tsx`) and `VALID_PATH` (`worker/index.ts`).
 - Free gas `/api/claim` 0.00025 BNB, two pools (`worker/gate.ts`): Agent ID pool (wallet 0 BNB, 10/day, relayer `0x3d7e23d7185AA76A68e238608DDa3fb7F6AED0fE`) and lesson pool (ID holder under 0.0002 BNB, 20/day, relayer `0x49CBB7477b163F4613f08995E1dE61a502b2A43c`). Telegram warns when empty; owner tops up.
+- 2026-12-14: owner had both pools drained to 0.00152 BNB (5 sends each); surplus went to 0xhieu.ai. Do not top up unless the owner asks.
 - `/status` + `/api/status`: Durable Object alarm (`worker/clock.ts`) reads logs every 5 min into KV `GAS` key `status`. More than 295,000 blocks behind = stops; rescan and update the seed in `worker/status.ts`.
 - Giveaway list: `cd web && npx tsx scripts/certified-wallets.ts <bookId>`. Never trust old `getLogs` from publicnode.
 
