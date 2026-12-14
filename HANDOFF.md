@@ -11,7 +11,6 @@ Short courses: read a little, practice a little, finish to get an on-chain certi
 - 2026-12-10: 52 wallets, 52 certificates course 1, 46 course 2, 0 course 3.
 
 ## Course 3 (published 2026-12-10)
-- 2026-12-14: ELI12 + fact pass on courses 1-3 (string edits). Committed; check the live site before assuming it is deployed. AI Pro credits are 250K per **month** (official FAQ); the Agent ID bonus claim was removed (not in the FAQ).
 - **Core + original text: `docs/course3-core-vi.md`**; compare against it before changing the course. Since 2026-12-12 (owner: "tôi nói ELI12") `Pages3.tsx` lessons 1-6 are deliberately longer than that doc: full friendly sentences, every hard word explained but kept (sinking fund, quỹ dự phòng, lãi suất, dư nợ, stablecoin, lạm phát...). Do not shorten them again. Language is remembered in `localStorage` `academy.lang` (first visit = English; `?lang=` wins), and right quiz answers in `academy.quiz3.right` (owner 2026-12-12: reload must not reset them). The monthly saved amount is "tiền tiết kiệm", never "tiền dư".
 - `views/Pages3.tsx`. The VI is the owner's text (written with ChatGPT): **do not reword it or write lesson copy yourself**. EN is NOT a plain translation (owner 2026-12-11): own USD amounts at US living costs, no Vietnam-only content (no BHYT); VI in VND. No MoonSafe branding; no 10%/year debt threshold, no age-based split.
 - 6 lessons = learn + quiz; calculators in 1, 2, 3, 4, 6. No wallet needed to learn. Passed quizzes in `localStorage` `academy.quiz3`; page 12 shows signing only after all 6 (`?qa=passed`).
@@ -25,6 +24,7 @@ Short courses: read a little, practice a little, finish to get an on-chain certi
 - On chain 2026-12-14: `createBook(5, 12)`, tx `0x6ae139f39f3b95fe5eac8344604d0077ff62adb17e90836b7d148090946cf100`, `books(5)` = 12. To do: owner's test signature, then turn Developer Mode off.
 
 ## Courses 1 and 2
+- 2026-12-14 (owner asked): ELI12 + fact pass on courses 1-3, pushed and live (Worker version f40917b7). AI Pro credits are 250K per **month** (official FAQ); Agent ID bonus claim removed (not in the FAQ). Address Book menu path comes from the Binance skill docs, not seen on a phone.
 - `Pages.tsx`, `Pages2.tsx`, shared `Reader.tsx`; every string `t(en, vi)`; 6 pairs, one page at a time.
 - Voice (approved 2026-11-29): full friendly ELI12 sentences, hard words explained, length is fine.
 - Course 1 page 2 = wallet + Agent ID with 9 real screenshots (`public/guide/p2-*.webp`); nothing after face verification: don't invent those screens. Later pages locked until confirmed or the wallet holds an Agent ID.
@@ -40,7 +40,7 @@ Short courses: read a little, practice a little, finish to get an on-chain certi
 
 ## Next
 1. Owner reads course 3 on a phone (2026-12-12: ELI12 rewrite, risk per asset type on page 9, quiz 5, page 11, certificate redesign are live; owner "tạm hài lòng"), signs it once with 0xhieu.ai, then turns Developer Mode off.
-2. Hackathon (deadline 2026-12-09 08:00 UTC, passed): submission not recorded here; ask the owner.
+2. Owner: test-sign course 4 too (see above) before turning Developer Mode off.
 2b. Verify the VN deposit-insurance cap (350 million VND per person per bank, Thông tư 05/2026/TT-NHNN, from 2026-07-13, page 9) against the official circular; only press articles were read. No verified VN bank-failure example yet (owner mentioned "SGB", probably SCB): do not add one unchecked.
 3. Untested: Binance AI Pro on the save prompt; a real free-gas send under the two pools; full giveaway export.
 4. Course 1 page 4 sign-in has no screenshots.
