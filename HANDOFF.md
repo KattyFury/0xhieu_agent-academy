@@ -21,7 +21,7 @@ Short courses: read a little, practice a little, finish to get an on-chain certi
 - 6 lessons = learn + practice; quizzes in `academy.quiz4`; one save on page 12 (`SignSection` shared with course 3).
 - Claude + Codex rewrite; all 30 answers and the arithmetic checked. ds-check 0, quizzes clicked through VI + EN at 393px.
 - Quiz pass is browser-only (and `?qa=passed` skips it), same as course 3: the certificate proves the signature, not the quizzes.
-- To do: `createBook(5, 12)` from 0xhieu.ai (owner OK 2026-12-14; needs wallet sign-in + Developer Mode). Until then the site says "Opens soon". Then owner's own test signature.
+- On chain 2026-12-14: `createBook(5, 12)`, tx `0x6ae139f39f3b95fe5eac8344604d0077ff62adb17e90836b7d148090946cf100`, `books(5)` = 12. To do: owner's test signature, then turn Developer Mode off.
 
 ## Courses 1 and 2
 - `Pages.tsx`, `Pages2.tsx`, shared `Reader.tsx`; every string `t(en, vi)`; 6 pairs, one page at a time.
