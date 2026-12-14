@@ -224,7 +224,7 @@ function CoverCalc() {
 }
 
 // ---------- quiz ----------
-type Question = { q: string; options: string[]; right: number; why: string };
+export type Question = { q: ReactNode; options: string[]; right: number; why: ReactNode };
 
 function useQuestions(lesson: number): Question[] {
   const t = useT();
@@ -307,20 +307,18 @@ function useQuestions(lesson: number): Question[] {
   }
 }
 
-// Lessons whose quiz was fully answered, kept in this browser. Page 12 needs all six before the save.
-const PASSED_KEY = "academy.quiz3";
-const passedLessons = (): number[] => {
+// Lessons whose quiz was fully answered, kept in this browser (one store per course). Page 12 needs all six before the save.
+const passedLessons = (store: string): number[] => {
   if (new URLSearchParams(location.search).get("qa") === "passed") return [...Array(LESSONS).keys()];
-  return (localStorage.getItem(PASSED_KEY) ?? "").split(",").filter(Boolean).map(Number);
+  return (localStorage.getItem(store) ?? "").split(",").filter(Boolean).map(Number);
 };
 
 // Right answers per lesson, kept in this browser so a reload does not start the quiz again.
-const RIGHT_KEY = "academy.quiz3.right";
-const savedRight = (lesson: number): number[] => {
-  try { const v = JSON.parse(localStorage.getItem(RIGHT_KEY) ?? "{}")[lesson]; return Array.isArray(v) ? v.filter((n) => Number.isInteger(n)) : []; } catch { return []; }
+const savedRight = (store: string, lesson: number): number[] => {
+  try { const v = JSON.parse(localStorage.getItem(`${store}.right`) ?? "{}")[lesson]; return Array.isArray(v) ? v.filter((n) => Number.isInteger(n)) : []; } catch { return []; }
 };
-const saveRight = (lesson: number, right: number[]) => {
-  try { const all = JSON.parse(localStorage.getItem(RIGHT_KEY) ?? "{}"); all[lesson] = right; localStorage.setItem(RIGHT_KEY, JSON.stringify(all)); } catch { /* not remembered */ }
+const saveRight = (store: string, lesson: number, right: number[]) => {
+  try { const all = JSON.parse(localStorage.getItem(`${store}.right`) ?? "{}"); all[lesson] = right; localStorage.setItem(`${store}.right`, JSON.stringify(all)); } catch { /* not remembered */ }
 };
 
 /** One question: a wrong pick says so and can be retried; the right pick shows why. */
@@ -344,21 +342,24 @@ function Quiz({ no, q, solved, onRight }: { no: number; q: Question; solved: boo
   );
 }
 
-function QuizSet({ lesson, onPass }: { lesson: number; onPass?: () => void }) {
+export function QuizList({ store, lesson, questions, onPass }: { store: string; lesson: number; questions: Question[]; onPass?: () => void }) {
   const t = useT();
-  const questions = useQuestions(lesson);
-  const [right, setRight] = useState<number[]>(() => savedRight(lesson));
+  const [right, setRight] = useState<number[]>(() => savedRight(store, lesson));
   const all = right.length === questions.length;
   useEffect(() => {
     if (!all) return;
-    const done = passedLessons();
-    if (!done.includes(lesson)) localStorage.setItem(PASSED_KEY, [...done, lesson].join(","));
+    const done = passedLessons(store);
+    if (!done.includes(lesson)) localStorage.setItem(store, [...done, lesson].join(","));
     onPass?.();
   }, [all, lesson]); // eslint-disable-line react-hooks/exhaustive-deps
   return <>
-    {questions.map((q, i) => <Quiz key={i} no={i + 1} q={q} solved={right.includes(i)} onRight={() => { if (right.includes(i)) return; const next = [...right, i]; setRight(next); saveRight(lesson, next); }} />)}
+    {questions.map((q, i) => <Quiz key={i} no={i + 1} q={q} solved={right.includes(i)} onRight={() => { if (right.includes(i)) return; const next = [...right, i]; setRight(next); saveRight(store, lesson, next); }} />)}
     <p className="bk-result t-content" role="status"><Check size={18} aria-hidden /><span>{t(`${right.length}/${questions.length} correct`, `${right.length}/${questions.length} câu đúng`)}</span></p>
   </>;
+}
+
+function QuizSet({ lesson }: { lesson: number }) {
+  return <QuizList store="academy.quiz3" lesson={lesson} questions={useQuestions(lesson)} />;
 }
 
 // ---------- learn pages ----------
@@ -676,24 +677,17 @@ function QuizPage({ lesson }: { lesson: number }) {
   </>;
 }
 
-/** Page 12: last quiz, closing words, then the one save (needs all six quizzes). */
-function LastPage({ save, status }: Pick<Ctx, "save" | "status">) {
+/** End of page 12: the one save, open once all six quizzes of the course are right. */
+export function SignSection({ store, course, titles, save, status }: { store: string; course: number; titles: string[] } & Pick<Ctx, "save" | "status">) {
   const t = useT();
-  const n = useNames();
-  const titles = useTitles();
-  const [done, setDone] = useState(passedLessons);
+  const done = passedLessons(store);
   const missing = titles.map((_, i) => i).filter((i) => !done.includes(i));
-  const me = t("Save my learning progress on Agent Academy: finished all 12 pages of course 3.", "Lưu tiến độ học bài của tôi trên Agent Academy: đã học xong 12 trang của khóa học 3.");
+  const me = t(`Save my learning progress on Agent Academy: finished all 12 pages of course ${course}.`, `Lưu tiến độ học bài của tôi trên Agent Academy: đã học xong 12 trang của khóa học ${course}.`);
   return <>
-    <H2 text={n[11]} />
-    <QuizSet lesson={5} onPass={() => setDone(passedLessons())} />
-    <H3 text={t("Last words", "Lời cuối khóa học")} />
-    <P text={t("You don't need to remember every ratio or formula right away. What matters is knowing where your money goes, being ready for costs and surprises, and understanding the risk before you invest.", "Anh em không cần nhớ tất cả tỷ lệ hay công thức ngay. Quan trọng là biết tiền của mình đi đâu, chuẩn bị được cho những khoản chi và biến cố, hiểu rủi ro trước khi đầu tư.")} />
-    <P text={t("Take a little time each month to review your plan. When your situation changes, your financial plan should change too.", "Mỗi tháng hãy dành chút thời gian xem lại kế hoạch. Nếu hoàn cảnh thay đổi, kế hoạch tài chính cũng nên thay đổi theo.")} />
     <H3 text={t("Sign with your Agent ID, get your certificate", "Ký bằng Agent ID, nhận chứng chỉ")} />
     {missing.length > 0 ? <>
       <P text={t("Finish all 6 quizzes first. Still to do:", "Làm đúng hết 6 bài tập rồi mới ký được. Còn:")} />
-      <ul className="bk-list">{missing.map((i) => <li key={i} className="t-lead"><Fragment><a className="sw-link" href={`/course/3/${i}/practice`}>{t("Quiz", "Bài tập")} 0{i + 1}: {titles[i]}</a></Fragment></li>)}</ul>
+      <ul className="bk-list">{missing.map((i) => <li key={i} className="t-lead"><a className="sw-link" href={`/course/${course}/${i}/practice`}>{t("Quiz", "Bài tập")} 0{i + 1}: {titles[i]}</a></li>)}</ul>
     </> : <>
       <p className="t-content">{t("You need an Agent ID and Developer Mode on. No Agent ID yet? ", "Bạn cần có Agent ID và bật Developer Mode. Chưa có Agent ID thì ")}<a className="sw-link" href="/course/1/0/practice">{t("Do Course 1, page 2.", "làm theo Khóa học 1, trang 2.")}</a></p>
       <Steps>
@@ -702,6 +696,21 @@ function LastPage({ save, status }: Pick<Ctx, "save" | "status">) {
       {status}
       <SaveHelp />
     </>}
+  </>;
+}
+
+/** Page 12: last quiz, closing words, then the save. */
+function LastPage({ save, status }: Pick<Ctx, "save" | "status">) {
+  const t = useT();
+  const n = useNames();
+  const [, setPassed] = useState(false); // re-renders the sign block when the last quiz is finished
+  return <>
+    <H2 text={n[11]} />
+    <QuizList store="academy.quiz3" lesson={5} questions={useQuestions(5)} onPass={() => setPassed(true)} />
+    <H3 text={t("Last words", "Lời cuối khóa học")} />
+    <P text={t("You don't need to remember every ratio or formula right away. What matters is knowing where your money goes, being ready for costs and surprises, and understanding the risk before you invest.", "Anh em không cần nhớ tất cả tỷ lệ hay công thức ngay. Quan trọng là biết tiền của mình đi đâu, chuẩn bị được cho những khoản chi và biến cố, hiểu rủi ro trước khi đầu tư.")} />
+    <P text={t("Take a little time each month to review your plan. When your situation changes, your financial plan should change too.", "Mỗi tháng hãy dành chút thời gian xem lại kế hoạch. Nếu hoàn cảnh thay đổi, kế hoạch tài chính cũng nên thay đổi theo.")} />
+    <SignSection store="academy.quiz3" course={3} titles={useTitles()} save={save} status={status} />
   </>;
 }
 

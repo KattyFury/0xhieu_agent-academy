@@ -1,4 +1,4 @@
-# HANDOFF: Agent Academy (2026-12-13)
+# HANDOFF: Agent Academy (2026-12-14)
 
 Spec: `docs/spec-v1.2.md` (§14 = decisions). Rules: `CLAUDE.md`. History: git.
 
@@ -16,11 +16,12 @@ Short courses: read a little, practice a little, finish to get an on-chain certi
 - 6 lessons = learn + quiz; calculators in 1, 2, 3, 4, 6. No wallet needed to learn. Passed quizzes in `localStorage` `academy.quiz3`; page 12 shows signing only after all 6 (`?qa=passed`).
 - No real signature on course 3 seen yet. BHYT links on page 7 (VI only) checked 2026-12-10.
 
-## Course 4 (draft, live but hidden)
-- https://academy.0xhieu.xyz/course/4/0?lang=vi (deployed 2026-12-13). `views/Pages4.tsx` reads `docs/course4-core-vi.md` directly: edit the .md, build, deploy.
-- Text: 6 lessons / 12 pages, drafted by Claude, polished by owner with GPT. Borrowing is fine when planned; a household can do every exercise together.
-- Not in `BOOKS` (`DRAFT` in `books.ts`), VI only, no save or certificate, quiz answers not remembered.
-- To do: owner review on phone, EN version (own USD examples), then list it and add the save on page 12; `createBook` only with owner's OK.
+## Course 4 (published 2026-12-14): #4 Personal finance in practice = bookId 5
+- `views/Pages4.tsx` reads `docs/course4-core-{vi,en}.md` directly: edit the .md, build, deploy. Keep the two files in step (12 pages, 6 quizzes of 5, same answers). EN has its own USD numbers.
+- 6 lessons = learn + practice; quizzes in `academy.quiz4`; one save on page 12 (`SignSection` shared with course 3).
+- Claude + Codex rewrite; all 30 answers and the arithmetic checked. ds-check 0, quizzes clicked through VI + EN at 393px.
+- Quiz pass is browser-only (and `?qa=passed` skips it), same as course 3: the certificate proves the signature, not the quizzes.
+- To do: `createBook(5, 12)` from 0xhieu.ai (owner OK 2026-12-14; needs wallet sign-in + Developer Mode). Until then the site says "Opens soon". Then owner's own test signature.
 
 ## Courses 1 and 2
 - `Pages.tsx`, `Pages2.tsx`, shared `Reader.tsx`; every string `t(en, vi)`; 6 pairs, one page at a time.
