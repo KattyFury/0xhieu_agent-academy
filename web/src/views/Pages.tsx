@@ -86,7 +86,7 @@ export function SaveStep({ title, intro, me, block }: { title: string; intro: st
     <Step on="ai" title={title} art={<Preview me={me} />}>
       {intro && <p className="t-content"><Rich text={intro} /></p>}
       {block}
-      <p className="t-content"><Rich text={t("The AI does not write anything yet. First it shows you a preview, like a draft. Read it and check two things: **no money leaves your wallet**, and **it does not ask for permission to use your tokens**. If both are right, type “confirm”. If you see anything else, do not confirm.", "AI chưa ghi gì ngay đâu. Đầu tiên nó cho bạn xem trước, giống như một bản nháp. Bạn đọc và kiểm tra hai điều: **không có tiền nào bị chuyển khỏi ví**, và **nó không xin quyền dùng tiền của bạn**. Đúng cả hai thì gõ “xác nhận”. Thấy gì khác thì đừng xác nhận.")} /></p>
+      <p className="t-content"><Rich text={t("The AI does not write anything yet. First it shows you a preview, like a draft. Make sure it is saving your Agent Academy progress, then check two things: **apart from a little gas, no money leaves your wallet**, and **it does not ask for permission to use your tokens**. If both are right, type “confirm”. If you see anything else, do not confirm.", "AI chưa ghi gì ngay đâu. Đầu tiên nó cho bạn xem trước, giống như một bản nháp. Bạn đọc xem có đúng là lưu tiến độ Agent Academy không, rồi kiểm tra hai điều: **ngoài chút phí gas, không có tiền nào bị chuyển khỏi ví**, và **nó không xin quyền dùng tiền của bạn**. Đúng cả hai thì gõ “xác nhận”. Thấy gì khác thì đừng xác nhận.")} /></p>
     </Step>
   );
 }
@@ -98,7 +98,7 @@ export function SaveHelp() {
     [t("The AI says Developer Mode is off or expired (351802)", "AI báo Developer Mode đang tắt hoặc hết hạn (351802)"), t("Binance App → More → Agentic Wallet → settings icon at the top right → turn on Developer Mode. Then send the command again.", "App Binance → Khác → Agentic Wallet → biểu tượng cài đặt góc trên bên phải → bật Developer Mode. Rồi gửi lại câu lệnh.")],
     [t("The AI says “execution reverted”", "AI báo “execution reverted”"), t("Usually these pages are already saved, or the wallet has no Agent ID. Reload this page: if it says “Already saved”, you're done.", "Thường là các trang này đã lưu rồi, hoặc ví chưa có Agent ID. Tải lại trang này: thấy “Đã lưu rồi” là xong.")],
     [t("The AI says there isn't enough BNB for gas", "AI báo không đủ BNB để trả gas"), t("Course 1, page 7: enter your wallet to get free gas (for a wallet under 0.0002 BNB, once). Or add a little BNB on BNB Smart Chain.", "Khóa học 1, trang 7: nhập ví để nhận gas miễn phí (ví còn dưới 0,0002 BNB, một lần). Hoặc nạp một ít BNB trên mạng BNB Smart Chain.")],
-    [t("The AI says PENDING_CONFIRMATION", "AI báo PENDING_CONFIRMATION"), t("Open the Binance App and approve the transaction there. Then ask your AI again.", "Mở app Binance và duyệt giao dịch ở đó. Rồi hỏi lại AI.")],
+    [t("The AI says PENDING_CONFIRMATION", "AI báo PENDING_CONFIRMATION"), t("Open the Binance App and check that the request matches the preview. Approve only if it does, then ask your AI again.", "Mở app Binance, xem yêu cầu có đúng như bản xem trước không. Đúng thì mới duyệt, rồi hỏi lại AI.")],
     [t("The AI says it was blocked as high risk (351803)", "AI báo bị chặn vì rủi ro cao (351803)"), t("Stop. Don't confirm and don't look for a way around it.", "Dừng lại. Đừng xác nhận và đừng tìm cách khác để làm.")],
     [t("I closed the page and missed my certificate", "Lỡ đóng trang, chưa thấy chứng chỉ"), t("Tap Certificate at the top of the site and paste your wallet address.", "Bấm Chứng chỉ ở thanh trên cùng của trang và dán địa chỉ ví.")],
   ]} />;
@@ -279,7 +279,7 @@ export function Page3({ picked, setTrack, titleRef }: { picked: Track | null; se
       ], t("Use the AI I have", "Dùng AI tôi đang có"))}
       {card("pro", "Binance AI Pro", [
         t("An AI made by Binance. You chat with it in the Binance App or on the Binance website. It is not available in every country yet.", "AI do Binance làm sẵn. Bạn chat với nó trong app Binance hoặc trên web Binance. Có nước chưa dùng được."),
-        t("**Yes, it uses credits**, like phone credit: each question uses some up. These credits are called AI tokens (they are not money you can trade). You get 250,000 free each week by default. When they run out, you buy more. People with an Agent ID can get 2.5 million extra, first come, first served.", "**Có, nó tốn credit**, giống tiền điện thoại: hỏi thì tốn dần. Credit này gọi là token AI (không phải tiền crypto để mua bán). Mặc định mỗi tuần bạn được 250.000 token miễn phí. Hết thì phải mua thêm. Ai có Agent ID được tặng thêm 2,5 triệu token, đến trước được trước."),
+        t("**Yes, it uses credits**, like phone credit: each question uses some up. Credits are not money you can trade. The free plan gives you 250,000 a month.", "**Có, nó tốn credit**, giống tiền điện thoại: hỏi thì tốn dần. Credit không phải tiền crypto để mua bán. Gói miễn phí cho bạn 250.000 credit mỗi tháng."),
         t("No, it is ready to use.", "Không, dùng được ngay."),
         t("A phone or a computer.", "Điện thoại hoặc máy tính."),
       ], t("Use Binance AI Pro", "Dùng Binance AI Pro"))}
@@ -312,7 +312,7 @@ export function Page4({ track }: { track: Track }) {
       <Step on="pc" title={t("Teach your AI how to use the wallet", "Dạy AI cách dùng ví")} art={<Chat me={t("Install the wallet skill for me", "Cài skill ví giúp tôi")}><p className="art-ok t-content"><Check size={16} aria-hidden /> {t("Installed", "Cài xong")}</p></Chat>}>
         <p className="t-content">{t("Your AI doesn't know this wallet yet. You give it a **skill**: a pack of instructions about how to use the wallet. Tap the button below to copy, paste it into your AI's chat, and press Enter.", "AI của bạn chưa biết cái ví này. Bạn đưa cho nó một **skill**, tức là một gói hướng dẫn cách dùng ví. Bấm nút bên dưới để chép, dán vào khung chat với AI, rồi nhấn Enter.")}</p>
         <Code text={t("Install the Binance wallet skill for me.", "Cài skill ví Binance giúp tôi.")} copy={t(`Install the Binance wallet skill for me by running the command below. If my computer is missing something (like Node.js 18+), guide me one step at a time:\n${INSTALL}`, `Cài skill ví Binance giúp tôi bằng lệnh dưới đây. Máy thiếu gì (ví dụ Node.js 18+) thì hướng dẫn tôi từng bước một:\n${INSTALL}`)} />
-        <p className="t-content">{t("What you copy also contains the install command, so it is longer than the sentence you see. If the AI asks to run it, say yes. Wait until it tells you it is installed.", "Phần chép được có kèm cả lệnh cài, nên dài hơn câu bạn thấy. AI xin phép chạy lệnh thì bạn đồng ý. Chờ đến khi nó báo cài xong.")}</p>
+        <p className="t-content">{t("What you copy also contains the install command, so it is longer than the sentence you see. If the AI asks to run that install command, say yes. If it asks for something else, stop and ask why. Wait until it tells you it is installed.", "Phần chép được có kèm cả lệnh cài, nên dài hơn câu bạn thấy. AI xin chạy đúng lệnh cài đó thì bạn đồng ý. Nó xin làm việc khác thì dừng lại và hỏi vì sao. Chờ đến khi nó báo cài xong.")}</p>
       </Step>
       <Step on="pc" title={t("Ask your AI to sign in", "Bảo AI đăng nhập")} art={<Chat me={pr.login}><p className="t-content">{t("Open this link and scan the QR code with the Binance App. Pairing code:", "Mở link này và quét mã QR bằng app Binance. Mã ghép cặp:")}</p><p className="art-status sw-label">654321</p><p className="t-content">{t("Confirm only if the app shows the same code.", "Chỉ xác nhận nếu app hiện đúng mã này.")}</p></Chat>}>
         <p className="t-content">{t("Copy this sentence and send it to your AI.", "Chép câu này rồi gửi cho AI.")}</p>
@@ -349,8 +349,8 @@ export function Page4({ track }: { track: Track }) {
     ]} />
     <GuideLink page="ai-pro" pictures />
     <Steps>
-      <Step on="any" title={t("Open Binance AI", "Mở Binance AI")}>
-        <p className="t-content">{t("Open Binance AI inside the app, or type ai.binance.com in your web browser. Then tap Activate to turn it on.", "Mở Binance AI trong app, hoặc gõ ai.binance.com vào trình duyệt. Rồi bấm Activate để bật nó lên.")}</p>
+      <Step on="any" title={t("Open Binance AI Pro", "Mở Binance AI Pro")}>
+        <p className="t-content">{t("Open Binance AI Pro inside the app, or type ai.binance.com in your web browser. Then tap Activate to turn it on.", "Mở Binance AI Pro trong app, hoặc gõ ai.binance.com vào trình duyệt. Rồi bấm Activate để bật nó lên.")}</p>
       </Step>
       <Step on="any" title={t("Ask it to sign in", "Bảo AI đăng nhập")}>
         <p className="t-content">{t("Copy this sentence, paste it into the chat, and send it.", "Chép câu này, dán vào khung chat rồi gửi.")}</p>
@@ -372,7 +372,7 @@ export function Page5({ titleRef }: TitleRef) {
     <H1 text={t("Wallet address and Agent ID", "Địa chỉ ví và Agent ID")} titleRef={titleRef} />
     <P text={t("If someone wants to send you money, they need to know where to send it. Your wallet has two “names” for that.", "Muốn gửi tiền cho bạn, người ta phải biết gửi vào đâu. Ví của bạn có hai cách “gọi tên” để làm việc đó.")} />
     <H2 text={t("The wallet address", "Địa chỉ ví")} />
-    <P text={t("It is a long string of letters and numbers that starts with 0x. It works like a **bank account number**: you can share it so people can send money to you.", "Đó là một dãy chữ và số rất dài, bắt đầu bằng 0x. Nó giống **số tài khoản ngân hàng**: bạn đưa cho người khác được, để họ gửi tiền vào.")} />
+    <P text={t("It is a long string of letters and numbers that starts with 0x on BNB Smart Chain. It works like a **bank account number**: you can share it so people can send money to you.", "Đó là một dãy chữ và số rất dài, trên BNB Smart Chain thì bắt đầu bằng 0x. Nó giống **số tài khoản ngân hàng**: bạn đưa cho người khác được, để họ gửi tiền vào.")} />
     <H2 text={t("The Agent ID", "Agent ID")} />
     <P text={t("A long address is hard to remember. The Agent ID is the short, easy name you chose, for example you.ai. At the end of the course you need it to get the certificate.", "Địa chỉ dài thì khó nhớ. Agent ID là cái tên ngắn, dễ nhớ mà bạn đã chọn, ví dụ you.ai. Cuối khóa, bạn cần nó để nhận chứng chỉ.")} />
     <Fig><div className="art-win art-body"><Rows rows={[[t("Short name (Agent ID)", "Tên ngắn (Agent ID)"), "you.ai"], [t("Long address", "Địa chỉ dài"), "0x12ab…9f3c"]]} /></div></Fig>
@@ -465,7 +465,7 @@ export function Page7({ wallet, setWallet, titleRef }: { wallet: Address | null;
     <H1 text={t("Gas: the small fee", "Gas: khoản phí nhỏ")} titleRef={titleRef} />
     <P text={t("When you send a letter, you pay for a stamp. A blockchain is similar: each time you **write** something on it, you pay a small fee. That fee is called **gas**. On BNB Smart Chain you pay gas with BNB.", "Gửi thư thì phải mua tem. Blockchain cũng vậy: mỗi lần bạn **ghi** một việc gì lên đó, bạn trả một khoản phí nhỏ. Phí đó gọi là **gas**. Trên mạng BNB Smart Chain, gas trả bằng BNB.")} />
     <P text={t("Only asking to look at things, like the questions on the last page, costs no gas. At the end of this course you will write “I finished” on the blockchain to get your certificate, and that needs a little gas.", "Chỉ hỏi để xem, như mấy câu ở trang trước, thì không tốn gas. Cuối khóa, bạn sẽ ghi lên blockchain là “tôi học xong rồi” để nhận chứng chỉ, và việc ghi đó cần một chút gas.")} />
-    <P text={t("**No BNB?** We give 0.00025 BNB (under 0.20 USD) to a wallet that is nearly empty. With an Agent ID, that means less than 0.0002 BNB. The number of gifts is limited.", "**Chưa có BNB?** Bọn mình tặng 0,00025 BNB (dưới 0,20 USD) cho ví gần như trống. Ví đã có Agent ID thì phải còn dưới 0,0002 BNB. Số lượt tặng có hạn.")} />
+    <P text={t("**No BNB?** We give 0.00025 BNB (under 0.20 USD) to a wallet that has almost none. If it has an Agent ID, it must hold less than 0.0002 BNB. Gifts are limited.", "**Chưa có BNB?** Bọn mình tặng 0,00025 BNB (dưới 0,20 USD) cho ví gần như không còn BNB. Ví đã có Agent ID thì phải còn dưới 0,0002 BNB mới nhận được. Số lượt tặng có hạn.")} />
     <GasBox wallet={wallet} setWallet={setWallet}>
       <p className="t-content"><Rich text={t("**Do this now:** paste the 0x address from page 6 into the box, then tap Get free gas. Already got gas, or already have BNB? Enter your address anyway, so the course knows which wallet to save your progress for.", "**Làm ngay:** dán địa chỉ 0x ở trang 6 vào ô, rồi bấm Nhận gas. Bạn đã nhận gas rồi, hoặc ví có sẵn BNB, thì vẫn cứ nhập địa chỉ, để khóa học biết lưu tiến độ cho ví nào.")} /></p>
     </GasBox>
@@ -496,7 +496,7 @@ export function Page9({ titleRef }: TitleRef) {
     <P text={t("Say you lower the limit to 100 USD. Today the AI has used 40 USD. Then it can use only 60 USD more today, even if your wallet holds 1,000 USD. Tomorrow the count starts again.", "Giả sử bạn hạ hạn mức còn 100 USD. Hôm nay AI đã dùng 40 USD. Vậy hôm nay nó chỉ dùng thêm được 60 USD, dù trong ví có 1.000 USD. Sang ngày mới thì tính lại từ đầu.")} />
     <Fig><Meter limit={100} used={40} /></Fig>
     <List items={[
-      t("**Inside the limit,** the AI does the job without asking you again.", "**Trong hạn mức,** AI làm luôn, không hỏi lại."),
+      t("**Inside the limit,** the AI usually does the job without asking you again.", "**Trong hạn mức,** AI thường làm luôn, không hỏi lại."),
       t("**Over the limit,** the job is refused, or you are asked again.", "**Vượt hạn mức,** việc đó bị từ chối, hoặc ví hỏi lại bạn."),
       t("**Different kinds of jobs have their own limits.** For normal transactions the starting limit is 50,000 USD a day.", "**Mỗi loại việc có hạn mức riêng.** Giao dịch thường có mức ban đầu là 50.000 USD mỗi ngày."),
       t("**Only you can change the rules,** in the Binance App. The AI can read them but can't change them.", "**Chỉ bạn đổi được luật,** trong app Binance. AI đọc được luật nhưng không sửa được."),

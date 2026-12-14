@@ -37,7 +37,7 @@ function Page1({ titleRef, ready, setReady, wallet, setWallet }: TitleRef & Pick
   const n = useNames();
   return <>
     <H1 text={n[0]} titleRef={titleRef} />
-    <P text={t("In this course you find out what else your AI can do with the wallet. We start with the two most basic things: getting money and sending money.", "Ở khóa này, bạn tìm hiểu xem AI còn làm được gì với ví. Mình bắt đầu từ hai việc cơ bản nhất: nhận tiền và gửi tiền.")} />
+    <P text={t("In this course you find out what else your AI can do with the wallet. We start with the two most basic things: getting money and sending money. For the practice pages, connect your AI to the wallet first (Course 1, pages 3 and 4).", "Ở khóa này, bạn tìm hiểu xem AI còn làm được gì với ví. Mình bắt đầu từ hai việc cơ bản nhất: nhận tiền và gửi tiền. Muốn làm được phần thực hành, bạn nối AI với ví trước (Khóa học 1, trang 3 và 4).")} />
     <H3 text={t("Before you start", "Trước khi học")} />
     <PhoneCheck ready={ready} setReady={setReady} wallet={wallet} setWallet={setWallet} />
     <H3 text={t("Getting money", "Nhận tiền")} />
@@ -50,7 +50,7 @@ function Page1({ titleRef, ready, setReady, wallet, setWallet }: TitleRef & Pick
       </div>
     </Fig>
     <P text={t("Sending also costs a little gas, the small fee you met in Course 1. It is paid with the network's own coin: BNB on BNB Smart Chain, ETH on Ethereum, SOL on Solana.", "Gửi tiền còn tốn một chút gas, khoản phí nhỏ bạn đã biết ở Khóa học 1. Gas trả bằng đồng tiền riêng của mạng đó: BNB Smart Chain trả bằng BNB, Ethereum trả bằng ETH, Solana trả bằng SOL.")} />
-    <P text={t("**Money you have sent can't be taken back.** If one character of the address is wrong, the money is gone. Also remember: if the amount is inside your daily limit, the AI sends it right away without asking you again. So check carefully **before** you give the order.", "**Tiền gửi đi rồi thì không lấy lại được.** Sai một ký tự trong địa chỉ là mất. Bạn cũng nhớ: nếu số tiền nằm trong hạn mức, AI gửi luôn mà không hỏi lại. Vì vậy hãy kiểm tra kỹ **trước khi** ra lệnh.")} />
+    <P text={t("**Money you have sent can't be taken back.** One wrong character in the address can lose the money. The wallet only sends to addresses saved in your **Address Book** (Binance App → Wallet → Settings), so save the address there first. Inside your daily limit, the AI may send without asking you again. So check carefully **before** you give the order.", "**Tiền gửi đi rồi thì không lấy lại được.** Sai một ký tự trong địa chỉ là có thể mất tiền. Ví chỉ gửi tới địa chỉ đã lưu trong **sổ địa chỉ** (app Binance → Wallet → Settings → Address Book), nên bạn lưu địa chỉ người nhận vào đó trước. Số tiền nằm trong hạn mức thì AI có thể gửi luôn mà không hỏi lại. Vì vậy hãy kiểm tra kỹ **trước khi** ra lệnh.")} />
   </>;
 }
 
@@ -84,11 +84,11 @@ function Page3({ titleRef }: TitleRef) {
     <Fig><Flow items={[[Coins, t("You give BNB", "Bạn đưa BNB")], [ArrowLeftRight, t("swapped at today's price", "đổi theo giá lúc này")], [Coins, t("You get USDT", "Bạn nhận USDT")]]} /></Fig>
     <List items={[
       t("**First the AI gives a quote,** which is the expected amount. The real amount can be a little different, because prices keep moving.", "**AI báo giá trước,** tức là số tiền dự tính bạn nhận được. Số thật có thể lệch một chút, vì giá thay đổi liên tục."),
-      t("The difference you accept is called **slippage**. It is set to 0.5% automatically.", "Mức lệch bạn chấp nhận được gọi là **slippage**. Ví tự đặt sẵn là 0,5%."),
+      t("The difference you accept is called **slippage**. The wallet picks this level for you.", "Mức lệch bạn chấp nhận được gọi là **slippage**. Ví tự chọn mức này cho bạn."),
       t("If you swap a very small amount, the fees eat most of it.", "Đổi số tiền quá nhỏ thì phí ăn mất phần lớn."),
     ]} />
     <H3 text={t("Way 2: wait for your price (limit order)", "Cách 2: chờ đúng giá (lệnh limit)")} />
-    <P text={t("You say: “Only swap when the price reaches this number.” The order waits. When the price gets there, the wallet swaps by itself.", "Bạn dặn: “Giá tới mức này mới đổi.” Lệnh sẽ nằm chờ. Khi giá chạm mức đó, ví tự đổi.")} />
+    <P text={t("You say: “Only swap when the price reaches this number.” The order waits. When the price gets there, the wallet swaps by itself. Sometimes it still fails, for example if you no longer have enough tokens.", "Bạn dặn: “Giá tới mức này mới đổi.” Lệnh sẽ nằm chờ. Khi giá chạm mức đó, ví tự đổi. Đôi khi vẫn không đổi được, ví dụ khi ví không còn đủ tiền.")} />
     <Fig><Flow items={[[Target, t("You pick a price", "Bạn chọn giá")], [Clock, t("The order waits", "Lệnh nằm chờ")], [Wallet, t("The price arrives and the wallet swaps", "Giá tới thì ví tự đổi")]]} /></Fig>
     <P text={t("Both ways count toward your daily trading limit.", "Cả hai cách đều tính vào hạn mức giao dịch mỗi ngày.")} />
     <P text={t("**Be careful:** prices go up and down, so swapping can lose you money.", "**Cẩn thận:** giá lên xuống liên tục, đổi tiền có thể bị lỗ.")} />
@@ -105,8 +105,8 @@ function Page4({ save }: Pick<Ctx, "save">) {
     <Steps>
       <Ask title={t("Ask for a price, without swapping", "Hỏi giá, không đổi")} why={t("It is like asking “how much is it?” in a shop without buying.", "Giống như vào tiệm hỏi “cái này bao nhiêu” mà chưa mua.")} q={t("Quote swapping 0.0001 BNB to USDT. Just show me, don't do it.", "Báo giá đổi 0,0001 BNB sang USDT. Chỉ xem, đừng thực hiện.")}
         reply={<Say text={t("0.0001 BNB ≈ 0.0551 USDT, slippage 0.5%. This is only a quote; no order was placed.", "0,0001 BNB ≈ 0,0551 USDT, slippage 0,5%. Đây chỉ là báo giá, chưa đặt lệnh nào.")} />}
-        ok={t("The AI tells you about how much USDT you would get, and the slippage of 0.5%. The number changes with the price of BNB. Nothing has been swapped.", "AI cho biết bạn sẽ nhận khoảng bao nhiêu USDT, và slippage 0,5%. Con số này thay đổi theo giá BNB. Chưa có gì bị đổi.")}>
-        <Read text={t("The words “Just show me, don't do it” are what keep the AI from really swapping. Keep them in the question.", "Chính câu “Chỉ xem, đừng thực hiện” giúp AI không đổi thật. Bạn nhớ giữ câu đó.")} />
+        ok={t("The AI tells you about how much USDT you would get, and the slippage (for example 0.5%). The numbers change with the market. Nothing has been swapped.", "AI cho biết bạn sẽ nhận khoảng bao nhiêu USDT, và slippage (ví dụ 0,5%). Các con số này thay đổi theo thị trường. Chưa có gì bị đổi.")}>
+        <Read text={t("The words “Just show me, don't do it” are what keep the AI from really swapping. Keep them in the question. If it tries to swap for real or asks you to approve, stop and say no.", "Chính câu “Chỉ xem, đừng thực hiện” giúp AI không đổi thật. Bạn nhớ giữ câu đó. Nếu AI định đổi thật hoặc hỏi bạn xác nhận đổi thì trả lời không.")} />
       </Ask>
       <Ask title={t("Are any orders waiting?", "Có lệnh nào đang chờ không?")} q={t("Do I have any open limit orders?", "Tôi đang có lệnh limit nào chưa khớp?")}
         reply={<Say text={t("No limit orders waiting.", "Không có lệnh limit nào đang chờ.")} />}
@@ -203,7 +203,7 @@ function Page9({ titleRef }: TitleRef) {
     ]} />
     <Fig><Flow items={[[Wallet, t("Your wallet", "Ví của bạn")], [FileCheck, t("gives permission", "cấp quyền")], [Store, t("the app can take tokens", "ứng dụng lấy được token")]]} /></Fig>
     <H3 text={t("Pending: not finished yet", "Đang chờ: việc chưa xong")} />
-    <P text={t("When you send something to the blockchain, it takes a moment to finish. During that time it is **pending**, like a parcel that is still on the way. If your wallet says **UNLOCKED**, nothing is waiting and you can do something new.", "Gửi một việc lên blockchain thì cần một lúc mới xong. Trong lúc đó nó đang **chờ**, giống gói hàng còn trên đường. Khi ví báo **UNLOCKED** nghĩa là không có gì đang chờ, bạn làm việc mới được.")} />
+    <P text={t("When you send something to the blockchain, it takes a moment to finish. During that time it is **pending**, like a parcel that is still on the way. A request can also be waiting for you to approve it in the Binance App. If your wallet says **UNLOCKED**, nothing is waiting on that network and you can do something new.", "Gửi một việc lên blockchain thì cần một lúc mới xong. Trong lúc đó nó đang **chờ**, giống gói hàng còn trên đường. Cũng có khi một yêu cầu đang chờ bạn duyệt trong app Binance. Khi ví báo **UNLOCKED** nghĩa là trên mạng đó không có gì đang chờ, bạn làm việc mới được.")} />
   </>;
 }
 
