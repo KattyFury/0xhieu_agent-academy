@@ -11,6 +11,7 @@ Short courses: read a little, practice a little, finish to get an on-chain certi
 - 2026-12-10: 52 wallets, 52 certificates course 1, 46 course 2, 0 course 3.
 
 ## Course 3 (published 2026-12-10)
+- 2026-12-14: ELI12 + fact pass on courses 1-3 (string edits). Committed; check the live site before assuming it is deployed. AI Pro credits are 250K per **month** (official FAQ); the Agent ID bonus claim was removed (not in the FAQ).
 - **Core + original text: `docs/course3-core-vi.md`**; compare against it before changing the course. Since 2026-12-12 (owner: "tôi nói ELI12") `Pages3.tsx` lessons 1-6 are deliberately longer than that doc: full friendly sentences, every hard word explained but kept (sinking fund, quỹ dự phòng, lãi suất, dư nợ, stablecoin, lạm phát...). Do not shorten them again. Language is remembered in `localStorage` `academy.lang` (first visit = English; `?lang=` wins), and right quiz answers in `academy.quiz3.right` (owner 2026-12-12: reload must not reset them). The monthly saved amount is "tiền tiết kiệm", never "tiền dư".
 - `views/Pages3.tsx`. The VI is the owner's text (written with ChatGPT): **do not reword it or write lesson copy yourself**. EN is NOT a plain translation (owner 2026-12-11): own USD amounts at US living costs, no Vietnam-only content (no BHYT); VI in VND. No MoonSafe branding; no 10%/year debt threshold, no age-based split.
 - 6 lessons = learn + quiz; calculators in 1, 2, 3, 4, 6. No wallet needed to learn. Passed quizzes in `localStorage` `academy.quiz3`; page 12 shows signing only after all 6 (`?qa=passed`).
